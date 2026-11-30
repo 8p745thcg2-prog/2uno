@@ -27,7 +27,7 @@ function renderPage(p, baseUrl) {
     : '0 (visi kiekiai skaičiuojami atskirai)';
   const annualShort = ann.included ? 'įskaičiuotos į mėnesinę kainą' : `vienkartinis mokestis (bazė ${ann.base} €)`;
   const annualDetailsHtml = ann.included
-    ? `<p>Metinės finansinės atskaitomybės ir metinių deklaracijų parengimas nuolatiniams klientams yra <strong>įskaičiuotas į mėnesinį mokestį</strong> – atskiro metinio mokesčio nėra.</p>
+    ? `<p>Metinės finansinės atskaitomybės ir metinių deklaracijų pareng imas nuolatiniams klientams yra <strong>įskaičiuotas į mėnesinį mokestį</strong> – atskiro metinio mokesčio nėra.</p>
 <p class="pricing-sub">Jei užsakomas tik ankstesnio laikotarpio apskaitos sutvarkymas (be nuolatinės mėnesinės apskaitos), skaičiuoklėje apskaičiuojama atskira bendra suma už pasirinktus laikotarpio metus ir kiekius.</p>`
     : `<p>Metinės deklaracijos skaičiuojamos kaip <strong>vienkartinis mokestis</strong> pagal jūsų veiklos apimtį deklaruojamu laikotarpiu.</p>
 <dl class="rate-list">
@@ -85,16 +85,14 @@ section.block p{margin:0}
 <header>
 <a class="logo brand-logo" href="/index.html" aria-label="2UNO pradžia"><img src="/assets/2uno-logo.png" alt="2UNO.lt"></a>
 <nav>
-<a href="/index.html">Pradžia</a>
-<a href="/kaip-tai-veikia.html">Kaip tai veikia</a>
+<a href="/kaip-tai-veikia.html">Kaip veikia</a>
 <a class="current" href="/imones.html">Įmonės</a>
 <a href="/index.html#duk">Klausimai</a>
 <a class="partner-link" href="/buhalteriams.html">Buhalteriams</a>
 </nav>
 <a class="navcta" href="/index.html#skaiciuokle">Rasti buhalterį</a>
 <details class="nav-mobile"><summary class="nav-toggle" aria-label="Meniu"><span aria-hidden="true"></span></summary><div class="nav-mobile-panel" aria-label="Navigacija">
-<a href="/index.html">Pradžia</a>
-<a href="/kaip-tai-veikia.html">Kaip tai veikia</a>
+<a href="/kaip-tai-veikia.html">Kaip veikia</a>
 <a class="current" href="/imones.html">Įmonės</a>
 <a href="/index.html#duk">Klausimai</a>
 <a class="partner-link" href="/buhalteriams.html">Buhalteriams</a>
@@ -115,7 +113,7 @@ section.block p{margin:0}
 </div>
 
 <section class="block company-about">
-<div class="eyebrow">Apžvalga ir stiprybės</div>
+<div class="eyebrow">Apžvalga ir stiprybes</div>
 <h2>Apie įmonę: ${esc(p.name)}</h2>
 <p>${esc(p.summary || p.desc)}</p>
 <ul class="features">
@@ -155,14 +153,14 @@ ${featuresHtml}
 <h3>Mėnesinė apskaita</h3>
 <dl class="rate-list">
 <div><dt>Bazinis mėnesio mokestis</dt><dd>nuo ${pr.base} € / mėn. be PVM</dd></div>
-<div><dt>Įskaičiuota į bazę</dt><dd>${esc(includedText)}</dd></div>
+<div><dt>Įkaičiuota į bazę</dt><dd>${esc(includedText)}</dd></div>
 <div><dt>${isPackage ? 'Sąskaita virš limito' : 'Sąskaita (pirkimo / pardavimo)'}</dt><dd>${fmtEur(pr.invoiceRate)}</dd></div>
 <div><dt>Banko operacija</dt><dd>${fmtEur(pr.bankImportRate)} (importas) · ${fmtEur(pr.bankPdfRate)} (PDF)</dd></div>
 <div><dt>Darbuotojo apskaita</dt><dd>${fmtEur(pr.employeeRate)} / mėn.</dd></div>
 </dl>
 </div>
 <div class="pricing-panel">
-<span class="pricing-badge">${ann.included ? 'Įskaičiuota į planą' : 'Vienkartinis mokestis'}</span>
+<span class="pricing-badge">${ann.included ? 'Įkaičiuota į planą' : 'Vienkartinis mokestis'}</span>
 <h3>Metinės deklaracijos</h3>
 ${annualDetailsHtml}
 </div>
@@ -188,6 +186,8 @@ ${annualDetailsHtml}
 <p>Buhalterinių paslaugų palyginimo ir sutarties pasirašymo platforma verslui.</p>
 <ul class="footer-meta">
 <li>Įmonės kodas: 308188308</li>
+<li><a href="tel:+37064111306">+370 641 11306</a></li>
+<li><a href="mailto:info@2uno.lt">info@2uno.lt</a></li>
 </ul>
 </div>
 <div class="footer-col">
