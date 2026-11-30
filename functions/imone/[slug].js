@@ -27,7 +27,7 @@ function renderPage(p, baseUrl) {
     : '0 (visi kiekiai skaičiuojami atskirai)';
   const annualShort = ann.included ? 'įskaičiuotos į mėnesinę kainą' : `vienkartinis mokestis (bazė ${ann.base} €)`;
   const annualDetailsHtml = ann.included
-    ? `<p>Metinės finansinės atskaitomybės ir metinių deklaracijų pareng imas nuolatiniams klientams yra <strong>įskaičiuotas į mėnesinį mokestį</strong> – atskiro metinio mokesčio nėra.</p>
+    ? `<p>Metinės finansinės atskaitomybės ir metinių deklaracijų parengimas nuolatiniams klientams yra <strong>įskaičiuotas į mėnesinį mokestį</strong> – atskiro metinio mokesčio nėra.</p>
 <p class="pricing-sub">Jei užsakomas tik ankstesnio laikotarpio apskaitos sutvarkymas (be nuolatinės mėnesinės apskaitos), skaičiuoklėje apskaičiuojama atskira bendra suma už pasirinktus laikotarpio metus ir kiekius.</p>`
     : `<p>Metinės deklaracijos skaičiuojamos kaip <strong>vienkartinis mokestis</strong> pagal jūsų veiklos apimtį deklaruojamu laikotarpiu.</p>
 <dl class="rate-list">
@@ -113,7 +113,7 @@ section.block p{margin:0}
 </div>
 
 <section class="block company-about">
-<div class="eyebrow">Apžvalga ir stiprybes</div>
+<div class="eyebrow">Apžvalga ir stiprybės</div>
 <h2>Apie įmonę: ${esc(p.name)}</h2>
 <p>${esc(p.summary || p.desc)}</p>
 <ul class="features">
@@ -153,14 +153,14 @@ ${featuresHtml}
 <h3>Mėnesinė apskaita</h3>
 <dl class="rate-list">
 <div><dt>Bazinis mėnesio mokestis</dt><dd>nuo ${pr.base} € / mėn. be PVM</dd></div>
-<div><dt>Įkaičiuota į bazę</dt><dd>${esc(includedText)}</dd></div>
+<div><dt>Įskaičiuota į bazę</dt><dd>${esc(includedText)}</dd></div>
 <div><dt>${isPackage ? 'Sąskaita virš limito' : 'Sąskaita (pirkimo / pardavimo)'}</dt><dd>${fmtEur(pr.invoiceRate)}</dd></div>
 <div><dt>Banko operacija</dt><dd>${fmtEur(pr.bankImportRate)} (importas) · ${fmtEur(pr.bankPdfRate)} (PDF)</dd></div>
 <div><dt>Darbuotojo apskaita</dt><dd>${fmtEur(pr.employeeRate)} / mėn.</dd></div>
 </dl>
 </div>
 <div class="pricing-panel">
-<span class="pricing-badge">${ann.included ? 'Įkaičiuota į planą' : 'Vienkartinis mokestis'}</span>
+<span class="pricing-badge">${ann.included ? 'Įskaičiuota į planą' : 'Vienkartinis mokestis'}</span>
 <h3>Metinės deklaracijos</h3>
 ${annualDetailsHtml}
 </div>
