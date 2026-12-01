@@ -44,7 +44,7 @@ const SECURITY_HEADERS = {
 
 // Saugus numatytasis režimas: testinės funkcijos veikia tik su APP_ENV=test.
 function isProduction(env) {
-  return env.APP_ENV !== 'production';
+  return env.APP_ENV !== 'test';
 }
 
 function unauthorized() {
