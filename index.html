@@ -256,12 +256,12 @@ body{background:#f4f7fa}
 #duk{padding-top:32px;padding-bottom:40px}
 #duk .faq{max-width:none;margin:0}
 #duk .faq h2{font-size:26px;margin-bottom:12px}
-#duk .faq details{padding:18px 0}
+#duk .faq details{padding:11px 0}
 #duk .faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;font-size:14px}
 #duk .faq summary::-webkit-details-marker{display:none}
 #duk .faq summary::after{content:"+";font-size:22px;font-weight:400;color:var(--accent);flex-shrink:0}
 #duk .faq details[open] summary::after{content:"−"}
-#duk .faq p{max-width:850px}
+#duk .faq p{max-width:850px;margin-top:8px;line-height:1.65}
 
 /* Visually separate the FAQ using the existing palette. */
 #duk{background:#fff;border-top:2px solid #b9dfdf;border-radius:0 0 16px 16px;padding:28px 28px 32px;margin-bottom:24px}
@@ -455,4 +455,4 @@ const button=document.createElement('button');button.type='button';button.classN
 button.onclick=()=>{target=input;const now=new Date(),parts=input.value.split('-');year=Number(parts[0])||now.getFullYear();month=parts[1]?Number(parts[1])-1:now.getMonth();if(month<0||month>11)month=now.getMonth();year=Math.max(1970,Math.min(2090,year));render();dialog.showModal()};
 });
 })();
-</script><link rel="stylesheet" href="assets/cookie-consent.css"><script src="assets/cookie-consent.js" defer></script></body></html>
+</script><script>document.querySelectorAll("#duk .faq details").forEach(d=>{d.addEventListener("toggle",()=>{if(d.open){document.querySelectorAll("#duk .faq details").forEach(o=>{if(o!==d)o.open=false})}})});</script><link rel="stylesheet" href="assets/cookie-consent.css"><script src="assets/cookie-consent.js" defer></script></body></html>
