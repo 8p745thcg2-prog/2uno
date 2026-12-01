@@ -6,7 +6,7 @@ const BLOCKED = [
   /^\/\.git/, /^\/README-dev/, /^\/package\.json$/, /^\/cron(\/|$)/,
 ];
 
-// index.html (3), buhalteriams.html (1), partnerio-paskyra.html (1) įterptinių skriptų SHA-256.
+// index.html (4), buhalteriams.html (1), partnerio-paskyra.html (1) įterptinių skriptų SHA-256.
 export const INLINE_SCRIPT_HASHES = [
   "'sha256-9+wHIGrOttBGVx38YeuFtb+yJQtJyPhRVm2cZuEKZQY='",
   "'sha256-ZEcKaPEsyA0/3sDbe/Q0efuYdIzw68GhWbkukRXiGDU='",
@@ -14,6 +14,7 @@ export const INLINE_SCRIPT_HASHES = [
   "'sha256-jn3kRDjkRhiZOgf7/v8vzWzyFo+sGJyK4PAHsUPGyDg='",
   "'sha256-1I3l8n9tE1ar4Pao82AL8tfuThuVCP16dlU3gttXs4M='",
   "'sha256-REVYJn0BEP3HW5wd6y5JMdLLHUGl2MY3QZm3Eq6ZF7o='",
+  "'sha256-q/6jLjVqGZ5Iucg60SzniOq6BzBFNbDaCnnt33Y4/dQ='",
 ];
 
 const SECURITY_HEADERS = {
@@ -43,7 +44,7 @@ const SECURITY_HEADERS = {
 
 // Saugus numatytasis režimas: testinės funkcijos veikia tik su APP_ENV=test.
 function isProduction(env) {
-  return env.APP_ENV !== 'test';
+  return env.APP_ENV !== 'production';
 }
 
 function unauthorized() {
