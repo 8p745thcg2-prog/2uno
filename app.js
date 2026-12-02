@@ -264,88 +264,72 @@ syncConditionalFields();
  }
 
  function buildModalHeadHtml(p){
-  return `<div class="pm-monogram">${esc(p.mark)}</div><div class="pm-head-text"><h2 id="provider-modal-title">${esc(p.name)}</h2><span class="pm-tag">${esc(p.tag)}</span></div>`;
+  return `<div class="pq-mono">${esc(p.mark)}</div><div class="pq-headtext"><h2 id="provider-modal-title">${esc(p.name)}</h2><span class="pq-tag">${esc(p.tag)}</span></div>`;
  }
 
  function buildModalHtml(p){
   const ratingStr=Number(p.rating||0).toFixed(1).replace('.',',');
-  const allStrengths=[...(p.features||[]),...(p.highlights||[])];
-  const featuresHtml=allStrengths.map(f=>`<li>${esc(f)}</li>`).join('');
+  const strengths=[...(p.features||[]),...(p.highlights||[])];
   const software=Array.isArray(p.software)?p.software:[];
-  const softwareChips=software.map(s=>`<span class="pm-chip">${esc(s)}</span>`).join('');
-  const legalFormsStr=Array.isArray(p.legalForms)?p.legalForms.join(', '):'UAB, MB';
+  const legalForms=Array.isArray(p.legalForms)?p.legalForms:['UAB','MB'];
   const ws=p.workStyle||{};
   const pr=p.pricing||{};
   const inc=pr.included||{invoices:0,bank:0,employees:0};
   const ann=pr.annual||{included:false,base:0,member:8,employee:4,asset:2,vehicle:15};
   const isPackage=pr.model==='package';
-  const modelLabel=isPackage?'Planas su įskaičiuotais kiekiais':'Bazinis mokestis ir atskiri darbai';
-  const includedText=isPackage
-   ?`${inc.invoices} sąskaitų, ${inc.bank} banko operacijų, ${inc.employees} darbuotojas`
-   :'0 (visi kiekiai skaičiuojami atskirai)';
-  const annualShort=ann.included?'įskaičiuotos į mėnesinę kainą':`vienkartinis mokestis (bazė ${ann.base} €)`;
-  const annualDetailsHtml=ann.included
-   ?`<p>Metinės finansinės atskaitomybės ir metinių deklaracijų parengimas nuolatiniams klientams yra <strong>įskaičiuotas į mėnesinį mokestį</strong> – atskiro metinio mokesčio nėra.</p><p class="pm-pricing-sub">Jei kartu su buhalterio keitimu reikia sutvarkyti ir ankstesnio laikotarpio apskaitą, jos kaina skaičiuoklėje neskaičiuojama – šiuos darbus individualiai įvertina pasirinkta įmonė, peržiūrėjusi dokumentus.</p>`
-   :`<p>Metinės deklaracijos skaičiuojamos kaip <strong>vienkartinis mokestis</strong> pagal jūsų veiklos apimtį deklaruojamu laikotarpiu.</p><dl class="pm-rates"><div><dt>Metinių deklaracijų bazė</dt><dd>${ann.base} € be PVM</dd></div><div><dt>MB narių metinės paslaugos</dt><dd>${fmtEurModal(ann.member)}</dd></div><div><dt>Darbuotojų metinės paslaugos</dt><dd>${fmtEurModal(ann.employee)}</dd></div><div><dt>Ilgalaikio turto metinės paslaugos</dt><dd>${fmtEurModal(ann.asset)}</dd></div><div><dt>Transporto priemonių metinės paslaugos</dt><dd>${fmtEurModal(ann.vehicle)}</dd></div></dl>`;
-
+  const slug=esc(p.slug||String(p.mark||'').toLowerCase());
+  const row=(k,v)=>`<div class="pq-row"><dt>${k}</dt><dd>${v}</dd></div>`;
+  const check='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const annualHtml=ann.included
+   ?`<div class="pq-big">Įskaičiuota</div><p class="pq-note">Metinė finansinė atskaitomybė ir metinės deklaracijos nuolatiniams klientams atskirai neapmokestinamos.</p>`
+   :`<div class="pq-big">${ann.base} €<small> bazė</small></div><p class="pq-note">Vienkartinis mokestis pagal veiklos apimtį deklaruojamu laikotarpiu.</p><dl class="pq-rates">${row('MB nariui',fmtEurModal(ann.member))}${row('Darbuotojui',fmtEurModal(ann.employee))}${row('Ilgalaikio turto vienetui',fmtEurModal(ann.asset))}${row('Transporto priemonei',fmtEurModal(ann.vehicle))}</dl>`;
   return `
-   <div class="pm-stats">
-    <span><span class="pm-star" aria-hidden="true">★</span> <b>${ratingStr}</b> · ${p.reviews} atsiliepimai</span>
-    <span>Pasirinko <b>${p.clients}</b> klientai</span>
-    <span>Bazinis mokestis nuo <b>${pr.base} € / mėn.</b></span>
-    <span>Metinės deklaracijos: <b>${esc(annualShort)}</b></span>
+   <section class="pq-sec pq-about">
+    <div class="pq-ey">Apie įmonę</div>
+    <p class="pq-lead">${esc(p.summary||p.desc)}</p>
+   </section>
+   <div class="pq-facts">
+    <div><b>${ratingStr}<span class="pq-star" aria-hidden="true">★</span></b><span>${p.reviews} atsiliepimai</span></div>
+    <div><b>${p.clients}</b><span>klientų pasirinko</span></div>
+    <div><b>${pr.base} €</b><span>bazė per mėn. be PVM</span></div>
+    <div><b>${ann.included?'Įskaičiuotos':'Atskirai'}</b><span>metinės deklaracijos</span></div>
    </div>
-   <section class="pm-section">
-    <div class="eyebrow">Apžvalga ir stiprybės</div>
-    <h3>Apie įmonę: ${esc(p.name)}</h3>
-    <p class="pm-lead">${esc(p.summary||p.desc)}</p>
-    <ul class="pm-features">${featuresHtml}</ul>
+   <section class="pq-strong">
+    <div class="pq-ey">Pagrindiniai privalumai</div>
+    <ol class="pq-strong-list">${strengths.map((f,i)=>`<li><span class="pq-num">${String(i+1).padStart(2,'0')}</span><span>${esc(f)}</span></li>`).join('')}</ol>
    </section>
-   <section class="pm-section">
-    <div class="eyebrow">Darbo tvarka</div>
-    <h3>Darbo ir apskaitos parametrai</h3>
-    <div class="pm-specs-grid">
-     <div class="pm-spec-item">
-      <h4>Apskaitos programos</h4>
-      <div class="pm-chips">${softwareChips}</div>
-      <p>Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, šis partneris bus rodomas jūsų palyginime.</p>
-     </div>
-     <div class="pm-spec-item">
-      <h4>Aptarnaujamos formos ir sritys</h4>
-      <p class="pm-spec-lead">${esc(legalFormsStr)}</p>
-      <p>${esc(ws.focus||p.desc)}</p>
-     </div>
-     <div class="pm-spec-item">
-      <h4>Dokumentai ir komunikacija</h4>
-      <p>${esc(ws.documents||'Dokumentai perduodami elektroniniu būdu pagal suderintą grafiką.')}</p>
-      <p class="pm-spec-sub">${esc(ws.communication||'Tiesioginis ryšys su priskirtu buhalteriu darbo dienomis.')}</p>
-     </div>
-    </div>
+   <section class="pq-sec">
+    <div class="pq-ey">Darbo tvarka</div>
+    <dl class="pq-dl">
+     ${row('Apskaitos programos',esc(software.join(' · ')||'–'))}
+     ${row('Teisinės formos',esc(legalForms.join(' · ')))}
+     ${row('Kam tinka',esc(ws.focus||p.desc))}
+     ${row('Dokumentai',esc(ws.documents||'Dokumentai perduodami elektroniniu būdu pagal suderintą grafiką.'))}
+     ${row('Bendravimas',esc(ws.communication||'Tiesioginis ryšys su priskirtu buhalteriu darbo dienomis.'))}
+    </dl>
    </section>
-   <section class="pm-section">
-    <div class="eyebrow">Kainodaros principai</div>
-    <h3>Mėnesio ir metinių deklaracijų skaičiavimas</h3>
-    <p class="pm-section-intro">Skaičiuoklėje orientacinė kaina apskaičiuojama pagal tuos pačius tarifus, kurie pateikti žemiau, atsižvelgiant į jūsų įvestus mėnesio ar laikotarpio kiekius.</p>
-    <div class="pm-pricing-grid">
-     <div class="pm-panel">
-      <span class="pm-badge">${esc(modelLabel)}</span>
+   <section class="pq-sec">
+    <div class="pq-ey">Kainodara</div>
+    <div class="pq-price">
+     <div>
       <h4>Mėnesinė apskaita</h4>
-      <dl class="pm-rates">
-       <div><dt>Bazinis mėnesio mokestis</dt><dd>nuo ${pr.base} € / mėn. be PVM</dd></div>
-       <div><dt>Įskaičiuota į bazę</dt><dd>${esc(includedText)}</dd></div>
-       <div><dt>${isPackage?'Sąskaita virš limito':'Sąskaita (pirkimo / pardavimo)'}</dt><dd>${fmtEurModal(pr.invoiceRate)}</dd></div>
-       <div><dt>Banko operacija</dt><dd>${fmtEurModal(pr.bankImportRate)} (importas) · ${fmtEurModal(pr.bankPdfRate)} (PDF)</dd></div>
-       <div><dt>Darbuotojo apskaita</dt><dd>${fmtEurModal(pr.employeeRate)} / mėn.</dd></div>
+      <div class="pq-big">${pr.base} €<small> / mėn.</small></div>
+      <p class="pq-note">${isPackage?`Planas su įskaičiuotais kiekiais: ${inc.invoices} sąskaitų, ${inc.bank} banko operacijų, ${inc.employees} darbuotojas.`:'Bazinis mokestis, o sąskaitos, banko operacijos ir darbuotojai skaičiuojami pagal faktą.'}</p>
+      <dl class="pq-rates">
+       ${row(isPackage?'Sąskaita virš limito':'Sąskaita',fmtEurModal(pr.invoiceRate))}
+       ${row('Banko operacija (importas)',fmtEurModal(pr.bankImportRate))}
+       ${row('Banko operacija (PDF)',fmtEurModal(pr.bankPdfRate))}
+       ${row('Darbuotojo apskaita',fmtEurModal(pr.employeeRate)+' / mėn.')}
       </dl>
      </div>
-     <div class="pm-panel">
-      <span class="pm-badge">${ann.included?'Įskaičiuota į planą':'Vienkartinis mokestis'}</span>
+     <div>
       <h4>Metinės deklaracijos</h4>
-      ${annualDetailsHtml}
+      ${annualHtml}
      </div>
     </div>
-    <p class="pm-footnote">Papildomos paslaugos (PVM / SVS apskaita, kasa, ilgalaikis turtas, transporto priemonės, komandiruotės, valiutiniai ar ES / OSS sandoriai, sandėlio apskaita) skaičiuoklėje pridedamos tik tada, kai jas pažymite klausimyne. Visi įkainiai nurodyti be PVM.</p>
-   </section>`;
+    <p class="pq-foot">Papildomos paslaugos (PVM / SVS, kasa, ilgalaikis turtas, transportas, komandiruotės, valiutiniai ar ES / OSS sandoriai, sandėlis) pridedamos tik pažymėjus jas klausimyne. Visi įkainiai be PVM.</p>
+   </section>
+   <div class="pq-actions"><a class="pq-link" href="/imone/${slug}">Visas įmonės profilis →</a></div>`;
  }
 
  async function openModal(index,triggerEl){
