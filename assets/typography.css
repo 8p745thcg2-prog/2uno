@@ -73,7 +73,7 @@
   /* Vieninga tipografijos skalė visai svetainei (keisti vienoje vietoje) */
   --text-h1-hero: clamp(36px, 4.2vw, 56px);     /* Pagrindinė hero H1 antraštė */
   --text-h1: clamp(2rem, 2.8vw, 2.5rem);        /* 32px – 40px antrinių puslapių H1 */
-  --text-h2: clamp(1.5rem, 1.9vw, 1.875rem);    /* 24px – 30px sekcijų H2 */
+  --text-h2: clamp(1.75rem, 2.5vw, 2.25rem);    /* 28px – 36px sekcijų H2 */
   --text-h3: 1.125rem;                          /* 18px kortelių ir žingsnių H3 */
   --text-lead: 1.125rem;                        /* 18px – pagrindinis hero įvadinis aprašas */
   --text-base: 1.0625rem;                       /* 17px – sekcijų įvadai ir pagrindinės pastraipos */
@@ -2209,7 +2209,7 @@ main.wrap.page-how > section.block {
 }
 
 main.wrap.page-how > section.block > h2 {
-  max-width: 720px;
+  max-width: 880px;
 }
 
 main.wrap.page-how > section.block > p {

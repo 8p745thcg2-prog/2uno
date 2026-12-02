@@ -63,7 +63,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/typography.css?v=78">
+<link rel="stylesheet" href="/assets/typography.css?v=79">
 <link rel="stylesheet" href="/assets/scroll-reveal.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -77,7 +77,7 @@ a{color:inherit;text-decoration:none}
 .cp .back:hover{background:#edf3fa;color:var(--btn-bg)}
 
 .cp .eb{display:block;font-size:var(--text-eyebrow);font-weight:var(--weight-bold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-eyebrow-color);margin:0 0 var(--eyebrow-gap)}
-.cp h2.t{font-size:clamp(1.5rem,2.1vw,1.875rem);line-height:1.22;letter-spacing:-.022em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
+.cp h2.t{font-size:var(--text-h2);line-height:1.2;letter-spacing:-.022em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
 
 /* 1. Hero – atvira, išraiškinga, nesuvaržyta rėmelių */
 .cp .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
@@ -104,7 +104,7 @@ a{color:inherit;text-decoration:none}
 .cp .rb-lbl{margin-top:5px;font-size:13px;color:var(--text-muted);line-height:1.35}
 
 /* 2. Stipriosios pusės – pagrindinė redakcinė sekcija su numeruotais akcentais */
-.cp .strengths-sec{margin-top:76px;display:grid;grid-template-columns:390px minmax(0,1fr);gap:36px 56px;align-items:start}
+.cp .strengths-sec{margin-top:76px;display:grid;grid-template-columns:440px minmax(0,1fr);gap:36px 56px;align-items:start}
 .cp .sec-sub{margin:14px 0 0;font-size:15px;line-height:1.68;color:var(--text-secondary);max-width:38ch}
 .cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
 .cp .strengths li{position:relative;padding-top:20px;border-top:1px solid rgba(15,30,45,.1);transition:border-color .22s ease}
