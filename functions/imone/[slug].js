@@ -63,7 +63,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/typography.css?v=77">
+<link rel="stylesheet" href="/assets/typography.css?v=78">
 <link rel="stylesheet" href="/assets/scroll-reveal.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -76,8 +76,7 @@ a{color:inherit;text-decoration:none}
 .cp .back{display:inline-flex;align-items:center;gap:6px;margin:30px 0 32px -10px;padding:7px 10px;border-radius:var(--radius-btn);font-size:var(--text-ui);font-weight:var(--weight-medium);color:var(--text-secondary);transition:background-color .18s ease,color .18s ease}
 .cp .back:hover{background:#edf3fa;color:var(--btn-bg)}
 
-.cp .eb{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:var(--weight-bold);letter-spacing:.09em;text-transform:uppercase;color:var(--brand-teal-text);margin:0 0 12px}
-.cp .eb::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-teal);flex-shrink:0}
+.cp .eb{display:block;font-size:var(--text-eyebrow);font-weight:var(--weight-bold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-eyebrow-color);margin:0 0 var(--eyebrow-gap)}
 .cp h2.t{font-size:clamp(1.5rem,2.1vw,1.875rem);line-height:1.22;letter-spacing:-.022em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
 
 /* 1. Hero – atvira, išraiškinga, nesuvaržyta rėmelių */

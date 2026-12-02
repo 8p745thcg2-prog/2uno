@@ -3478,28 +3478,6 @@ body.modal-open {
        Griežtai neliečia #skaiciuokle funkcionalumo ar formos struktūros.
    ========================================================================== */
 
-/* Subtilus turkio taškelis prie viršantraščių (eyebrow) visoje svetainėje */
-.eyebrow,
-.calculator-intro > .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.09em;
-  color: var(--brand-teal-text);
-}
-
-.eyebrow::before,
-.calculator-intro > .eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--brand-teal);
-  flex-shrink: 0;
-}
-
 /* Išraiškingesnės antrinių puslapių hero antraštės */
 main.wrap > .hero h1 {
   font-size: clamp(2.125rem, 3.3vw, 2.75rem);
@@ -3569,11 +3547,6 @@ main.wrap > .hero > p:not(.meta) {
 }
 
 /* ---------- 13.2 Pagrindinis puslapis: #duk atviras redakcinis akordeonas ---------- */
-#duk .faq .eyebrow {
-  display: flex;
-  justify-content: center;
-}
-
 #duk .faq details {
   background: transparent;
   border: 0;
