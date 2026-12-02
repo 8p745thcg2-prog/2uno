@@ -2,6 +2,6 @@
 .reveal.is-visible{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.reveal{transition:none;opacity:1;transform:none}}
 
-/* Teksto spalva (T2): antraštės ir pagrindinis tekstas beveik juodas su mėlynu atspalviu vietoj logo mėlynos.
+/* Teksto spalva (T3): antraštės ir pagrindinis tekstas juodas vietoj logo mėlynos.
    Logo, mygtukai ir žali akcentai nekeičiami. html:root nusveria kiekvieno puslapio :root kintamuosius. */
-html:root{--ink:#0f172a !important;--text-primary:#0f172a !important}
+html:root{--ink:#111111 !important;--text-primary:#111111 !important}
