@@ -34,8 +34,10 @@ function renderPage(p, baseUrl) {
   const legalForms = Array.isArray(p.legalForms) ? p.legalForms : ['UAB', 'MB'];
   const ws = p.workStyle || {};
   const reviewsLabel = `${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`;
-  const clientsLabel = `${ltPlural(p.clients, 'pasirinkusi įmonė', 'pasirinkusios įmonės', 'pasirinkusių įmonių')}`;
 
+  const pr = p.pricing || {};
+  const priceLabel = pr.base ? `nuo ${pr.base} €/mėn.` : 'Pagal apimtį';
+  const annualLabel = pr.annual && pr.annual.included ? 'Įskaičiuotos' : 'Atskirai';
   const legalFormsShort = legalForms.map((f) => (f === 'Individuali veikla' ? 'IV' : f)).join(' · ');
 
   const strengthsHtml = allStrengths
@@ -86,7 +88,10 @@ a{color:inherit;text-decoration:none}
 .cp .tag{display:inline-flex;align-items:center;gap:7px;background:rgba(230,245,245,.85);border:1px solid rgba(56,179,179,.2);color:var(--brand-teal-text);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:var(--weight-semibold);line-height:1.2}
 .cp .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-teal)}
 .cp h1{font-size:clamp(2.125rem,3.4vw,2.875rem);line-height:1.1;letter-spacing:-.03em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
-.cp .lead{margin:18px 0 0;font-size:17.5px;line-height:1.7;color:var(--text-secondary);max-width:58ch}
+.cp .rating-line{margin-top:12px;font-size:13.5px;color:var(--text-muted);line-height:1.4}
+.cp .rating-line b{font-weight:var(--weight-semibold);color:var(--heading-color)}
+.cp .rating-line .star{color:#dfaa40;font-size:12.5px}
+.cp .lead{margin:16px 0 0;font-size:17.5px;line-height:1.7;color:var(--text-secondary);max-width:58ch}
 
 .cp .hero-act{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .cp .btn-main{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 24px;border-radius:11px;background:var(--btn-bg);border:1px solid var(--btn-bg);color:#ffffff;font-size:14.5px;font-weight:var(--weight-semibold);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(20,46,82,.45);transition:background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
@@ -214,6 +219,7 @@ a{color:inherit;text-decoration:none}
 <span class="tag">${esc(p.tag)}</span>
 </div>
 <h1>${esc(p.name)}</h1>
+<div class="rating-line"><span class="star" aria-hidden="true">★</span> <b>${ratingStr}</b> · ${esc(reviewsLabel)} · Pasirinko ${p.clients} ${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')}</div>
 <p class="lead">${esc(p.summary || p.desc)}</p>
 </div>
 <div class="hero-act">
@@ -224,12 +230,12 @@ a{color:inherit;text-decoration:none}
 
 <div class="ribbon" aria-label="Pagrindiniai rodikliai">
 <div class="rb-item">
-<div class="rb-val"><span class="star" aria-hidden="true">★</span> ${ratingStr}</div>
-<div class="rb-lbl">${esc(reviewsLabel)}</div>
+<div class="rb-val">${esc(priceLabel)}</div>
+<div class="rb-lbl">mėnesinė apskaita be PVM</div>
 </div>
 <div class="rb-item">
-<div class="rb-val">${p.clients}</div>
-<div class="rb-lbl">${esc(clientsLabel)}</div>
+<div class="rb-val">${esc(annualLabel)}</div>
+<div class="rb-lbl">metinės deklaracijos</div>
 </div>
 <div class="rb-item">
 <div class="rb-val">${esc(software.join(' · ') || 'Lanksčiai')}</div>
