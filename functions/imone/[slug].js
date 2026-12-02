@@ -36,6 +36,8 @@ function renderPage(p, baseUrl) {
   const reviewsLabel = `${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`;
   const clientsLabel = `${ltPlural(p.clients, 'pasirinkusi įmonė', 'pasirinkusios įmonės', 'pasirinkusių įmonių')}`;
 
+  const legalFormsShort = legalForms.map((f) => (f === 'Individuali veikla' ? 'IV' : f)).join(' · ');
+
   const strengthsHtml = allStrengths
     .map((item, idx) => {
       const num = String(idx + 1).padStart(2, '0');
@@ -216,7 +218,7 @@ a{color:inherit;text-decoration:none}
 </div>
 <div class="hero-act">
 <a class="btn-main" href="/index.html#skaiciuokle">Gauti asmeninį pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
-<span class="hero-note">Patikrintas 2UNO partneris · atsakymas per 1 d. d.</span>
+<span class="hero-note">Patikrintas 2UNO partneris</span>
 </div>
 </div>
 
@@ -230,12 +232,12 @@ a{color:inherit;text-decoration:none}
 <div class="rb-lbl">${esc(clientsLabel)}</div>
 </div>
 <div class="rb-item">
-<div class="rb-val">Per 1 d. d.</div>
-<div class="rb-lbl">atsakymo įsipareigojimas</div>
-</div>
-<div class="rb-item">
 <div class="rb-val">${esc(software.join(' · ') || 'Lanksčiai')}</div>
 <div class="rb-lbl">apskaitos programos</div>
+</div>
+<div class="rb-item">
+<div class="rb-val">${esc(legalFormsShort)}</div>
+<div class="rb-lbl">aptarnaujamos formos</div>
 </div>
 </div>
 </section>
