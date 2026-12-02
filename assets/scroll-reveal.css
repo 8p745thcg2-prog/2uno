@@ -2,9 +2,21 @@
 .reveal.is-visible{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.reveal{transition:none;opacity:1;transform:none}}
 
-/* Svetainės fonas: labai blankus smulkus žalių 2UNO logo svarstyklių raštas su taškeliais per visą puslapį.
+/* Svetainės fonas: grynai baltas.
    Didesnis specifiškumas (html:root) nusveria senąją fono eilutę kiekvieno HTML <head> gale. */
-html:root,html:root>body{background-color:#ffffff !important;background-image:url("bg-pattern.svg") !important;background-size:80px 80px !important;background-repeat:repeat !important}
+html:root,html:root>body{background-color:#ffffff !important;background-image:none !important}
 
 /* Navigacijos juosta: balta su permatomumu (fonas šiek tiek matosi per suliejimą). */
 html:root body>header,html:root header:has(.brand-logo){background:rgba(255,255,255,.82) !important}
+
+/* Bento kortelės (B1): žalsva #e6f5f5, šviesiai mėlyna #edf3fa, logo mėlyna #0b2569 pakaitomis.
+   Pradžia (#kaip žingsniai), Kaip veikia (žingsniai ir kortelės), Partnerio paskyra (statistika). */
+html:root #kaip .step:nth-child(3n+1),html:root main.wrap.page-how>.steps .step:nth-child(3n+1),html:root main.wrap.page-how>section.block .card:nth-child(3n+1),html:root .accountstats .stat:nth-child(3n+1){background:#e6f5f5 !important;border-color:#d4eeee !important}
+html:root #kaip .step:nth-child(3n+2),html:root main.wrap.page-how>.steps .step:nth-child(3n+2),html:root main.wrap.page-how>section.block .card:nth-child(3n+2),html:root .accountstats .stat:nth-child(3n+2){background:#edf3fa !important;border-color:#e1e8f2 !important}
+html:root #kaip .step:nth-child(3n),html:root main.wrap.page-how>.steps .step:nth-child(3n),html:root main.wrap.page-how>section.block .card:nth-child(3n),html:root .accountstats .stat:nth-child(3n){background:#0b2569 !important;border-color:#0b2569 !important;color:#ffffff}
+html:root #kaip .step:nth-child(3n+1) p,html:root main.wrap.page-how>.steps .step:nth-child(3n+1) p,html:root main.wrap.page-how>section.block .card:nth-child(3n+1) p{color:#166e73 !important}
+html:root #kaip .step:nth-child(3n) :is(h2,h3,b),html:root main.wrap.page-how>.steps .step:nth-child(3n) :is(h2,h3,b),html:root main.wrap.page-how>section.block .card:nth-child(3n) :is(h2,h3),html:root .accountstats .stat:nth-child(3n) b{color:#ffffff !important}
+html:root #kaip .step:nth-child(3n) p,html:root main.wrap.page-how>.steps .step:nth-child(3n) :is(p,li),html:root main.wrap.page-how>section.block .card:nth-child(3n) p,html:root .accountstats .stat:nth-child(3n) small{color:#b9c6e0 !important}
+html:root #kaip .step:nth-child(3n) .step-badge,html:root main.wrap.page-how>.steps .step:nth-child(3n) .step-badge{background:#38b3b3 !important;box-shadow:none !important}
+html:root main.wrap.page-how>.steps .step:nth-child(3n) .step-points li::before{color:#6fd3d3 !important}
+html:root main.wrap.page-how>section.block .card:nth-child(3n)::before{opacity:.15}
