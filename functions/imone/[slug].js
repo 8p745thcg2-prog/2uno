@@ -14,25 +14,36 @@ function ltPlural(n, one, few, many) {
 }
 
 const ICON = {
-  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  target: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g></svg>',
   doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9 12.5h6M9 16h6" stroke-linecap="round"/></g></svg>',
   chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5a2 2 0 0 1-1-1.7z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>',
   shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.7v5.3c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.2z M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  arrow: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
 function renderPage(p, baseUrl) {
   const url = `${baseUrl}/imone/${p.slug}`;
   const ratingStr = p.rating.toFixed(1).replace('.', ',');
-  const allStrengths = [...(p.features || []), ...(p.highlights || [])];
+  const features = Array.isArray(p.features) ? p.features : [];
+  const highlights = Array.isArray(p.highlights) ? p.highlights : [];
+  const allStrengths = [
+    ...features.map((text) => ({ text, highlight: false })),
+    ...highlights.map((text) => ({ text, highlight: true })),
+  ];
   const software = Array.isArray(p.software) ? p.software : [];
   const legalForms = Array.isArray(p.legalForms) ? p.legalForms : ['UAB', 'MB'];
   const ws = p.workStyle || {};
   const reviewsLabel = `${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`;
-  const clientsLabel = `${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')} pasirinko`;
+  const clientsLabel = `${ltPlural(p.clients, 'pasirinkusi įmonė', 'pasirinkusios įmonės', 'pasirinkusių įmonių')}`;
 
   const strengthsHtml = allStrengths
-    .map((f) => `<li><span class="st-ic" aria-hidden="true">${ICON.check}</span><span>${esc(f)}</span></li>`)
+    .map((item, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const badge = item.highlight ? '<span class="st-badge">Išskirtinis privalumas</span>' : '';
+      return `<li class="${item.highlight ? 'is-hi' : ''}"><div class="st-top"><span class="st-num">${num}</span>${badge}</div><p>${esc(item.text)}</p></li>`;
+    })
     .join('');
+
   const chips = (arr) => arr.map((s) => `<span class="chip">${esc(s)}</span>`).join('');
 
   return `<!doctype html>
@@ -42,7 +53,7 @@ function renderPage(p, baseUrl) {
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} – ${esc(p.tag)} | 2UNO</title>
-<meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Susipažinkite su įmonės stipriosiomis pusėmis, darbo tvarka, apskaitos programomis ir bendradarbiavimo sąlygomis 2UNO platformoje.">
+<meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Susipažinkite su įmonės stipriosiomis pusėmis, darbo tvarka ir apskaitos programomis 2UNO platformoje.">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(p.name)} | 2UNO">
 <meta property="og:description" content="${esc(p.tag)}: ${esc(p.desc)}">
@@ -54,108 +65,123 @@ function renderPage(p, baseUrl) {
 <link rel="stylesheet" href="/assets/scroll-reveal.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html,body{background-color:#ffffff !important;background-image:radial-gradient(circle at 15% 10%, rgba(11,37,105,0.065) 0%, transparent 28%), radial-gradient(circle at 90% 25%, rgba(56,179,179,0.075) 0%, transparent 30%), radial-gradient(circle at 10% 70%, rgba(56,179,179,0.045) 0%, transparent 26%), radial-gradient(circle at 85% 90%, rgba(11,37,105,0.055) 0%, transparent 28%) !important;background-repeat:no-repeat !important}
+html,body{background-color:#ffffff !important;background-image:radial-gradient(circle at 14% 8%, rgba(11,37,105,0.065) 0%, transparent 28%), radial-gradient(circle at 88% 22%, rgba(56,179,179,0.08) 0%, transparent 32%), radial-gradient(circle at 12% 68%, rgba(56,179,179,0.045) 0%, transparent 28%), radial-gradient(circle at 86% 90%, rgba(11,37,105,0.055) 0%, transparent 28%) !important;background-repeat:no-repeat !important}
 body{margin:0;color:var(--text-primary)}
 a{color:inherit;text-decoration:none}
 
-.cp{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad) 88px}
+.cp{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad) 96px}
 .cp svg{width:100%;height:100%;display:block}
-.cp .back{display:inline-flex;align-items:center;gap:6px;margin:28px 0 26px -10px;padding:7px 10px;border-radius:var(--radius-btn);font-size:var(--text-ui);font-weight:var(--weight-medium);color:var(--text-secondary);transition:background-color .18s ease,color .18s ease}
+.cp .back{display:inline-flex;align-items:center;gap:6px;margin:30px 0 32px -10px;padding:7px 10px;border-radius:var(--radius-btn);font-size:var(--text-ui);font-weight:var(--weight-medium);color:var(--text-secondary);transition:background-color .18s ease,color .18s ease}
 .cp .back:hover{background:#edf3fa;color:var(--btn-bg)}
 
-/* Atviras redakcinis hero – be rėmelio, tiesiai ant puslapio erdvės */
-.cp .hero{padding:0 0 40px;border-bottom:1px solid #e6edf5}
-.cp .hero-top{display:flex;align-items:center;gap:20px}
-.cp .mono{width:64px;height:64px;flex-shrink:0;border-radius:16px;background:var(--brand-teal-soft);color:var(--brand-teal-text);display:grid;place-items:center;font-size:26px;font-weight:var(--weight-bold);letter-spacing:-.02em}
-.cp .title-col{min-width:0}
-.cp .title-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
-.cp h1{font-size:clamp(2rem,2.9vw,2.625rem);line-height:1.14;letter-spacing:-.026em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
-.cp .tag{display:inline-flex;align-items:center;background:var(--brand-teal-soft);color:var(--brand-teal-text);padding:5px 11px;border-radius:6px;font-size:12.5px;font-weight:var(--weight-semibold);line-height:1.25}
-.cp .lead{margin:24px 0 0;font-size:17.5px;line-height:1.72;color:var(--text-secondary);max-width:68ch}
+.cp .eb{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:var(--weight-bold);letter-spacing:.09em;text-transform:uppercase;color:var(--brand-teal-text);margin:0 0 12px}
+.cp .eb::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-teal);flex-shrink:0}
+.cp h2.t{font-size:clamp(1.5rem,2.1vw,1.875rem);line-height:1.22;letter-spacing:-.022em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
 
-.cp .facts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 0;margin-top:28px}
-.cp .fact{display:inline-flex;align-items:baseline;gap:8px;padding-right:28px}
-.cp .fact+.fact{padding-left:28px;border-left:1px solid #e2e8f0}
-.cp .fact b{display:inline-flex;align-items:baseline;gap:5px;font-size:16px;font-weight:var(--weight-bold);color:var(--heading-color);font-variant-numeric:tabular-nums}
-.cp .fact .star{color:#dfaa40;font-size:15px;line-height:1}
-.cp .fact span{font-size:14px;color:var(--text-muted)}
+/* 1. Hero – atvira, išraiškinga, nesuvaržyta rėmelių */
+.cp .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
+.cp .id{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.cp .mono{width:64px;height:64px;flex-shrink:0;border-radius:16px;background:linear-gradient(145deg,#eff9f9 0%,#dff2f2 100%);border:1px solid rgba(56,179,179,.22);color:var(--brand-teal-text);display:grid;place-items:center;font-size:26px;font-weight:var(--weight-bold);letter-spacing:-.02em;box-shadow:0 8px 20px -12px rgba(22,110,115,.28)}
+.cp .tag{display:inline-flex;align-items:center;gap:7px;background:rgba(230,245,245,.85);border:1px solid rgba(56,179,179,.2);color:var(--brand-teal-text);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:var(--weight-semibold);line-height:1.2}
+.cp .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-teal)}
+.cp h1{font-size:clamp(2.125rem,3.4vw,2.875rem);line-height:1.1;letter-spacing:-.03em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
+.cp .lead{margin:18px 0 0;font-size:17.5px;line-height:1.7;color:var(--text-secondary);max-width:58ch}
 
-/* Dviejų stulpelių turinio ir šoninės juostos tinklelis */
-.cp .layout{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:64px;align-items:start;padding-top:48px}
-.cp .content{min-width:0}
+.cp .hero-act{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.cp .btn-main{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 24px;border-radius:11px;background:var(--btn-bg);border:1px solid var(--btn-bg);color:#ffffff;font-size:14.5px;font-weight:var(--weight-semibold);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(20,46,82,.45);transition:background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.cp .btn-main:hover{background:var(--btn-bg-hover);border-color:var(--btn-bg-hover);color:#ffffff;transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(20,46,82,.5)}
+.cp .btn-main .ar{width:17px;height:17px;transition:transform .2s ease}
+.cp .btn-main:hover .ar{transform:translateX(2px)}
+.cp .hero-note{font-size:12.5px;color:var(--text-muted)}
 
-.cp .sec+.sec{margin-top:52px;padding-top:48px;border-top:1px solid #e6edf5}
-.cp .eb{font-size:12px;font-weight:var(--weight-bold);letter-spacing:.09em;text-transform:uppercase;color:var(--text-eyebrow-color);margin:0 0 10px}
-.cp h2.t{font-size:clamp(1.375rem,1.75vw,1.625rem);line-height:1.26;letter-spacing:-.018em;font-weight:var(--weight-bold);margin:0 0 24px;color:var(--heading-color)}
-.cp p{margin:0;line-height:1.7;color:var(--text-secondary);font-size:var(--text-body-sm)}
+/* Subtili stiklinė pasitikėjimo juosta po hero */
+.cp .ribbon{margin-top:38px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(15,30,45,.075);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px -18px rgba(15,30,45,.1)}
+.cp .rb-item{padding:20px 24px;min-width:0}
+.cp .rb-item+.rb-item{border-left:1px solid rgba(15,30,45,.07)}
+.cp .rb-val{display:flex;align-items:baseline;gap:6px;font-size:21px;font-weight:var(--weight-bold);letter-spacing:-.02em;color:var(--heading-color);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp .rb-val .star{color:#dfaa40;font-size:17px}
+.cp .rb-lbl{margin-top:5px;font-size:13px;color:var(--text-muted);line-height:1.35}
 
-/* Stipriosios pusės – švarus, orus sąrašas be dėžučių */
-.cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.cp .strengths li{display:flex;gap:13px;align-items:flex-start;padding:18px 0;border-top:1px solid #edf2f7;font-size:15.5px;line-height:1.62;color:var(--text-primary);font-weight:var(--weight-medium)}
-.cp .st-ic{width:18px;height:18px;flex-shrink:0;color:var(--brand-teal);margin-top:3px}
+/* 2. Stipriosios pusės – pagrindinė redakcinė sekcija su numeruotais akcentais */
+.cp .strengths-sec{margin-top:76px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px 56px;align-items:start}
+.cp .sec-sub{margin:14px 0 0;font-size:15px;line-height:1.68;color:var(--text-secondary)}
+.cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+.cp .strengths li{position:relative;padding-top:20px;border-top:1px solid rgba(15,30,45,.1);transition:border-color .22s ease}
+.cp .strengths li::before{content:"";position:absolute;top:-1px;left:0;width:42px;height:2px;background:var(--brand-teal);border-radius:2px;transition:width .25s ease}
+.cp .strengths li:hover::before{width:76px}
+.cp .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cp .st-num{font-size:12.5px;font-weight:var(--weight-bold);letter-spacing:.08em;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.cp .st-badge{font-size:11.5px;font-weight:var(--weight-semibold);color:var(--brand-teal-text);background:var(--brand-teal-soft);padding:3px 9px;border-radius:999px}
+.cp .strengths li p{margin:0;font-size:16px;line-height:1.58;font-weight:var(--weight-semibold);color:var(--text-primary);letter-spacing:-.006em}
 
-/* Darbo tvarka – gryna tipografija ir erdvė be įrėminimų */
-.cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+/* 3. Darbo tvarka – ramus toninis foninis sluoksnis vizualiniam ritmui */
+.cp .work-band{margin-top:76px;padding:48px 52px;border-radius:24px;background:linear-gradient(160deg,rgba(244,248,252,.88) 0%,rgba(247,251,252,.72) 100%);border:1px solid rgba(15,30,45,.065)}
+.cp .work-head{max-width:58ch;margin-bottom:36px}
+.cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 .cp .how > div{min-width:0}
-.cp .how h3{font-size:15.5px;font-weight:var(--weight-semibold);margin:0 0 8px;color:var(--heading-color);line-height:1.35}
-.cp .how p{font-size:14.5px;line-height:1.68;color:var(--text-secondary)}
+.cp .how-ic{width:40px;height:40px;border-radius:12px;background:#ffffff;border:1px solid rgba(15,30,45,.075);box-shadow:0 4px 12px -6px rgba(15,30,45,.12);color:var(--brand-teal-text);padding:9px;margin-bottom:16px}
+.cp .how h3{font-size:16px;font-weight:var(--weight-semibold);margin:0 0 8px;color:var(--heading-color);line-height:1.35}
+.cp .how p{margin:0;font-size:14.5px;line-height:1.68;color:var(--text-secondary)}
 
-.cp .meta-row{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;margin-top:32px;padding-top:26px;border-top:1px solid #edf2f7}
-.cp .meta-row h4{font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin:0 0 12px;color:var(--text-muted);font-weight:var(--weight-semibold)}
+.cp .cap-row{margin-top:36px;padding-top:28px;border-top:1px solid rgba(15,30,45,.08);display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;align-items:start}
+.cp .cap-row h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px;color:var(--text-muted);font-weight:var(--weight-semibold)}
 .cp .chips{display:flex;flex-wrap:wrap;gap:8px}
-.cp .chip{display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:#f1f5f9;font-size:13.5px;font-weight:var(--weight-semibold);color:var(--heading-color);line-height:1.25}
-.cp .foot{font-size:13.5px;color:var(--text-muted);margin-top:20px;line-height:1.65;max-width:68ch}
+.cp .chip{display:inline-flex;align-items:center;padding:6px 13px;border-radius:8px;background:#ffffff;border:1px solid rgba(15,30,45,.085);box-shadow:0 1px 2px rgba(15,30,45,.03);font-size:13.5px;font-weight:var(--weight-semibold);color:var(--heading-color);line-height:1.25}
+.cp .cap-note{margin:18px 0 0;font-size:13px;color:var(--text-muted);line-height:1.6;max-width:72ch}
 
-/* Bendradarbiavimo eiga – švarūs sunumeruoti žingsniai */
-.cp .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.cp .steps .st{min-width:0;font-size:14.5px;line-height:1.65;color:var(--text-secondary)}
-.cp .steps .sn{display:block;font-size:12.5px;font-weight:var(--weight-bold);letter-spacing:.08em;color:var(--brand-teal);margin-bottom:8px;font-variant-numeric:tabular-nums}
-.cp .steps b{display:block;color:var(--heading-color);font-size:15.5px;font-weight:var(--weight-semibold);margin-bottom:6px;line-height:1.35}
+/* 4. Bendradarbiavimo eiga – sujungta horizontali linija */
+.cp .flow-sec{margin-top:76px}
+.cp .flow-head{margin-bottom:36px}
+.cp .timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.cp .timeline::before{content:"";position:absolute;top:21px;left:21px;right:calc(33.333% - 24px);height:1px;background:linear-gradient(90deg,rgba(56,179,179,.45) 0%,rgba(20,46,82,.14) 100%);pointer-events:none}
+.cp .tl-step{position:relative;z-index:1;min-width:0}
+.cp .tl-dot{width:42px;height:42px;border-radius:50%;background:#ffffff;border:1px solid rgba(20,46,82,.15);box-shadow:0 6px 16px -8px rgba(20,46,82,.2);display:grid;place-items:center;font-size:13px;font-weight:var(--weight-bold);color:var(--heading-color);font-variant-numeric:tabular-nums;margin-bottom:18px}
+.cp .tl-step:first-child .tl-dot{border-color:rgba(56,179,179,.45);color:var(--brand-teal-text)}
+.cp .tl-step h3{font-size:16px;font-weight:var(--weight-semibold);color:var(--heading-color);margin:0 0 8px;line-height:1.35}
+.cp .tl-step p{margin:0;font-size:14.5px;line-height:1.65;color:var(--text-secondary)}
 
-/* Vienintelis subtilus akcentinis paviršius – šoninė partnerio kortelė */
-.cp .side{position:sticky;top:98px}
-.cp .panel{position:relative;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(15,30,45,.08);border-radius:16px;padding:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 14px 36px -18px rgba(15,30,45,.11)}
-.cp .panel::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--silver-sheen);pointer-events:none}
-.cp .panel h2{font-size:19px;line-height:1.3;letter-spacing:-.015em;font-weight:var(--weight-bold);color:var(--heading-color);margin:0 0 8px}
-.cp .panel .sub{font-size:14px;line-height:1.6;color:var(--text-secondary);margin:0}
+.cp .trust-strip{margin-top:38px;padding-top:24px;border-top:1px solid #edf2f7;display:flex;flex-wrap:wrap;gap:14px 36px}
+.cp .trust-strip > div{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text-secondary)}
+.cp .trust-strip .ti{width:17px;height:17px;flex-shrink:0;color:var(--brand-teal-text)}
 
-.cp .spec-list{margin:20px 0 22px;padding:0;border-top:1px solid #edf2f7}
-.cp .spec-list div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid #edf2f7;font-size:13.5px}
-.cp .spec-list dt{color:var(--text-muted);flex-shrink:0}
-.cp .spec-list dd{margin:0;font-weight:var(--weight-semibold);color:var(--heading-color);text-align:right}
+/* 5. Švarus, modernus apatinis CTA blokas */
+.cp .cta-banner{position:relative;margin-top:72px;padding:44px 48px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#f5f9fd 58%,#edf7f7 100%);border:1px solid rgba(20,46,82,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 48px -28px rgba(20,46,82,.18);display:flex;align-items:center;justify-content:space-between;gap:32px}
+.cp .cta-banner::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:var(--silver-sheen);pointer-events:none}
+.cp .cta-copy{max-width:54ch}
+.cp .cta-copy h2{font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.24;letter-spacing:-.02em;font-weight:var(--weight-bold);color:var(--heading-color);margin:0 0 10px}
+.cp .cta-copy p{margin:0;font-size:15px;line-height:1.65;color:var(--text-secondary)}
+.cp .cta-copy .fine{margin-top:10px;font-size:12.5px;color:var(--text-muted)}
+.cp .cta-actions{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+.cp .cta-secondary{font-size:13.5px;font-weight:var(--weight-medium);color:var(--text-secondary);padding:4px 8px;border-radius:6px;transition:color .18s ease}
+.cp .cta-secondary:hover{color:var(--heading-color)}
 
-.cp .cta{display:flex;align-items:center;justify-content:center;width:100%;height:44px;border-radius:var(--radius-btn);background:var(--btn-bg);border:1px solid var(--btn-bg);color:#ffffff;font-weight:var(--weight-semibold);font-size:var(--text-ui);transition:background-color .18s ease,border-color .18s ease}
-.cp .cta:hover{background:var(--btn-bg-hover);border-color:var(--btn-bg-hover);color:#ffffff}
-.cp .cta-link{display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;padding:8px 10px;border-radius:var(--radius-btn);font-size:13.5px;font-weight:var(--weight-medium);color:var(--text-secondary);transition:background-color .18s ease,color .18s ease}
-.cp .cta-link:hover{background:#f1f5f9;color:var(--heading-color)}
-.cp .panel .note{font-size:12px;color:var(--text-muted);margin-top:12px;line-height:1.55}
-
-.cp .trust-list{margin-top:20px;padding-top:18px;border-top:1px solid #edf2f7}
-.cp .trust-list div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text-secondary);line-height:1.5}
-.cp .trust-list div+div{margin-top:10px}
-.cp .trust-list .ti{width:16px;height:16px;flex-shrink:0;color:var(--brand-teal-text);margin-top:2px}
-
-@media(max-width:1040px){
-  .cp .layout{grid-template-columns:1fr;gap:44px;padding-top:36px}
-  .cp .side{position:static}
+@media(max-width:960px){
+  .cp .hero-grid{grid-template-columns:1fr;gap:24px}
+  .cp .hero-act{align-items:flex-start}
+  .cp .ribbon{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cp .rb-item:nth-child(3){border-left:0;border-top:1px solid rgba(15,30,45,.07)}
+  .cp .rb-item:nth-child(4){border-top:1px solid rgba(15,30,45,.07)}
+  .cp .strengths-sec{grid-template-columns:1fr;gap:28px}
+  .cp .work-band{padding:34px 28px}
+  .cp .how,.cp .timeline{grid-template-columns:1fr;gap:26px}
+  .cp .timeline::before{display:none}
+  .cp .cta-banner{flex-direction:column;align-items:flex-start;padding:34px 28px}
+  .cp .cta-actions{align-items:flex-start;width:100%}
 }
-@media(max-width:760px){
+@media(max-width:680px){
   .cp{padding:0 18px 64px}
-  .cp .back{margin:20px 0 18px -10px}
-  .cp .hero{padding-bottom:28px}
-  .cp .hero-top{gap:14px}
-  .cp .mono{width:52px;height:52px;font-size:21px;border-radius:13px}
-  .cp h1{font-size:24px;line-height:1.2}
-  .cp .lead{margin-top:18px;font-size:15.5px}
-  .cp .facts{gap:8px 20px;margin-top:20px}
-  .cp .fact{padding:0}
-  .cp .fact+.fact{padding:0;border-left:0}
-  .cp .fact b{font-size:14.5px}
-  .cp .fact span{font-size:13px}
-  .cp .sec+.sec{margin-top:38px;padding-top:34px}
-  .cp .strengths,.cp .how,.cp .meta-row,.cp .steps{grid-template-columns:1fr;gap:22px}
-  .cp .strengths{gap:0}
-  .cp .panel{padding:22px 20px}
+  .cp .back{margin:20px 0 22px -10px}
+  .cp .mono{width:54px;height:54px;font-size:22px;border-radius:14px}
+  .cp h1{font-size:28px;line-height:1.15}
+  .cp .lead{font-size:15.5px}
+  .cp .btn-main{width:100%}
+  .cp .hero-act{width:100%}
+  .cp .rb-item{padding:16px 16px}
+  .cp .rb-val{font-size:17px;white-space:normal}
+  .cp .strengths-sec,.cp .work-band,.cp .flow-sec,.cp .cta-banner{margin-top:52px}
+  .cp .strengths,.cp .cap-row{grid-template-columns:1fr;gap:24px}
+  .cp .work-band{padding:28px 20px;border-radius:18px}
+  .cp .cta-banner{padding:28px 20px;border-radius:18px}
 }
 </style>
 </head>
@@ -179,78 +205,126 @@ a{color:inherit;text-decoration:none}
 <a class="back" href="/imones.html">← Visos buhalterinės įmonės</a>
 
 <section class="hero">
-<div class="hero-top">
+<div class="hero-grid">
+<div>
+<div class="id">
 <div class="mono" aria-hidden="true">${esc(p.mark)}</div>
-<div class="title-col">
-<div class="title-row"><h1>${esc(p.name)}</h1><span class="tag">${esc(p.tag)}</span></div>
+<span class="tag">${esc(p.tag)}</span>
 </div>
-</div>
+<h1>${esc(p.name)}</h1>
 <p class="lead">${esc(p.summary || p.desc)}</p>
-<div class="facts">
-<div class="fact"><b><span class="star" aria-hidden="true">★</span> ${ratingStr}</b><span>${esc(reviewsLabel)}</span></div>
-<div class="fact"><b>${p.clients}</b><span>${esc(clientsLabel)}</span></div>
-<div class="fact"><b>Per 1 d. d.</b><span>atsakymo terminas</span></div>
+</div>
+<div class="hero-act">
+<a class="btn-main" href="/index.html#skaiciuokle">Gauti asmeninį pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
+<span class="hero-note">Patikrintas 2UNO partneris · atsakymas per 1 d. d.</span>
+</div>
+</div>
+
+<div class="ribbon" aria-label="Pagrindiniai rodikliai">
+<div class="rb-item">
+<div class="rb-val"><span class="star" aria-hidden="true">★</span> ${ratingStr}</div>
+<div class="rb-lbl">${esc(reviewsLabel)}</div>
+</div>
+<div class="rb-item">
+<div class="rb-val">${p.clients}</div>
+<div class="rb-lbl">${esc(clientsLabel)}</div>
+</div>
+<div class="rb-item">
+<div class="rb-val">Per 1 d. d.</div>
+<div class="rb-lbl">atsakymo įsipareigojimas</div>
+</div>
+<div class="rb-item">
+<div class="rb-val">${esc(software.join(' · ') || 'Lanksčiai')}</div>
+<div class="rb-lbl">apskaitos programos</div>
+</div>
 </div>
 </section>
 
-<div class="layout">
-<div class="content">
-
-<section class="sec">
+<section class="strengths-sec">
+<div>
 <div class="eb">Stipriosios pusės</div>
-<h2 class="t">Kodėl verta rinktis</h2>
+<h2 class="t">Kuo išsiskiria ši įmonė</h2>
+<p class="sec-sub">Pagrindinės priežastys, kodėl verslai renkasi šią apskaitos komandą kasdieniam darbui ir augimui.</p>
+</div>
 <ul class="strengths">${strengthsHtml}</ul>
 </section>
 
-<section class="sec">
+<section class="work-band">
+<div class="work-head">
 <div class="eb">Darbo tvarka</div>
-<h2 class="t">Kaip dirba ${esc(p.name)}</h2>
+<h2 class="t">Kaip vyksta bendradarbiavimas</h2>
+</div>
 <div class="how">
-<div><h3>Kam tinka geriausiai</h3><p>${esc(ws.focus || p.desc)}</p></div>
-<div><h3>Dokumentai</h3><p>${esc(ws.documents || 'Dokumentai perduodami elektroniniu būdu pagal suderintą grafiką.')}</p></div>
-<div><h3>Bendravimas</h3><p>${esc(ws.communication || 'Tiesioginis ryšys su priskirtu buhalteriu darbo dienomis.')}</p></div>
+<div>
+<div class="how-ic" aria-hidden="true">${ICON.target}</div>
+<h3>Kam tinka geriausiai</h3>
+<p>${esc(ws.focus || p.desc)}</p>
 </div>
-<div class="meta-row">
-<div><h4>Apskaitos programos</h4><div class="chips">${chips(software)}</div></div>
-<div><h4>Aptarnaujamos teisinės formos</h4><div class="chips">${chips(legalForms)}</div></div>
+<div>
+<div class="how-ic" aria-hidden="true">${ICON.doc}</div>
+<h3>Dokumentų perdavimas</h3>
+<p>${esc(ws.documents || 'Dokumentai perduodami elektroniniu būdu pagal suderintą grafiką.')}</p>
 </div>
-<p class="foot">Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, ši įmonė bus rodoma jūsų pasiūlymuose.</p>
+<div>
+<div class="how-ic" aria-hidden="true">${ICON.chat}</div>
+<h3>Bendravimas ir palaikymas</h3>
+<p>${esc(ws.communication || 'Tiesioginis ryšys su priskirtu buhalteriu darbo dienomis.')}</p>
+</div>
+</div>
+<div class="cap-row">
+<div>
+<h4>Apskaitos programos</h4>
+<div class="chips">${chips(software)}</div>
+</div>
+<div>
+<h4>Aptarnaujamos teisinės formos</h4>
+<div class="chips">${chips(legalForms)}</div>
+</div>
+</div>
+<p class="cap-note">Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, ši įmonė bus rodoma tarp jūsų pasiūlymų.</p>
 </section>
 
-<section class="sec">
-<div class="eb">Bendradarbiavimo eiga</div>
+<section class="flow-sec">
+<div class="flow-head">
+<div class="eb">Kaip pradėti</div>
 <h2 class="t">Trys žingsniai iki sutarties</h2>
-<div class="steps">
-<div class="st"><span class="sn">01</span><b>Užpildykite klausimyną</b>Vieną kartą nurodote savo verslo poreikius ir mėnesio apimtis.</div>
-<div class="st"><span class="sn">02</span><b>Peržiūrėkite pasiūlymus</b>Matote šio ir kitų tinkamiausių partnerių sąlygas bei pasiūlymus.</div>
-<div class="st"><span class="sn">03</span><b>Pasirašykite internetu</b>Sutartį pasirašote kvalifikuotu el. parašu, partneris susisiekia per 1 d. d.</div>
+</div>
+<div class="timeline">
+<div class="tl-step">
+<div class="tl-dot">01</div>
+<h3>Užpildykite klausimyną</h3>
+<p>Vieną kartą nurodote savo verslo poreikius, teisinę formą ir mėnesio apimtis.</p>
+</div>
+<div class="tl-step">
+<div class="tl-dot">02</div>
+<h3>Peržiūrėkite pasiūlymus</h3>
+<p>Iškart matote šio ir kitų tinkamiausių partnerių sąlygas bei asmeninius pasiūlymus.</p>
+</div>
+<div class="tl-step">
+<div class="tl-dot">03</div>
+<h3>Pasirašykite internetu</h3>
+<p>Sutartį pasirašote kvalifikuotu el. parašu, o partneris susisiekia per 1 darbo dieną.</p>
+</div>
+</div>
+<div class="trust-strip">
+<div><span class="ti" aria-hidden="true">${ICON.shield}</span><span>Dirba pagal partnerystės sutartį su 2UNO</span></div>
+<div><span class="ti" aria-hidden="true">${ICON.chat}</span><span>Atsako ir susisiekia per 1 darbo dieną</span></div>
+<div><span class="ti" aria-hidden="true">${ICON.doc}</span><span>Sutartis pasirašoma kvalifikuotu el. parašu</span></div>
 </div>
 </section>
 
+<section class="cta-banner">
+<div class="cta-copy">
+<div class="eb">Asmeninis pasiūlymas</div>
+<h2>Sužinokite, ar ${esc(p.name)} tinka jūsų verslui</h2>
+<p>Užpildykite trumpą klausimyną apie savo veiklą ir gaukite individualų pasiūlymą be įsipareigojimų.</p>
+<p class="fine">Galutines bendradarbiavimo sąlygas patvirtina pati įmonė sutarties peržiūros etape.</p>
 </div>
-
-<aside class="side">
-<div class="panel">
-<div class="eb">Patikrintas partneris</div>
-<h2>Gaukite asmeninį pasiūlymą</h2>
-<p class="sub">Užpildykite trumpą klausimyną apie savo verslą – pamatysite tikslų šio partnerio pasiūlymą, pritaikytą jūsų veiklai.</p>
-<dl class="spec-list">
-<div><dt>Specializacija</dt><dd>${esc(p.tag)}</dd></div>
-<div><dt>Programos</dt><dd>${esc(software.join(', '))}</dd></div>
-<div><dt>Teisinės formos</dt><dd>${esc(legalForms.join(', '))}</dd></div>
-<div><dt>Atsakymo terminas</dt><dd>Per 1 darbo dieną</dd></div>
-</dl>
-<a class="cta" href="/index.html#skaiciuokle">Gauti asmeninį pasiūlymą</a>
-<a class="cta-link" href="/imones.html">Peržiūrėti kitas įmones →</a>
-<p class="note">Galutines bendradarbiavimo sąlygas ir pasiūlymą patvirtina pati įmonė sutarties peržiūros etape.</p>
-<div class="trust-list">
-<div><span class="ti">${ICON.shield}</span><span>Dirba pagal partnerystės sutartį su 2UNO</span></div>
-<div><span class="ti">${ICON.chat}</span><span>Atsako ir susisiekia per 1 darbo dieną</span></div>
-<div><span class="ti">${ICON.doc}</span><span>Sutartis pasirašoma kvalifikuotu el. parašu</span></div>
+<div class="cta-actions">
+<a class="btn-main" href="/index.html#skaiciuokle">Gauti asmeninį pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
+<a class="cta-secondary" href="/imones.html">Peržiūrėti kitas įmones →</a>
 </div>
-</div>
-</aside>
-</div>
+</section>
 </main>
 
 <footer class="site-footer">
