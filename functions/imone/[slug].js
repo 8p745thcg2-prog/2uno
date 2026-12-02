@@ -63,7 +63,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/typography.css?v=81">
+<link rel="stylesheet" href="/assets/typography.css?v=82">
 <link rel="stylesheet" href="/assets/scroll-reveal.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -104,50 +104,50 @@ a{color:inherit;text-decoration:none}
 .cp .rb-lbl{margin-top:5px;font-size:13px;color:var(--text-muted);line-height:1.35}
 
 /* 2. Stipriosios pusės – pagrindinė redakcinė sekcija su numeruotais akcentais */
-.cp .strengths-sec{margin-top:76px;display:grid;grid-template-columns:440px minmax(0,1fr);gap:36px 56px;align-items:start}
-.cp .sec-sub{margin:14px 0 0;font-size:15px;line-height:1.68;color:var(--text-secondary);max-width:38ch}
-.cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
-.cp .strengths li{position:relative;padding-top:20px;border-top:1px solid rgba(15,30,45,.1);transition:border-color .22s ease}
+.cp .strengths-sec{margin-top:96px;display:grid;grid-template-columns:440px minmax(0,1fr);gap:40px 64px;align-items:start}
+.cp .sec-sub{margin:18px 0 0;font-size:15.5px;line-height:1.76;color:var(--text-secondary);max-width:38ch}
+.cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 52px}
+.cp .strengths li{position:relative;padding-top:26px;border-top:1px solid rgba(15,30,45,.1);transition:border-color .22s ease}
 .cp .strengths li::before{content:"";position:absolute;top:-1px;left:0;width:42px;height:2px;background:var(--brand-teal);border-radius:2px;transition:width .25s ease}
 .cp .strengths li.is-hi::before{width:64px}
 .cp .strengths li:hover::before{width:84px}
-.cp .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cp .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .cp .st-num{font-size:12.5px;font-weight:var(--weight-bold);letter-spacing:.08em;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .cp .st-badge{font-size:11.5px;font-weight:var(--weight-semibold);color:var(--brand-teal-text);background:var(--brand-teal-soft);padding:3px 9px;border-radius:999px}
-.cp .strengths li p{margin:0;font-size:16px;line-height:1.58;font-weight:var(--weight-semibold);color:var(--text-primary);letter-spacing:-.006em}
+.cp .strengths li p{margin:0;font-size:16px;line-height:1.68;font-weight:var(--weight-semibold);color:var(--text-primary);letter-spacing:-.006em}
 
 /* 3. Darbo tvarka – ramus šviesus sluoksnis vizualiniam ritmui */
-.cp .work-band{margin-top:76px;padding:48px 52px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.86) 0%,rgba(244,249,252,.78) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(15,30,45,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.94)}
-.cp .work-head{max-width:58ch;margin-bottom:36px}
-.cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.cp .work-band{margin-top:96px;padding:54px 56px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.86) 0%,rgba(244,249,252,.78) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(15,30,45,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.94)}
+.cp .work-head{max-width:58ch;margin-bottom:44px}
+.cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
 .cp .how > div{min-width:0}
-.cp .how-ic{width:40px;height:40px;border-radius:12px;background:#ffffff;border:1px solid rgba(15,30,45,.075);box-shadow:0 4px 12px -6px rgba(15,30,45,.12);color:var(--brand-teal-text);padding:9px;margin-bottom:16px}
-.cp .how h3{font-size:16px;font-weight:var(--weight-semibold);margin:0 0 8px;color:var(--heading-color);line-height:1.35}
-.cp .how p{margin:0;font-size:14.5px;line-height:1.68;color:var(--text-secondary)}
+.cp .how-ic{width:40px;height:40px;border-radius:12px;background:#ffffff;border:1px solid rgba(15,30,45,.075);box-shadow:0 4px 12px -6px rgba(15,30,45,.12);color:var(--brand-teal-text);padding:9px;margin-bottom:20px}
+.cp .how h3{font-size:16.5px;font-weight:var(--weight-semibold);margin:0 0 12px;color:var(--heading-color);line-height:1.35}
+.cp .how p{margin:0;font-size:15px;line-height:1.76;color:var(--text-secondary)}
 
-.cp .cap-row{margin-top:36px;padding-top:28px;border-top:1px solid rgba(15,30,45,.08);display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;align-items:start}
-.cp .cap-row h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px;color:var(--text-muted);font-weight:var(--weight-semibold)}
-.cp .chips{display:flex;flex-wrap:wrap;gap:8px}
+.cp .cap-row{margin-top:44px;padding-top:34px;border-top:1px solid rgba(15,30,45,.08);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:start}
+.cp .cap-row h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px;color:var(--text-muted);font-weight:var(--weight-semibold)}
+.cp .chips{display:flex;flex-wrap:wrap;gap:9px}
 .cp .chip{display:inline-flex;align-items:center;padding:6px 13px;border-radius:8px;background:#ffffff;border:1px solid rgba(15,30,45,.085);box-shadow:0 1px 2px rgba(15,30,45,.03);font-size:13.5px;font-weight:var(--weight-semibold);color:var(--heading-color);line-height:1.25}
-.cp .cap-note{margin:18px 0 0;font-size:13px;color:var(--text-muted);line-height:1.6;max-width:72ch}
+.cp .cap-note{margin:22px 0 0;font-size:13.5px;color:var(--text-muted);line-height:1.68;max-width:72ch}
 
 /* 4. Bendradarbiavimo eiga – sujungta horizontali linija */
-.cp .flow-sec{margin-top:76px}
-.cp .flow-head{margin-bottom:36px}
-.cp .timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.cp .flow-sec{margin-top:96px}
+.cp .flow-head{margin-bottom:48px}
+.cp .timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
 .cp .timeline::before{content:"";position:absolute;top:21px;left:21px;right:calc(33.333% - 24px);height:1px;background:linear-gradient(90deg,rgba(56,179,179,.45) 0%,rgba(20,46,82,.14) 100%);pointer-events:none}
 .cp .tl-step{position:relative;z-index:1;min-width:0}
-.cp .tl-dot{width:42px;height:42px;border-radius:50%;background:#ffffff;border:1px solid rgba(20,46,82,.15);box-shadow:0 6px 16px -8px rgba(20,46,82,.2);display:grid;place-items:center;font-size:13px;font-weight:var(--weight-bold);color:var(--heading-color);font-variant-numeric:tabular-nums;margin-bottom:18px}
+.cp .tl-dot{width:42px;height:42px;border-radius:50%;background:#ffffff;border:1px solid rgba(20,46,82,.15);box-shadow:0 6px 16px -8px rgba(20,46,82,.2);display:grid;place-items:center;font-size:13px;font-weight:var(--weight-bold);color:var(--heading-color);font-variant-numeric:tabular-nums;margin-bottom:24px}
 .cp .tl-step:first-child .tl-dot{border-color:rgba(56,179,179,.45);color:var(--brand-teal-text)}
-.cp .tl-step h3{font-size:16px;font-weight:var(--weight-semibold);color:var(--heading-color);margin:0 0 8px;line-height:1.35}
-.cp .tl-step p{margin:0;font-size:14.5px;line-height:1.65;color:var(--text-secondary)}
+.cp .tl-step h3{font-size:16.5px;font-weight:var(--weight-semibold);color:var(--heading-color);margin:0 0 12px;line-height:1.35}
+.cp .tl-step p{margin:0;font-size:15px;line-height:1.76;color:var(--text-secondary)}
 
-.cp .trust-strip{margin-top:38px;padding-top:24px;border-top:1px solid #edf2f7;display:flex;flex-wrap:wrap;gap:14px 36px}
-.cp .trust-strip > div{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text-secondary)}
+.cp .trust-strip{margin-top:48px;padding-top:28px;border-top:1px solid #edf2f7;display:flex;flex-wrap:wrap;gap:16px 40px}
+.cp .trust-strip > div{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--text-secondary)}
 .cp .trust-strip .ti{width:17px;height:17px;flex-shrink:0;color:var(--brand-teal-text)}
 
 /* 5. Švarus, modernus apatinis CTA blokas */
-.cp .cta-banner{position:relative;margin-top:72px;padding:44px 48px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#f5f9fd 58%,#edf7f7 100%);border:1px solid rgba(20,46,82,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 48px -28px rgba(20,46,82,.18);display:flex;align-items:center;justify-content:space-between;gap:32px}
+.cp .cta-banner{position:relative;margin-top:92px;padding:48px 52px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#f5f9fd 58%,#edf7f7 100%);border:1px solid rgba(20,46,82,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 48px -28px rgba(20,46,82,.18);display:flex;align-items:center;justify-content:space-between;gap:36px}
 .cp .cta-banner::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:var(--silver-sheen);pointer-events:none}
 .cp .cta-copy{max-width:54ch}
 .cp .cta-copy h2{font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.24;letter-spacing:-.02em;font-weight:var(--weight-bold);color:var(--heading-color);margin:0 0 10px}

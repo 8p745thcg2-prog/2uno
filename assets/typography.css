@@ -97,7 +97,7 @@
   --leading-snug: 1.26;
   --leading-h3: 1.35;
   --leading-lead: 1.6;
-  --leading-base: 1.72;
+  --leading-base: 1.78;
   --tracking-h1-hero: -1.4px;
   --tracking-h1: -0.022em;
   --tracking-h2: -0.016em;
@@ -107,14 +107,14 @@
 
   /* Vieninga antraščių spalva ir vertikalus „oro“ ritmas */
   --heading-color: var(--btn-bg);
-  --section-gap: 76px;
-  --section-gap-mobile: 52px;
-  --eyebrow-gap: 12px;
-  --space-h1-bottom: 14px;
-  --space-h2-bottom: 16px;
-  --space-h3-bottom: 10px;
-  --space-intro-bottom: 34px;
-  --space-intro-bottom-mobile: 26px;
+  --section-gap: 96px;
+  --section-gap-mobile: 64px;
+  --eyebrow-gap: 14px;
+  --space-h1-bottom: 18px;
+  --space-h2-bottom: 20px;
+  --space-h3-bottom: 14px;
+  --space-intro-bottom: 48px;
+  --space-intro-bottom-mobile: 32px;
 }
 
 /* ==========================================================================
@@ -3492,14 +3492,22 @@ main.wrap > .hero > p:not(.meta) {
 }
 
 /* ---------- 13.1 Pagrindinis puslapis: #kaip sujungta horizontali linija ---------- */
+#kaip {
+  padding: 108px 0;
+}
+
+#kaip .section-head {
+  margin-bottom: 60px;
+}
+
 #kaip .steps {
-  gap: 36px;
+  gap: 56px;
 }
 
 #kaip .steps::before {
   top: 22px;
-  left: calc(16.666% + 22px);
-  right: calc(16.666% + 22px);
+  left: calc(16.666% + 24px);
+  right: calc(16.666% + 24px);
   height: 1px;
   border-top: 0;
   background: linear-gradient(90deg, rgba(56, 179, 179, 0.45) 0%, rgba(20, 46, 82, 0.16) 100%);
@@ -3510,7 +3518,7 @@ main.wrap > .hero > p:not(.meta) {
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  padding: 0 8px;
+  padding: 0 12px;
 }
 
 #kaip .step:hover {
@@ -3528,7 +3536,7 @@ main.wrap > .hero > p:not(.meta) {
   border: 1px solid rgba(20, 46, 82, 0.16);
   box-shadow: 0 6px 16px -8px rgba(20, 46, 82, 0.2);
   font-size: 0.875rem;
-  margin-bottom: 20px;
+  margin-bottom: 26px;
 }
 
 #kaip .step:first-child .step-badge {
@@ -3537,23 +3545,32 @@ main.wrap > .hero > p:not(.meta) {
 }
 
 #kaip .step h3 {
-  font-size: 1.0625rem;
-  margin-bottom: 10px;
+  font-size: 1.125rem;
+  margin-bottom: 14px;
 }
 
 #kaip .step p {
-  font-size: 0.9375rem;
-  line-height: 1.66;
+  font-size: 0.96875rem;
+  line-height: 1.78;
+  max-width: 34ch;
+}
+
+#kaip .steps-actions {
+  margin-top: 52px;
 }
 
 /* ---------- 13.2 Pagrindinis puslapis: #duk atviras redakcinis akordeonas ---------- */
+#duk .faq h2 {
+  margin-bottom: 48px;
+}
+
 #duk .faq details {
   background: transparent;
   border: 0;
   border-top: 1px solid #e6edf5;
   border-radius: 0;
   box-shadow: none;
-  padding: 22px 4px !important;
+  padding: 28px 4px !important;
   margin-bottom: 0;
   transition: border-color 0.2s ease;
 }
@@ -3573,23 +3590,23 @@ main.wrap > .hero > p:not(.meta) {
 }
 
 #duk .faq details p {
-  margin-top: 12px;
-  font-size: 0.95rem;
-  line-height: 1.72;
+  margin-top: 16px;
+  font-size: 0.96875rem;
+  line-height: 1.8;
 }
 
 /* ---------- 13.3 Kaip veikia (/kaip-tai-veikia.html – .page-how) ---------- */
 main.wrap.page-how > .steps {
   position: relative;
   gap: 0;
-  margin-top: 12px;
+  margin-top: 20px;
 }
 
 main.wrap.page-how > .steps::before {
   content: "";
   position: absolute;
-  top: 48px;
-  bottom: 48px;
+  top: 56px;
+  bottom: 56px;
   left: 21px;
   width: 1px;
   background: linear-gradient(180deg, rgba(56, 179, 179, 0.5) 0%, rgba(20, 46, 82, 0.14) 100%);
@@ -3604,13 +3621,13 @@ main.wrap.page-how > .steps .step {
   border-top: 1px solid #e6edf5;
   border-radius: 0;
   box-shadow: none;
-  padding: 32px 0;
-  gap: 28px;
+  padding: 40px 0;
+  gap: 34px;
 }
 
 main.wrap.page-how > .steps .step:first-child {
   border-top: 0;
-  padding-top: 16px;
+  padding-top: 20px;
 }
 
 main.wrap.page-how > .steps .step:hover {
@@ -3635,15 +3652,24 @@ main.wrap.page-how > .steps .step:first-child .step-badge {
 }
 
 main.wrap.page-how > .steps .step-body h2 {
-  font-size: 1.25rem;
+  font-size: 1.3125rem;
   letter-spacing: -0.014em;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+main.wrap.page-how > .steps .step-body > p {
+  line-height: 1.78;
+}
+
+main.wrap.page-how > .steps .step-points {
+  margin-top: 16px;
+  gap: 12px;
 }
 
 /* Partnerystės standartas (.grid2) – atviras redakcinis tinklelis su akcento brūkšniu */
 main.wrap.page-how > section.block .grid2 {
-  gap: 36px 48px;
-  margin-top: 40px;
+  gap: 56px 72px;
+  margin-top: 56px;
 }
 
 main.wrap.page-how > section.block .grid2 .card {
@@ -3653,7 +3679,17 @@ main.wrap.page-how > section.block .grid2 .card {
   border-top: 1px solid rgba(15, 30, 45, 0.1);
   border-radius: 0;
   box-shadow: none;
-  padding: 22px 0 4px;
+  padding: 28px 0 8px;
+}
+
+main.wrap.page-how > section.block .grid2 .card h3 {
+  font-size: 1.125rem;
+  margin-bottom: 14px;
+}
+
+main.wrap.page-how > section.block .grid2 .card p {
+  font-size: 0.96875rem;
+  line-height: 1.78;
 }
 
 main.wrap.page-how > section.block .grid2 .card::before {
@@ -3679,15 +3715,15 @@ main.wrap.page-how > section.block .grid2 .card:hover::before {
 
 /* Kam skirta 2UNO (.grid3) – rami šviesi zona vizualiniam ritmui */
 main.wrap.page-how > section.block .grid3 {
-  margin-top: 36px;
-  padding: 42px 44px;
+  margin-top: 48px;
+  padding: 52px 54px;
   border-radius: 24px;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 249, 252, 0.78) 100%);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(15, 30, 45, 0.065);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94);
-  gap: 36px;
+  gap: 48px;
 }
 
 main.wrap.page-how > section.block .grid3 .card {
@@ -3708,8 +3744,13 @@ main.wrap.page-how > section.block .grid3 .card:hover {
 }
 
 main.wrap.page-how > section.block .grid3 .card h3 {
-  font-size: 1.0625rem;
-  margin-bottom: 10px;
+  font-size: 1.125rem;
+  margin-bottom: 14px;
+}
+
+main.wrap.page-how > section.block .grid3 .card p {
+  font-size: 0.96875rem;
+  line-height: 1.78;
 }
 
 /* ---------- 13.4 Įmonių katalogas (/imones.html) ---------- */
