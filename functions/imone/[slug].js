@@ -8,15 +8,20 @@ function fmtEur(n) {
   return `${Number(n).toFixed(2).replace('.', ',')} €`;
 }
 
+function ltPlural(n, one, few, many) {
+  const abs = Math.abs(Number(n)) % 100;
+  const last = abs % 10;
+  if (abs >= 11 && abs <= 19) return many;
+  if (last === 1) return one;
+  if (last >= 2 && last <= 9) return few;
+  return many;
+}
+
 const ICON = {
-  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor"/></svg>',
-  users: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.4.1 4 1.7 4.5 4.3"/></g></svg>',
-  target: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g></svg>',
-  doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9 12.5h6M9 16h6" stroke-linecap="round"/></g></svg>',
-  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5a2 2 0 0 1-1-1.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-  calc: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></g></svg>',
-  shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.7v5.3c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.2z M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9 12.5h6M9 16h6" stroke-linecap="round"/></g></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5a2 2 0 0 1-1-1.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.7v5.3c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.2z M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
 // Orientacinis pavyzdys tiems patiems tarifams, kaip skaičiuoklėje (app.js: kiekiai virš įskaičiuoto limito).
@@ -31,7 +36,7 @@ function exampleQuote(pr) {
   };
   add(`${EXAMPLE.invoices} sąskaitų`, EXAMPLE.invoices, inc.invoices, pr.invoiceRate);
   add(`${EXAMPLE.bank} banko operacijų (importas)`, EXAMPLE.bank, inc.bank, pr.bankImportRate);
-  add(`${EXAMPLE.employees} darbuotojas`, EXAMPLE.employees, inc.employees, pr.employeeRate);
+  add(`${EXAMPLE.employees} ${ltPlural(EXAMPLE.employees, 'darbuotojas', 'darbuotojai', 'darbuotojų')}`, EXAMPLE.employees, inc.employees, pr.employeeRate);
   const total = Number(pr.base) + rows.reduce((a, r) => a + r.value, 0);
   return { rows, total };
 }
@@ -49,15 +54,16 @@ function renderPage(p, baseUrl) {
   const isPackage = pr.model === 'package';
   const modelLabel = isPackage ? 'Planas su įskaičiuotais kiekiais' : 'Bazinis mokestis + faktiniai darbai';
   const ex = exampleQuote(pr);
-  const stars = Array.from({ length: 5 }, (_, i) => `<span class="${i < Math.round(p.rating) ? 'on' : ''}">${ICON.star}</span>`).join('');
+  const reviewsLabel = `${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`;
+  const clientsLabel = `${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')} pasirinko`;
 
-  const strengthsHtml = allStrengths.map((f) => `<li><span class="ic">${ICON.check}</span><span>${esc(f)}</span></li>`).join('');
+  const strengthsHtml = allStrengths.map((f) => `<li>${esc(f)}</li>`).join('');
   const chips = (arr) => arr.map((s) => `<span class="chip">${esc(s)}</span>`).join('');
   const includedHtml = isPackage
-    ? `<ul class="inc"><li><b>${inc.invoices}</b> sąskaitų</li><li><b>${inc.bank}</b> banko operacijų</li><li><b>${inc.employees}</b> darbuotojas</li></ul>`
+    ? `<div class="inc-wrap"><div class="inc-label">Į bazinį mokestį įskaičiuota:</div><ul class="inc"><li><b>${inc.invoices}</b> ${ltPlural(inc.invoices, 'sąskaita', 'sąskaitos', 'sąskaitų')}</li><li><b>${inc.bank}</b> ${ltPlural(inc.bank, 'banko operacija', 'banko operacijos', 'banko operacijų')}</li><li><b>${inc.employees}</b> ${ltPlural(inc.employees, 'darbuotojas', 'darbuotojai', 'darbuotojų')}</li></ul></div>`
     : `<p class="muted">Į bazę kiekiai neįskaičiuoti – mokate tik už faktiškai per mėnesį atliktus darbus.</p>`;
   const annualHtml = ann.included
-    ? `<div class="ann-ok"><span class="ic">${ICON.check}</span><div><b>Įskaičiuota į mėnesinį mokestį</b><p>Metinė finansinė atskaitomybė ir metinės deklaracijos nuolatiniams klientams atskirai neapmokestinamos.</p></div></div>`
+    ? `<div class="ann-ok"><span class="ann-ic">${ICON.check}</span><div><b>Įskaičiuota į mėnesinį mokestį</b><p>Metinė finansinė atskaitomybė ir metinės deklaracijos nuolatiniams klientams atskirai neapmokestinamos.</p></div></div>`
     : `<p class="muted">Vienkartinis mokestis pagal veiklos apimtį deklaruojamu laikotarpiu.</p>
 <dl class="rates">
 <div><dt>Metinių deklaracijų bazė</dt><dd>${fmtEur(ann.base)}</dd></div>
@@ -82,100 +88,139 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/typography.css?v=67">
+<link rel="stylesheet" href="/assets/typography.css?v=76">
+<link rel="stylesheet" href="/assets/scroll-reveal.css">
 <style>
-:root{--ink:#0f2042;--muted:#4a5b75;--line:#e3e9f1;--teal:#38b3b3;--teal-d:#166e73;--teal-s:#e6f5f5;--navy:#0b2569;--navy-2:#142e52;--blue-s:#edf3fa;--paper:#ffffff}
-body{margin:0;background:#f6f8fb;color:var(--ink)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background-color:#ffffff !important;background-image:radial-gradient(circle at 15% 10%, rgba(11,37,105,0.07) 0%, transparent 28%), radial-gradient(circle at 90% 25%, rgba(56,179,179,0.08) 0%, transparent 30%), radial-gradient(circle at 10% 70%, rgba(56,179,179,0.05) 0%, transparent 26%), radial-gradient(circle at 85% 90%, rgba(11,37,105,0.06) 0%, transparent 28%) !important;background-repeat:no-repeat !important}
+body{margin:0;color:var(--text-primary)}
 a{color:inherit;text-decoration:none}
-.cp{max-width:1180px;margin:0 auto;padding:0 32px 72px}
+
+.cp{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad) 72px}
 .cp svg{width:100%;height:100%;display:block}
-.cp .back{display:inline-flex;gap:6px;margin:26px 0 18px;font-size:13px;font-weight:600;color:var(--muted)}
-.cp .back:hover{color:var(--navy)}
-.cp .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
-.cp .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 32px;box-shadow:0 1px 2px rgba(15,32,66,.04),0 10px 30px -18px rgba(15,32,66,.12)}
-.cp .card+.card{margin-top:22px}
-.cp .eb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
-.cp h2.t{font-size:22px;line-height:1.25;letter-spacing:-.02em;margin:0 0 16px;color:var(--navy-2)}
-.cp p{margin:0;line-height:1.65;color:var(--muted);font-size:15px}
-.cp .muted{color:var(--muted);font-size:14px}
-/* Hero */
-.cp .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 55%,#eef8f8 100%)}
-.cp .hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(56,179,179,.16),rgba(56,179,179,0) 70%)}
-.cp .id{display:flex;gap:20px;align-items:center;position:relative;z-index:1}
-.cp .mono{width:76px;height:76px;flex-shrink:0;border-radius:20px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:700;letter-spacing:-.02em;box-shadow:0 10px 24px -10px rgba(11,37,105,.5)}
-.cp h1{font-size:34px;line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;color:var(--navy-2)}
-.cp .tag{display:inline-flex;align-items:center;background:var(--teal-s);color:var(--teal-d);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
-.cp .lead{margin:22px 0 0;font-size:16px;color:#3c4d68;max-width:62ch;position:relative;z-index:1}
-.cp .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;position:relative;z-index:1}
-.cp .fact{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center}
-.cp .fact .fi{width:36px;height:36px;flex-shrink:0;border-radius:10px;background:var(--blue-s);color:var(--navy);padding:8px}
-.cp .fact b{display:block;font-size:17px;color:var(--navy-2);line-height:1.2}
-.cp .fact small{font-size:12.5px;color:var(--muted)}
-.cp .stars{display:inline-flex;gap:1px;vertical-align:-2px}
-.cp .stars span{width:15px;height:15px;color:#d6dde7}
-.cp .stars span.on{color:#f0b43c}
+.cp .back{display:inline-flex;align-items:center;gap:6px;margin:24px 0 18px -10px;padding:7px 10px;border-radius:var(--radius-btn);font-size:var(--text-ui);font-weight:var(--weight-medium);color:var(--text-secondary);transition:background-color .18s ease,color .18s ease}
+.cp .back:hover{background:#edf3fa;color:var(--btn-bg)}
+
+.cp .grid{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:28px;align-items:start}
+.cp .card{position:relative;background:#ffffff;border:1px solid rgba(15,30,45,.08);border-radius:18px;padding:30px 34px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 8px 24px -12px rgba(15,30,45,.06)}
+.cp .card::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--silver-sheen);pointer-events:none}
+.cp .card+.card{margin-top:20px}
+
+.cp .eb{font-size:12px;font-weight:var(--weight-bold);letter-spacing:.08em;text-transform:uppercase;color:var(--text-eyebrow-color);margin:0 0 8px}
+.cp h2.t{font-size:clamp(1.3125rem,1.65vw,1.5rem);line-height:1.28;letter-spacing:-.016em;font-weight:var(--weight-bold);margin:0 0 18px;color:var(--heading-color)}
+.cp p{margin:0;line-height:1.68;color:var(--text-secondary);font-size:var(--text-body-sm)}
+.cp .muted{color:var(--text-secondary);font-size:var(--text-ui);line-height:1.6}
+
+/* Hero kortelė */
+.cp .id{display:flex;gap:18px;align-items:center}
+.cp .mono{width:64px;height:64px;flex-shrink:0;border-radius:14px;background:var(--brand-teal-soft);color:var(--brand-teal-text);display:grid;place-items:center;font-size:26px;font-weight:var(--weight-bold);letter-spacing:-.02em}
+.cp .title-col{min-width:0}
+.cp .title-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.cp h1{font-size:clamp(1.75rem,2.4vw,2.125rem);line-height:1.18;letter-spacing:-.022em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
+.cp .tag{display:inline-flex;align-items:center;background:var(--brand-teal-soft);color:var(--brand-teal-text);padding:4px 10px;border-radius:6px;font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1.3}
+.cp .lead{margin:20px 0 0;font-size:16px;line-height:1.7;color:var(--text-secondary);max-width:64ch}
+
+.cp .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px;padding-top:22px;border-top:1px solid #edf2f7}
+.cp .fact{padding-right:20px}
+.cp .fact+.fact{padding-left:20px;border-left:1px solid #edf2f7}
+.cp .fact b{display:flex;align-items:baseline;gap:6px;font-size:18px;font-weight:var(--weight-bold);color:var(--heading-color);line-height:1.25;font-variant-numeric:tabular-nums}
+.cp .fact .star{color:#dfaa40;font-size:16px;line-height:1}
+.cp .fact small{display:block;margin-top:4px;font-size:13px;color:var(--text-muted);line-height:1.4}
+
 /* Stiprybės */
-.cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cp .strengths li{display:flex;gap:12px;align-items:flex-start;background:var(--teal-s);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5;color:#21405a;font-weight:500}
-.cp .ic{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:var(--teal);color:#fff;padding:4px;margin-top:1px}
+.cp .strengths{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid #edf2f7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.cp .strengths li{position:relative;padding-left:24px;font-size:var(--text-body-sm);line-height:1.62;color:var(--text-primary)}
+.cp .strengths li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand-teal);font-weight:var(--weight-bold)}
+
 /* Darbo tvarka */
-.cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.cp .how > div{border:1px solid var(--line);border-radius:16px;padding:18px}
-.cp .how .hi{width:40px;height:40px;border-radius:12px;background:var(--blue-s);color:var(--navy);padding:9px;margin-bottom:12px}
-.cp .how h3{font-size:15px;margin:0 0 6px;color:var(--navy-2)}
-.cp .how p{font-size:14px;line-height:1.55}
-.cp .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.cp .row2 > div{background:#f8fafd;border-radius:14px;padding:16px 18px}
-.cp .row2 h4{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:600}
-.cp .chip{display:inline-flex;margin:0 6px 6px 0;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--navy-2)}
+.cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.cp .how > div{border-top:1px solid #e6eef5;padding-top:16px;min-width:0}
+.cp .how h3{font-size:15px;font-weight:var(--weight-semibold);margin:0 0 8px;color:var(--heading-color);line-height:1.35}
+.cp .how p{font-size:var(--text-ui);line-height:1.62;color:var(--text-secondary)}
+.cp .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:24px;padding:18px 20px;border-radius:14px;background:#f8fafc;border:1px solid rgba(15,30,45,.06)}
+.cp .row2 h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px;color:var(--text-muted);font-weight:var(--weight-semibold)}
+.cp .chips{display:flex;flex-wrap:wrap;gap:7px}
+.cp .chip{display:inline-flex;align-items:center;padding:5px 11px;border-radius:8px;background:#ffffff;border:1px solid rgba(15,30,45,.1);font-size:13px;font-weight:var(--weight-semibold);color:var(--heading-color);line-height:1.25}
+
 /* Kainodara */
-.cp .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cp .pbox{border:1px solid var(--line);border-radius:16px;padding:20px}
-.cp .pbox h3{font-size:16px;margin:0 0 4px;color:var(--navy-2)}
-.cp .badge{display:inline-flex;font-size:12px;font-weight:600;color:var(--navy);background:var(--blue-s);padding:4px 10px;border-radius:999px;margin-bottom:12px}
-.cp .big{font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--navy-2);margin:6px 0 2px}
-.cp .big small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
-.cp .inc{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap}
-.cp .inc li{background:var(--teal-s);color:var(--teal-d);border-radius:10px;padding:6px 10px;font-size:13px}
-.cp .rates{margin:12px 0 0}
-.cp .rates div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
-.cp .rates dt{color:var(--muted)}
-.cp .rates dd{margin:0;font-weight:600;color:var(--navy-2);text-align:right;white-space:nowrap}
-.cp .ann-ok{display:flex;gap:12px;background:var(--teal-s);border-radius:14px;padding:14px 16px;margin-top:6px}
-.cp .ann-ok b{color:var(--teal-d);font-size:14.5px}
-.cp .ann-ok p{font-size:13.5px;margin-top:4px}
-.cp .foot{font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.55}
-/* Šoninė kortelė */
-.cp .side{position:sticky;top:96px}
-.cp .quote{background:var(--navy);color:#fff;border:0;padding:26px}
-.cp .quote .eb{color:#7fd6d6}
-.cp .quote .from{font-size:14px;color:#b9c6e0}
-.cp .quote .sum{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:4px 0 2px}
-.cp .quote .sum small{font-size:15px;font-weight:500;color:#b9c6e0;letter-spacing:0}
-.cp .quote hr{border:0;border-top:1px solid rgba(255,255,255,.14);margin:18px 0}
-.cp .quote .ex{font-size:13px;color:#b9c6e0;margin-bottom:8px}
-.cp .quote .ex b{color:#fff}
-.cp .quote table{width:100%;border-collapse:collapse;font-size:13px}
-.cp .quote td{padding:5px 0;color:#d6e0f2}
-.cp .quote td:last-child{text-align:right;color:#fff;white-space:nowrap}
-.cp .quote td small{display:block;color:#8fa3c8;font-size:11.5px}
-.cp .quote tr.tot td{border-top:1px solid rgba(255,255,255,.18);padding-top:10px;font-weight:700;color:#fff;font-size:15px}
-.cp .cta{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:18px;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:15px;transition:background .2s}
-.cp .cta:hover{background:#2fa2a2}
-.cp .cta2{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:500;font-size:14px}
-.cp .cta2:hover{background:rgba(255,255,255,.08)}
-.cp .quote .note{font-size:12px;color:#8fa3c8;margin-top:14px;line-height:1.5}
-.cp .trust{margin-top:16px;padding:18px 20px}
-.cp .trust div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.5}
-.cp .trust div+div{margin-top:12px}
-.cp .trust .ti{width:22px;height:22px;flex-shrink:0;color:var(--teal)}
+.cp .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cp .pbox{background:#fafcfd;border:1px solid rgba(15,30,45,.07);border-radius:14px;padding:22px 24px;min-width:0}
+.cp .pbox h3{font-size:16px;font-weight:var(--weight-semibold);margin:0 0 6px;color:var(--heading-color)}
+.cp .badge{display:inline-flex;align-items:center;font-size:12px;font-weight:var(--weight-semibold);color:var(--heading-color);background:#eef4f9;padding:4px 10px;border-radius:6px;margin-bottom:12px;line-height:1.25}
+.cp .big{font-size:30px;font-weight:var(--weight-bold);letter-spacing:-.025em;color:var(--heading-color);margin:4px 0 6px;line-height:1.15;font-variant-numeric:tabular-nums}
+.cp .big small{font-size:14px;font-weight:var(--weight-medium);color:var(--text-muted);letter-spacing:0}
+.cp .inc-wrap{margin-top:10px}
+.cp .inc-label{font-size:12.5px;color:var(--text-muted);margin-bottom:8px}
+.cp .inc{list-style:none;padding:0;margin:0;display:flex;gap:7px;flex-wrap:wrap}
+.cp .inc li{background:#ffffff;border:1px solid #e2e8f0;color:var(--text-primary);border-radius:8px;padding:5px 10px;font-size:13px}
+.cp .inc li b{color:var(--heading-color);font-weight:var(--weight-semibold)}
+.cp .rates{margin:14px 0 0;padding:0}
+.cp .rates div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid #e6eef5;font-size:var(--text-ui)}
+.cp .rates dt{color:var(--text-secondary)}
+.cp .rates dd{margin:0;font-weight:var(--weight-semibold);color:var(--heading-color);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cp .ann-ok{display:flex;gap:12px;align-items:flex-start;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin-top:10px}
+.cp .ann-ic{width:18px;height:18px;flex-shrink:0;color:var(--brand-teal);margin-top:2px}
+.cp .ann-ok b{display:block;color:var(--heading-color);font-size:14px;font-weight:var(--weight-semibold)}
+.cp .ann-ok p{font-size:13.5px;line-height:1.55;margin-top:4px;color:var(--text-secondary)}
+.cp .foot{font-size:13px;color:var(--text-muted);margin-top:16px;line-height:1.6}
+
 /* Žingsniai */
-.cp .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
-.cp .steps div{position:relative;padding:18px 18px 18px 58px;border-radius:16px;background:#f8fafd;font-size:14px;line-height:1.5;color:var(--muted)}
-.cp .steps div:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
-.cp .steps b{display:block;color:var(--navy-2);font-size:14.5px;margin-bottom:2px}
-@media(max-width:980px){.cp .grid{grid-template-columns:1fr;gap:18px}.cp .grid>div:first-child{display:contents}.cp .grid .card+.card{margin-top:0}.cp .hero{order:1}.cp .side{position:static;order:2}.cp .grid>div:first-child>.card:not(.hero){order:3}.cp .trust{margin-top:16px}}
-@media(max-width:720px){.cp{padding:0 16px 56px}.cp .card{padding:22px 18px;border-radius:16px}.cp h1{font-size:26px}.cp .mono{width:60px;height:60px;font-size:26px;border-radius:16px}.cp .facts,.cp .how,.cp .steps,.cp .strengths,.cp .price-grid,.cp .row2{grid-template-columns:1fr}}
+.cp .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cp .steps .st{border-top:1px solid #e6eef5;padding-top:16px;font-size:var(--text-ui);line-height:1.6;color:var(--text-secondary)}
+.cp .steps .sn{display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:6px;background:#eef4f9;color:var(--heading-color);font-size:12px;font-weight:var(--weight-bold);letter-spacing:.04em;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.cp .steps b{display:block;color:var(--heading-color);font-size:15px;font-weight:var(--weight-semibold);margin-bottom:6px;line-height:1.35}
+
+/* Šoninė kortelė (rami balta su subtilia pavyzdžio išklotine) */
+.cp .side{position:sticky;top:96px}
+.cp .quote{padding:26px 28px;border-color:rgba(20,46,82,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 14px 32px -16px rgba(15,30,45,.12)}
+.cp .quote .from{font-size:13px;color:var(--text-muted);line-height:1.45}
+.cp .quote .sum{font-size:36px;font-weight:var(--weight-bold);letter-spacing:-.03em;line-height:1.1;color:var(--heading-color);margin:4px 0 4px;font-variant-numeric:tabular-nums}
+.cp .quote .sum small{font-size:15px;font-weight:var(--weight-medium);color:var(--text-muted);letter-spacing:0}
+.cp .quote-ex{margin:18px 0 20px;padding:16px 18px;border-radius:12px;background:#f8fafc;border:1px solid rgba(15,30,45,.06)}
+.cp .quote-ex .ex{font-size:12.5px;color:var(--text-muted);margin-bottom:10px}
+.cp .quote-ex .ex b{color:var(--heading-color);font-weight:var(--weight-semibold)}
+.cp .quote-ex table{width:100%;border-collapse:collapse;font-size:13px}
+.cp .quote-ex td{padding:6px 0;color:var(--text-secondary);vertical-align:top}
+.cp .quote-ex td:last-child{text-align:right;color:var(--text-primary);font-weight:var(--weight-medium);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cp .quote-ex td small{display:block;color:var(--text-muted);font-size:11.5px;margin-top:1px}
+.cp .quote-ex tr.tot td{border-top:1px solid #e2e8f0;padding-top:10px;padding-bottom:0;font-weight:var(--weight-bold);color:var(--heading-color);font-size:14.5px}
+
+.cp .cta{display:flex;align-items:center;justify-content:center;width:100%;height:44px;border-radius:var(--radius-btn);background:var(--btn-bg);border:1px solid var(--btn-bg);color:#ffffff;font-weight:var(--weight-semibold);font-size:var(--text-ui);transition:background-color .18s ease,border-color .18s ease}
+.cp .cta:hover{background:var(--btn-bg-hover);border-color:var(--btn-bg-hover);color:#ffffff}
+.cp .cta2{display:flex;align-items:center;justify-content:center;width:100%;height:42px;margin-top:9px;border-radius:var(--radius-btn);background:#ffffff;border:1px solid var(--silver-border);color:var(--heading-color);font-weight:var(--weight-medium);font-size:var(--text-ui);transition:background-color .18s ease,border-color .18s ease}
+.cp .cta2:hover{background:var(--surface-pill);border-color:var(--silver-border-hover)}
+.cp .quote .note{font-size:12px;color:var(--text-muted);margin-top:14px;line-height:1.55}
+
+.cp .trust{margin-top:16px;padding:20px 22px}
+.cp .trust div{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--text-secondary);line-height:1.5}
+.cp .trust div+div{margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9}
+.cp .trust .ti{width:18px;height:18px;flex-shrink:0;color:var(--brand-teal-text);margin-top:2px}
+
+@media(max-width:1024px){
+  .cp .grid{grid-template-columns:1fr;gap:18px}
+  .cp .grid>div:first-child{display:contents}
+  .cp .grid .card+.card{margin-top:0}
+  .cp .hero{order:1}
+  .cp .side{position:static;order:2}
+  .cp .grid>div:first-child>.card:not(.hero){order:3}
+  .cp .trust{margin-top:16px}
+}
+@media(max-width:760px){
+  .cp{padding:0 16px 56px}
+  .cp .card{padding:22px 18px;border-radius:16px}
+  .cp .quote{padding:22px 18px}
+  .cp .id{gap:14px}
+  .cp .mono{width:50px;height:50px;font-size:20px;border-radius:12px}
+  .cp h1{font-size:23px;line-height:1.2}
+  .cp .title-row{gap:6px 10px}
+  .cp .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-top:16px;margin-top:18px}
+  .cp .fact{padding-right:10px}
+  .cp .fact+.fact{padding-left:10px}
+  .cp .fact b{font-size:15.5px;gap:4px}
+  .cp .fact small{font-size:11.5px;line-height:1.35}
+  .cp .how,.cp .steps,.cp .strengths,.cp .price-grid,.cp .row2{grid-template-columns:1fr}
+  .cp .pbox{padding:18px 16px}
+}
 </style>
 </head>
 <body>
@@ -184,14 +229,12 @@ a{color:inherit;text-decoration:none}
 <nav>
 <a href="/kaip-tai-veikia.html">Kaip veikia</a>
 <a class="current" href="/imones.html">Įmonės</a>
-<a href="/index.html#duk">Klausimai</a>
 <a class="partner-link" href="/buhalteriams.html">Buhalteriams</a>
 </nav>
 <a class="navcta" href="/index.html#skaiciuokle">Rasti buhalterį</a>
 <details class="nav-mobile"><summary class="nav-toggle" aria-label="Meniu"><span aria-hidden="true"></span></summary><div class="nav-mobile-panel" aria-label="Navigacija">
 <a href="/kaip-tai-veikia.html">Kaip veikia</a>
 <a class="current" href="/imones.html">Įmonės</a>
-<a href="/index.html#duk">Klausimai</a>
 <a class="partner-link" href="/buhalteriams.html">Buhalteriams</a>
 </div></details>
 </header>
@@ -204,13 +247,15 @@ a{color:inherit;text-decoration:none}
 <section class="card hero">
 <div class="id">
 <div class="mono" aria-hidden="true">${esc(p.mark)}</div>
-<div><h1>${esc(p.name)}</h1><span class="tag">${esc(p.tag)}</span></div>
+<div class="title-col">
+<div class="title-row"><h1>${esc(p.name)}</h1><span class="tag">${esc(p.tag)}</span></div>
+</div>
 </div>
 <p class="lead">${esc(p.summary || p.desc)}</p>
 <div class="facts">
-<div class="fact"><span class="fi">${ICON.star}</span><div><b>${ratingStr} <span class="stars" aria-label="${ratingStr} iš 5">${stars}</span></b><small>${p.reviews} atsiliepimai</small></div></div>
-<div class="fact"><span class="fi">${ICON.users}</span><div><b>${p.clients}</b><small>klientų pasirinko</small></div></div>
-<div class="fact"><span class="fi">${ICON.calc}</span><div><b>nuo ${pr.base} €</b><small>per mėn. be PVM</small></div></div>
+<div class="fact"><b><span class="star" aria-hidden="true">★</span> ${ratingStr}</b><small>${esc(reviewsLabel)}</small></div>
+<div class="fact"><b>${p.clients}</b><small>${esc(clientsLabel)}</small></div>
+<div class="fact"><b>nuo ${pr.base} €</b><small>per mėn. be PVM</small></div>
 </div>
 </section>
 
@@ -224,13 +269,13 @@ a{color:inherit;text-decoration:none}
 <div class="eb">Darbo tvarka</div>
 <h2 class="t">Kaip dirba ${esc(p.name)}</h2>
 <div class="how">
-<div><div class="hi">${ICON.target}</div><h3>Kam tinka geriausiai</h3><p>${esc(ws.focus || p.desc)}</p></div>
-<div><div class="hi">${ICON.doc}</div><h3>Dokumentai</h3><p>${esc(ws.documents || 'Dokumentai perduodami elektroniniu būdu pagal suderintą grafiką.')}</p></div>
-<div><div class="hi">${ICON.chat}</div><h3>Bendravimas</h3><p>${esc(ws.communication || 'Tiesioginis ryšys su priskirtu buhalteriu darbo dienomis.')}</p></div>
+<div><h3>Kam tinka geriausiai</h3><p>${esc(ws.focus || p.desc)}</p></div>
+<div><h3>Dokumentai</h3><p>${esc(ws.documents || 'Dokumentai perduodami elektroniniu būdu pagal suderintą grafiką.')}</p></div>
+<div><h3>Bendravimas</h3><p>${esc(ws.communication || 'Tiesioginis ryšys su priskirtu buhalteriu darbo dienomis.')}</p></div>
 </div>
 <div class="row2">
-<div><h4>Apskaitos programos</h4>${chips(software)}</div>
-<div><h4>Aptarnaujamos teisinės formos</h4>${chips(legalForms)}</div>
+<div><h4>Apskaitos programos</h4><div class="chips">${chips(software)}</div></div>
+<div><h4>Aptarnaujamos teisinės formos</h4><div class="chips">${chips(legalForms)}</div></div>
 </div>
 <p class="foot">Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, ši įmonė bus rodoma jūsų palyginime.</p>
 </section>
@@ -264,9 +309,9 @@ ${annualHtml}
 <div class="eb">Kaip pradėti</div>
 <h2 class="t">Trys žingsniai iki sutarties</h2>
 <div class="steps">
-<div><b>Užpildykite klausimyną</b>Vieną kartą nurodote savo verslo duomenis ir mėnesio apimtis.</div>
-<div><b>Palyginkite pasiūlymus</b>Matote ${esc(p.name)} ir kitų partnerių orientacines kainas.</div>
-<div><b>Pasirašykite internetu</b>Sutartį pasirašote kvalifikuotu el. parašu, partneris susisiekia per 1 d. d.</div>
+<div class="st"><span class="sn">01</span><b>Užpildykite klausimyną</b>Vieną kartą nurodote savo verslo duomenis ir mėnesio apimtis.</div>
+<div class="st"><span class="sn">02</span><b>Palyginkite pasiūlymus</b>Matote ${esc(p.name)} ir kitų partnerių orientacines kainas.</div>
+<div class="st"><span class="sn">03</span><b>Pasirašykite internetu</b>Sutartį pasirašote kvalifikuotu el. parašu, partneris susisiekia per 1 d. d.</div>
 </div>
 </section>
 
@@ -278,13 +323,14 @@ ${annualHtml}
 <div class="from">Bazinis mokestis</div>
 <div class="sum">${pr.base} € <small>/ mėn.</small></div>
 <div class="from">be PVM · ${ann.included ? 'metinės deklaracijos įskaičiuotos' : 'metinės deklaracijos atskirai'}</div>
-<hr>
+<div class="quote-ex">
 <div class="ex">Pavyzdys: <b>mažai MB ar UAB</b> per mėnesį</div>
 <table>
 <tr><td>Bazinis mokestis</td><td>${fmtEur(pr.base)}</td></tr>
 ${ex.rows.map((r) => `<tr><td>${esc(r.label)}<small>${esc(r.detail)}</small></td><td>${r.value ? fmtEur(r.value) : '0,00 €'}</td></tr>`).join('')}
 <tr class="tot"><td>Iš viso per mėn.</td><td>${fmtEur(ex.total)}</td></tr>
 </table>
+</div>
 <a class="cta" href="/index.html#skaiciuokle">Gauti tikslią kainą</a>
 <a class="cta2" href="/imones.html">Palyginti su kitomis įmonėmis</a>
 <p class="note">Pavyzdys be papildomų paslaugų. Galutinę kainą ir sąlygas patvirtina pati įmonė sutarties peržiūros etape.</p>
@@ -347,6 +393,8 @@ ${JSON.stringify({
   aggregateRating: { '@type': 'AggregateRating', ratingValue: String(p.rating), reviewCount: String(p.reviews) },
 })}
 </script>
+<link rel="stylesheet" href="/assets/cookie-consent.css">
+<script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
 `;
