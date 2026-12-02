@@ -14,31 +14,29 @@
 
   jump.innerHTML = providers.map((p) => `<a href="#imone-${esc(p.slug)}">${esc(p.name)}</a>`).join('');
 
+  const ltPlural = (n, one, few, many) => {
+    const abs = Math.abs(Number(n)) % 100;
+    const last = abs % 10;
+    if (abs >= 11 && abs <= 19) return many;
+    if (last === 1) return one;
+    if (last >= 2 && last <= 9) return few;
+    return many;
+  };
+
   list.innerHTML = providers.map((p) => {
     const ratingStr = p.rating.toFixed(1).replace('.', ',');
-    const featuresHtml = p.features.map((f) => `<li>${esc(f)}</li>`).join('');
-    const softwareStr = Array.isArray(p.software) && p.software.length ? p.software.join(', ') : '';
-    const pricingSummary = p.pricing
-      ? `Nuo ${p.pricing.base} € / mėn. · ${p.pricing.annual && p.pricing.annual.included ? 'metinės įskaičiuotos' : 'metinės skaičiuojamos atskirai'}`
-      : '';
-    const metaItems = [];
-    if (softwareStr) metaItems.push(`<span><small>Programos</small><b>${esc(softwareStr)}</b></span>`);
-    if (pricingSummary) metaItems.push(`<span><small>Kainodara</small><b>${esc(pricingSummary)}</b></span>`);
-    const metaHtml = metaItems.length ? `<div class="company-meta">${metaItems.join('')}</div>` : '';
-    return `<article class="company" id="imone-${esc(p.slug)}">
-<div class="company-head">
-<div class="company-id">
-<div class="monogram">${esc(p.mark)}</div>
-<div class="company-title">
-<div class="company-name-row"><h2>${esc(p.name)}</h2><span class="tag">${esc(p.tag)}</span></div>
-<div class="stats"><span><span class="star">★</span> <b>${ratingStr}</b> · ${p.reviews} atsiliepimai</span><span>Pasirinko <b>${p.clients}</b> klientai</span></div>
-</div>
-</div>
-</div>
-<p class="desc">${esc(p.desc)}</p>
-<ul class="features">${featuresHtml}</ul>
-${metaHtml}
-<div class="company-actions"><a class="btn" href="index.html#skaiciuokle">Gauti orientacinę kainą</a><a class="btn light" href="imone/${esc(p.slug)}">Plačiau apie šią įmonę →</a></div>
+    const strong = p.features.slice(0, 3).map((f, i) => `<li><span class="ic-num">0${i + 1}</span><span>${esc(f)}</span></li>`).join('');
+    const softwareStr = Array.isArray(p.software) && p.software.length ? p.software.join(', ') : '—';
+    const annual = p.pricing && p.pricing.annual && p.pricing.annual.included ? 'Įskaičiuotos' : 'Atskirai';
+    const price = p.pricing ? `nuo ${p.pricing.base} € / mėn.` : '—';
+    const ratingLine = `<span class="ic-star" aria-hidden="true">★</span> <b>${ratingStr}</b> · ${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')} · Pasirinko ${p.clients} ${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')}`;
+    return `<article class="ic" id="imone-${esc(p.slug)}">
+<header class="ic-head"><div class="ic-mono">${esc(p.mark)}</div><div class="ic-ht"><h2>${esc(p.name)}</h2><span class="ic-tag">${esc(p.tag)}</span></div></header>
+<div class="ic-rating">${ratingLine}</div>
+<p class="ic-desc">${esc(p.desc)}</p>
+<div class="ic-strong"><div class="ic-ey">Pagrindiniai privalumai</div><ol>${strong}</ol></div>
+<dl class="ic-dl"><div><dt>Kaina</dt><dd>${esc(price)}</dd></div><div><dt>Apskaitos programos</dt><dd>${esc(softwareStr)}</dd></div><div><dt>Metinės deklaracijos</dt><dd>${annual}</dd></div></dl>
+<div class="ic-actions"><a class="ic-btn" href="index.html#skaiciuokle">Gauti orientacinę kainą</a><a class="ic-link" href="imone/${esc(p.slug)}">Visas profilis →</a></div>
 </article>`;
   }).join('');
 
