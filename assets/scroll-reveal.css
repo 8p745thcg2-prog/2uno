@@ -4,4 +4,4 @@
 
 /* Teksto spalva (T3): antraštės ir pagrindinis tekstas juodas vietoj logo mėlynos.
    Logo, mygtukai ir žali akcentai nekeičiami. html:root nusveria kiekvieno puslapio :root kintamuosius. */
-html:root{--ink:#111111 !important;--text-primary:#111111 !important}
+html:root{--ink:#111111 !important;--text-primary:#111111 !important;--heading-color:#111111 !important}
