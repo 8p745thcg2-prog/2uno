@@ -24,23 +24,6 @@ const ICON = {
   shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.7v5.3c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.2z M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
-// Orientacinis pavyzdys tiems patiems tarifams, kaip skaičiuoklėje (app.js: kiekiai virš įskaičiuoto limito).
-const EXAMPLE = { invoices: 25, bank: 40, employees: 1 };
-
-function exampleQuote(pr) {
-  const inc = pr.included || { invoices: 0, bank: 0, employees: 0 };
-  const rows = [];
-  const add = (label, qty, included, rate) => {
-    const units = Math.max(0, qty - (included || 0));
-    rows.push({ label, detail: units ? `${units} × ${fmtEur(rate)}` : 'įskaičiuota', value: units * rate });
-  };
-  add(`${EXAMPLE.invoices} sąskaitų`, EXAMPLE.invoices, inc.invoices, pr.invoiceRate);
-  add(`${EXAMPLE.bank} banko operacijų (importas)`, EXAMPLE.bank, inc.bank, pr.bankImportRate);
-  add(`${EXAMPLE.employees} ${ltPlural(EXAMPLE.employees, 'darbuotojas', 'darbuotojai', 'darbuotojų')}`, EXAMPLE.employees, inc.employees, pr.employeeRate);
-  const total = Number(pr.base) + rows.reduce((a, r) => a + r.value, 0);
-  return { rows, total };
-}
-
 function renderPage(p, baseUrl) {
   const url = `${baseUrl}/imone/${p.slug}`;
   const ratingStr = p.rating.toFixed(1).replace('.', ',');
@@ -53,7 +36,6 @@ function renderPage(p, baseUrl) {
   const ann = pr.annual || { included: false, base: 0, member: 8, employee: 4, asset: 2, vehicle: 15 };
   const isPackage = pr.model === 'package';
   const modelLabel = isPackage ? 'Planas su įskaičiuotais kiekiais' : 'Bazinis mokestis + faktiniai darbai';
-  const ex = exampleQuote(pr);
   const reviewsLabel = `${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`;
   const clientsLabel = `${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')} pasirinko`;
 
@@ -80,7 +62,7 @@ function renderPage(p, baseUrl) {
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} – ${esc(p.tag)} | 2UNO</title>
-<meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Peržiūrėkite specializaciją, apskaitos programas, kainodarą ir reitingą, tada gaukite orientacinę kainą per 2UNO.">
+<meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Peržiūrėkite specializaciją, stipriąsias puses, apskaitos programas ir bendradarbiavimo sąlygas per 2UNO.">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(p.name)} | 2UNO">
 <meta property="og:description" content="${esc(p.tag)}: ${esc(p.desc)}">
@@ -101,7 +83,7 @@ a{color:inherit;text-decoration:none}
 .cp .back{display:inline-flex;align-items:center;gap:6px;margin:24px 0 18px -10px;padding:7px 10px;border-radius:var(--radius-btn);font-size:var(--text-ui);font-weight:var(--weight-medium);color:var(--text-secondary);transition:background-color .18s ease,color .18s ease}
 .cp .back:hover{background:#edf3fa;color:var(--btn-bg)}
 
-.cp .grid{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:28px;align-items:start}
+.cp .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
 .cp .card{position:relative;background:#ffffff;border:1px solid rgba(15,30,45,.08);border-radius:18px;padding:30px 34px;box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 8px 24px -12px rgba(15,30,45,.06)}
 .cp .card::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--silver-sheen);pointer-events:none}
 .cp .card+.card{margin-top:20px}
@@ -128,8 +110,8 @@ a{color:inherit;text-decoration:none}
 .cp .fact small{display:block;margin-top:4px;font-size:13px;color:var(--text-muted);line-height:1.4}
 
 /* Stiprybės */
-.cp .strengths{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid #edf2f7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
-.cp .strengths li{position:relative;padding-left:24px;font-size:var(--text-body-sm);line-height:1.62;color:var(--text-primary)}
+.cp .strengths{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid #edf2f7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.cp .strengths li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.62;color:var(--text-primary);font-weight:var(--weight-medium)}
 .cp .strengths li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand-teal);font-weight:var(--weight-bold)}
 
 /* Darbo tvarka */
@@ -170,45 +152,39 @@ a{color:inherit;text-decoration:none}
 .cp .steps .sn{display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:6px;background:#eef4f9;color:var(--heading-color);font-size:12px;font-weight:var(--weight-bold);letter-spacing:.04em;margin-bottom:10px;font-variant-numeric:tabular-nums}
 .cp .steps b{display:block;color:var(--heading-color);font-size:15px;font-weight:var(--weight-semibold);margin-bottom:6px;line-height:1.35}
 
-/* Šoninė kortelė (rami balta su subtilia pavyzdžio išklotine) */
+/* Šoninė partnerio santraukos kortelė */
 .cp .side{position:sticky;top:96px}
-.cp .quote{padding:26px 28px;border-color:rgba(20,46,82,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 14px 32px -16px rgba(15,30,45,.12)}
-.cp .quote .from{font-size:13px;color:var(--text-muted);line-height:1.45}
-.cp .quote .sum{font-size:36px;font-weight:var(--weight-bold);letter-spacing:-.03em;line-height:1.1;color:var(--heading-color);margin:4px 0 4px;font-variant-numeric:tabular-nums}
-.cp .quote .sum small{font-size:15px;font-weight:var(--weight-medium);color:var(--text-muted);letter-spacing:0}
-.cp .quote-ex{margin:18px 0 20px;padding:16px 18px;border-radius:12px;background:#f8fafc;border:1px solid rgba(15,30,45,.06)}
-.cp .quote-ex .ex{font-size:12.5px;color:var(--text-muted);margin-bottom:10px}
-.cp .quote-ex .ex b{color:var(--heading-color);font-weight:var(--weight-semibold)}
-.cp .quote-ex table{width:100%;border-collapse:collapse;font-size:13px}
-.cp .quote-ex td{padding:6px 0;color:var(--text-secondary);vertical-align:top}
-.cp .quote-ex td:last-child{text-align:right;color:var(--text-primary);font-weight:var(--weight-medium);white-space:nowrap;font-variant-numeric:tabular-nums}
-.cp .quote-ex td small{display:block;color:var(--text-muted);font-size:11.5px;margin-top:1px}
-.cp .quote-ex tr.tot td{border-top:1px solid #e2e8f0;padding-top:10px;padding-bottom:0;font-weight:var(--weight-bold);color:var(--heading-color);font-size:14.5px}
+.cp .summary-card{padding:26px 28px;border-color:rgba(20,46,82,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 14px 32px -16px rgba(15,30,45,.12)}
+.cp .summary-card h2{font-size:20px;line-height:1.3;letter-spacing:-.015em;font-weight:var(--weight-bold);color:var(--heading-color);margin:0 0 8px}
+.cp .summary-card .sub{font-size:var(--text-ui);line-height:1.6;color:var(--text-secondary);margin:0}
+.cp .summary-list{margin:20px 0;padding:0;border-top:1px solid #edf2f7}
+.cp .summary-list div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid #edf2f7;font-size:13.5px}
+.cp .summary-list dt{color:var(--text-muted);flex-shrink:0}
+.cp .summary-list dd{margin:0;font-weight:var(--weight-semibold);color:var(--heading-color);text-align:right;font-variant-numeric:tabular-nums}
 
 .cp .cta{display:flex;align-items:center;justify-content:center;width:100%;height:44px;border-radius:var(--radius-btn);background:var(--btn-bg);border:1px solid var(--btn-bg);color:#ffffff;font-weight:var(--weight-semibold);font-size:var(--text-ui);transition:background-color .18s ease,border-color .18s ease}
 .cp .cta:hover{background:var(--btn-bg-hover);border-color:var(--btn-bg-hover);color:#ffffff}
 .cp .cta2{display:flex;align-items:center;justify-content:center;width:100%;height:42px;margin-top:9px;border-radius:var(--radius-btn);background:#ffffff;border:1px solid var(--silver-border);color:var(--heading-color);font-weight:var(--weight-medium);font-size:var(--text-ui);transition:background-color .18s ease,border-color .18s ease}
 .cp .cta2:hover{background:var(--surface-pill);border-color:var(--silver-border-hover)}
-.cp .quote .note{font-size:12px;color:var(--text-muted);margin-top:14px;line-height:1.55}
+.cp .summary-card .note{font-size:12px;color:var(--text-muted);margin-top:14px;line-height:1.55}
 
-.cp .trust{margin-top:16px;padding:20px 22px}
-.cp .trust div{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--text-secondary);line-height:1.5}
-.cp .trust div+div{margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9}
-.cp .trust .ti{width:18px;height:18px;flex-shrink:0;color:var(--brand-teal-text);margin-top:2px}
+.cp .trust-list{margin-top:20px;padding-top:18px;border-top:1px solid #edf2f7}
+.cp .trust-list div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text-secondary);line-height:1.5}
+.cp .trust-list div+div{margin-top:10px}
+.cp .trust-list .ti{width:17px;height:17px;flex-shrink:0;color:var(--brand-teal-text);margin-top:2px}
 
 @media(max-width:1024px){
   .cp .grid{grid-template-columns:1fr;gap:18px}
   .cp .grid>div:first-child{display:contents}
   .cp .grid .card+.card{margin-top:0}
   .cp .hero{order:1}
-  .cp .side{position:static;order:2}
-  .cp .grid>div:first-child>.card:not(.hero){order:3}
-  .cp .trust{margin-top:16px}
+  .cp .side{position:static;order:3}
+  .cp .grid>div:first-child>.card:not(.hero){order:2}
 }
 @media(max-width:760px){
   .cp{padding:0 16px 56px}
   .cp .card{padding:22px 18px;border-radius:16px}
-  .cp .quote{padding:22px 18px}
+  .cp .summary-card{padding:22px 18px}
   .cp .id{gap:14px}
   .cp .mono{width:50px;height:50px;font-size:20px;border-radius:12px}
   .cp h1{font-size:23px;line-height:1.2}
@@ -255,7 +231,7 @@ a{color:inherit;text-decoration:none}
 <div class="facts">
 <div class="fact"><b><span class="star" aria-hidden="true">★</span> ${ratingStr}</b><small>${esc(reviewsLabel)}</small></div>
 <div class="fact"><b>${p.clients}</b><small>${esc(clientsLabel)}</small></div>
-<div class="fact"><b>nuo ${pr.base} €</b><small>per mėn. be PVM</small></div>
+<div class="fact"><b>per 1 d. d.</b><small>atsakymo terminas</small></div>
 </div>
 </section>
 
@@ -277,11 +253,11 @@ a{color:inherit;text-decoration:none}
 <div><h4>Apskaitos programos</h4><div class="chips">${chips(software)}</div></div>
 <div><h4>Aptarnaujamos teisinės formos</h4><div class="chips">${chips(legalForms)}</div></div>
 </div>
-<p class="foot">Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, ši įmonė bus rodoma jūsų palyginime.</p>
+<p class="foot">Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, ši įmonė bus rodoma jūsų pasiūlymuose.</p>
 </section>
 
 <section class="card" id="kainodara">
-<div class="eb">Kainodara</div>
+<div class="eb">Kainodaros principai</div>
 <h2 class="t">Aiškūs įkainiai be staigmenų</h2>
 <div class="price-grid">
 <div class="pbox">
@@ -310,7 +286,7 @@ ${annualHtml}
 <h2 class="t">Trys žingsniai iki sutarties</h2>
 <div class="steps">
 <div class="st"><span class="sn">01</span><b>Užpildykite klausimyną</b>Vieną kartą nurodote savo verslo duomenis ir mėnesio apimtis.</div>
-<div class="st"><span class="sn">02</span><b>Palyginkite pasiūlymus</b>Matote ${esc(p.name)} ir kitų partnerių orientacines kainas.</div>
+<div class="st"><span class="sn">02</span><b>Peržiūrėkite pasiūlymus</b>Matote šio ir kitų tinkamiausių partnerių sąlygas bei orientacines kainas.</div>
 <div class="st"><span class="sn">03</span><b>Pasirašykite internetu</b>Sutartį pasirašote kvalifikuotu el. parašu, partneris susisiekia per 1 d. d.</div>
 </div>
 </section>
@@ -318,27 +294,24 @@ ${annualHtml}
 </div>
 
 <aside class="side">
-<div class="card quote">
-<div class="eb">Orientacinė kaina</div>
-<div class="from">Bazinis mokestis</div>
-<div class="sum">${pr.base} € <small>/ mėn.</small></div>
-<div class="from">be PVM · ${ann.included ? 'metinės deklaracijos įskaičiuotos' : 'metinės deklaracijos atskirai'}</div>
-<div class="quote-ex">
-<div class="ex">Pavyzdys: <b>mažai MB ar UAB</b> per mėnesį</div>
-<table>
-<tr><td>Bazinis mokestis</td><td>${fmtEur(pr.base)}</td></tr>
-${ex.rows.map((r) => `<tr><td>${esc(r.label)}<small>${esc(r.detail)}</small></td><td>${r.value ? fmtEur(r.value) : '0,00 €'}</td></tr>`).join('')}
-<tr class="tot"><td>Iš viso per mėn.</td><td>${fmtEur(ex.total)}</td></tr>
-</table>
-</div>
-<a class="cta" href="/index.html#skaiciuokle">Gauti tikslią kainą</a>
-<a class="cta2" href="/imones.html">Palyginti su kitomis įmonėmis</a>
-<p class="note">Pavyzdys be papildomų paslaugų. Galutinę kainą ir sąlygas patvirtina pati įmonė sutarties peržiūros etape.</p>
-</div>
-<div class="card trust">
+<div class="card summary-card">
+<div class="eb">Patikrintas partneris</div>
+<h2>Gaukite asmeninį pasiūlymą</h2>
+<p class="sub">Užpildykite trumpą klausimyną apie savo verslą – šio partnerio orientacinę kainą pagal jūsų apimtis pamatysite iškart.</p>
+<dl class="summary-list">
+<div><dt>Bazinis mokestis</dt><dd>nuo ${pr.base} € / mėn.</dd></div>
+<div><dt>Metinės deklaracijos</dt><dd>${ann.included ? 'Įskaičiuotos' : 'Skaičiuojamos atskirai'}</dd></div>
+<div><dt>Programos</dt><dd>${esc(software.join(', '))}</dd></div>
+<div><dt>Teisinės formos</dt><dd>${esc(legalForms.join(', '))}</dd></div>
+</dl>
+<a class="cta" href="/index.html#skaiciuokle">Gauti orientacinę kainą</a>
+<a class="cta2" href="/imones.html">Peržiūrėti kitas įmones</a>
+<p class="note">Galutinę kainą ir sąlygas patvirtina pati įmonė sutarties peržiūros etape.</p>
+<div class="trust-list">
 <div><span class="ti">${ICON.shield}</span><span>Dirba pagal partnerystės sutartį su 2UNO</span></div>
 <div><span class="ti">${ICON.chat}</span><span>Atsako ir susisiekia per 1 darbo dieną</span></div>
 <div><span class="ti">${ICON.doc}</span><span>Sutartis pasirašoma kvalifikuotu el. parašu</span></div>
+</div>
 </div>
 </aside>
 </div>
