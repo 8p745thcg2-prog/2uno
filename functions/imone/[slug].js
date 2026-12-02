@@ -27,8 +27,8 @@ function renderPage(p, baseUrl) {
   const features = Array.isArray(p.features) ? p.features : [];
   const highlights = Array.isArray(p.highlights) ? p.highlights : [];
   const allStrengths = [
-    ...features.map((text) => ({ text, highlight: false })),
     ...highlights.map((text) => ({ text, highlight: true })),
+    ...features.map((text) => ({ text, highlight: false })),
   ];
   const software = Array.isArray(p.software) ? p.software : [];
   const legalForms = Array.isArray(p.legalForms) ? p.legalForms : ['UAB', 'MB'];
@@ -105,12 +105,13 @@ a{color:inherit;text-decoration:none}
 .cp .rb-lbl{margin-top:5px;font-size:13px;color:var(--text-muted);line-height:1.35}
 
 /* 2. Stipriosios pusės – pagrindinė redakcinė sekcija su numeruotais akcentais */
-.cp .strengths-sec{margin-top:76px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px 56px;align-items:start}
-.cp .sec-sub{margin:14px 0 0;font-size:15px;line-height:1.68;color:var(--text-secondary)}
+.cp .strengths-sec{margin-top:76px;display:grid;grid-template-columns:390px minmax(0,1fr);gap:36px 56px;align-items:start}
+.cp .sec-sub{margin:14px 0 0;font-size:15px;line-height:1.68;color:var(--text-secondary);max-width:38ch}
 .cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
 .cp .strengths li{position:relative;padding-top:20px;border-top:1px solid rgba(15,30,45,.1);transition:border-color .22s ease}
 .cp .strengths li::before{content:"";position:absolute;top:-1px;left:0;width:42px;height:2px;background:var(--brand-teal);border-radius:2px;transition:width .25s ease}
-.cp .strengths li:hover::before{width:76px}
+.cp .strengths li.is-hi::before{width:64px}
+.cp .strengths li:hover::before{width:84px}
 .cp .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .cp .st-num{font-size:12.5px;font-weight:var(--weight-bold);letter-spacing:.08em;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .cp .st-badge{font-size:11.5px;font-weight:var(--weight-semibold);color:var(--brand-teal-text);background:var(--brand-teal-soft);padding:3px 9px;border-radius:999px}
