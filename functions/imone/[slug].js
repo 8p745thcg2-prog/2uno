@@ -63,7 +63,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/typography.css?v=79">
+<link rel="stylesheet" href="/assets/typography.css?v=80">
 <link rel="stylesheet" href="/assets/scroll-reveal.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -116,8 +116,8 @@ a{color:inherit;text-decoration:none}
 .cp .st-badge{font-size:11.5px;font-weight:var(--weight-semibold);color:var(--brand-teal-text);background:var(--brand-teal-soft);padding:3px 9px;border-radius:999px}
 .cp .strengths li p{margin:0;font-size:16px;line-height:1.58;font-weight:var(--weight-semibold);color:var(--text-primary);letter-spacing:-.006em}
 
-/* 3. Darbo tvarka – ramus toninis foninis sluoksnis vizualiniam ritmui */
-.cp .work-band{margin-top:76px;padding:48px 52px;border-radius:24px;background:linear-gradient(160deg,rgba(244,248,252,.88) 0%,rgba(247,251,252,.72) 100%);border:1px solid rgba(15,30,45,.065)}
+/* 3. Darbo tvarka – ramus šviesus sluoksnis, subtiliai derantis prie puslapio fono */
+.cp .work-band{margin-top:76px;padding:48px 52px;border-radius:24px;background:rgba(255,255,255,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(15,30,45,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.92)}
 .cp .work-head{max-width:58ch;margin-bottom:36px}
 .cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 .cp .how > div{min-width:0}
@@ -147,7 +147,7 @@ a{color:inherit;text-decoration:none}
 .cp .trust-strip .ti{width:17px;height:17px;flex-shrink:0;color:var(--brand-teal-text)}
 
 /* 5. Švarus, modernus apatinis CTA blokas */
-.cp .cta-banner{position:relative;margin-top:72px;padding:44px 48px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#f5f9fd 58%,#edf7f7 100%);border:1px solid rgba(20,46,82,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 48px -28px rgba(20,46,82,.18);display:flex;align-items:center;justify-content:space-between;gap:32px}
+.cp .cta-banner{position:relative;margin-top:72px;padding:44px 48px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(249,251,253,.86) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(15,30,45,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 16px 40px -24px rgba(20,46,82,.14);display:flex;align-items:center;justify-content:space-between;gap:32px}
 .cp .cta-banner::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:var(--silver-sheen);pointer-events:none}
 .cp .cta-copy{max-width:54ch}
 .cp .cta-copy h2{font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.24;letter-spacing:-.02em;font-weight:var(--weight-bold);color:var(--heading-color);margin:0 0 10px}
