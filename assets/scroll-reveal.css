@@ -5,3 +5,6 @@
 /* Svetainės fonas: labai blankus smulkus žalių 2UNO logo svarstyklių raštas su taškeliais per visą puslapį.
    Didesnis specifiškumas (html:root) nusveria senąją fono eilutę kiekvieno HTML <head> gale. */
 html:root,html:root>body{background-color:#ffffff !important;background-image:url("bg-pattern.svg") !important;background-size:80px 80px !important;background-repeat:repeat !important}
+
+/* Navigacijos juosta: balta su permatomumu (fonas šiek tiek matosi per suliejimą). */
+html:root body>header,html:root header:has(.brand-logo){background:rgba(255,255,255,.82) !important}
