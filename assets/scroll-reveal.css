@@ -1,3 +1,7 @@
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
 .reveal.is-visible{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.reveal{transition:none;opacity:1;transform:none}}
+
+/* Teksto spalva (T2): antraštės ir pagrindinis tekstas beveik juodas su mėlynu atspalviu vietoj logo mėlynos.
+   Logo, mygtukai ir žali akcentai nekeičiami. html:root nusveria kiekvieno puslapio :root kintamuosius. */
+html:root{--ink:#0f172a !important;--text-primary:#0f172a !important}
