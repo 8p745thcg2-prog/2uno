@@ -63,11 +63,11 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/typography.css?v=80">
+<link rel="stylesheet" href="/assets/typography.css?v=81">
 <link rel="stylesheet" href="/assets/scroll-reveal.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html,body{background-color:#ffffff !important;background-image:radial-gradient(circle at 14% 8%, rgba(11,37,105,0.065) 0%, transparent 28%), radial-gradient(circle at 88% 22%, rgba(56,179,179,0.08) 0%, transparent 32%), radial-gradient(circle at 12% 68%, rgba(56,179,179,0.045) 0%, transparent 28%), radial-gradient(circle at 86% 90%, rgba(11,37,105,0.055) 0%, transparent 28%) !important;background-repeat:no-repeat !important}
+html,body{background-color:#f7fafd !important;background-image:radial-gradient(ellipse 75% 55% at 14% 8%, rgba(11,37,105,0.045) 0%, transparent 65%), radial-gradient(ellipse 70% 55% at 88% 22%, rgba(56,179,179,0.07) 0%, transparent 68%), radial-gradient(ellipse 65% 50% at 16% 72%, rgba(56,179,179,0.055) 0%, transparent 66%), radial-gradient(ellipse 70% 55% at 86% 92%, rgba(56,179,179,0.06) 0%, transparent 68%), linear-gradient(135deg,#ffffff 0%,#f7fafd 52%,#f0f8f8 100%) !important;background-repeat:no-repeat !important}
 body{margin:0;color:var(--text-primary)}
 a{color:inherit;text-decoration:none}
 
@@ -116,8 +116,8 @@ a{color:inherit;text-decoration:none}
 .cp .st-badge{font-size:11.5px;font-weight:var(--weight-semibold);color:var(--brand-teal-text);background:var(--brand-teal-soft);padding:3px 9px;border-radius:999px}
 .cp .strengths li p{margin:0;font-size:16px;line-height:1.58;font-weight:var(--weight-semibold);color:var(--text-primary);letter-spacing:-.006em}
 
-/* 3. Darbo tvarka – ramus šviesus sluoksnis, subtiliai derantis prie puslapio fono */
-.cp .work-band{margin-top:76px;padding:48px 52px;border-radius:24px;background:rgba(255,255,255,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(15,30,45,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.92)}
+/* 3. Darbo tvarka – ramus šviesus sluoksnis vizualiniam ritmui */
+.cp .work-band{margin-top:76px;padding:48px 52px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.86) 0%,rgba(244,249,252,.78) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(15,30,45,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.94)}
 .cp .work-head{max-width:58ch;margin-bottom:36px}
 .cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 .cp .how > div{min-width:0}
@@ -147,7 +147,7 @@ a{color:inherit;text-decoration:none}
 .cp .trust-strip .ti{width:17px;height:17px;flex-shrink:0;color:var(--brand-teal-text)}
 
 /* 5. Švarus, modernus apatinis CTA blokas */
-.cp .cta-banner{position:relative;margin-top:72px;padding:44px 48px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(249,251,253,.86) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(15,30,45,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 16px 40px -24px rgba(20,46,82,.14);display:flex;align-items:center;justify-content:space-between;gap:32px}
+.cp .cta-banner{position:relative;margin-top:72px;padding:44px 48px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#f5f9fd 58%,#edf7f7 100%);border:1px solid rgba(20,46,82,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 48px -28px rgba(20,46,82,.18);display:flex;align-items:center;justify-content:space-between;gap:32px}
 .cp .cta-banner::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:var(--silver-sheen);pointer-events:none}
 .cp .cta-copy{max-width:54ch}
 .cp .cta-copy h2{font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.24;letter-spacing:-.02em;font-weight:var(--weight-bold);color:var(--heading-color);margin:0 0 10px}
