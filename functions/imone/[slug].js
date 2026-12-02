@@ -218,7 +218,7 @@ a{color:inherit;text-decoration:none}
 <p class="lead">${esc(p.summary || p.desc)}</p>
 </div>
 <div class="hero-act">
-<a class="btn-main" href="/index.html#skaiciuokle">Gauti asmeninį pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
+<a class="btn-main" href="/index.html#skaiciuokle">Užpildyti klausimyną <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
 <span class="hero-note">Patikrintas 2UNO partneris</span>
 </div>
 </div>
@@ -301,7 +301,7 @@ a{color:inherit;text-decoration:none}
 <div class="tl-step">
 <div class="tl-dot">02</div>
 <h3>Peržiūrėkite pasiūlymus</h3>
-<p>Iškart matote šio ir kitų tinkamiausių partnerių sąlygas bei asmeninius pasiūlymus.</p>
+<p>Iškart matote šios ir kitų jūsų veiklai tinkamų įmonių sąlygas bei pasiūlymus.</p>
 </div>
 <div class="tl-step">
 <div class="tl-dot">03</div>
@@ -318,13 +318,13 @@ a{color:inherit;text-decoration:none}
 
 <section class="cta-banner">
 <div class="cta-copy">
-<div class="eb">Asmeninis pasiūlymas</div>
+<div class="eb">Klausimynas verslui</div>
 <h2>Sužinokite, ar ${esc(p.name)} tinka jūsų verslui</h2>
-<p>Užpildykite trumpą klausimyną apie savo veiklą ir gaukite individualų pasiūlymą be įsipareigojimų.</p>
+<p>Užpildykite vieną trumpą klausimyną – iškart matysite šios ir kitų jūsų veiklai tinkamų buhalterinių įmonių pasiūlymus.</p>
 <p class="fine">Galutines bendradarbiavimo sąlygas patvirtina pati įmonė sutarties peržiūros etape.</p>
 </div>
 <div class="cta-actions">
-<a class="btn-main" href="/index.html#skaiciuokle">Gauti asmeninį pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
+<a class="btn-main" href="/index.html#skaiciuokle">Užpildyti klausimyną <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
 <a class="cta-secondary" href="/imones.html">Peržiūrėti kitas įmones →</a>
 </div>
 </section>
