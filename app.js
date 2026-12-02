@@ -264,11 +264,12 @@ syncConditionalFields();
  }
 
  function buildModalHeadHtml(p){
-  return `<div class="pq-mono">${esc(p.mark)}</div><div class="pq-headtext"><h2 id="provider-modal-title">${esc(p.name)}</h2><span class="pq-tag">${esc(p.tag)}</span></div>`;
+  const pl=(n,one,few,many)=>{const a=Math.abs(Number(n))%100,l=a%10;if(a>=11&&a<=19)return many;if(l===1)return one;if(l>=2&&l<=9)return few;return many;};
+  const r=Number(p.rating||0).toFixed(1).replace('.',',');
+  return `<div class="pq-mono">${esc(p.mark)}</div><div class="pq-headtext"><h2 id="provider-modal-title">${esc(p.name)}</h2><span class="pq-tag">${esc(p.tag)}</span><div class="pq-rating"><span class="pq-star" aria-hidden="true">★</span> <b>${r}</b> · ${p.reviews} ${pl(p.reviews,'atsiliepimas','atsiliepimai','atsiliepimų')} · Pasirinko ${p.clients} ${pl(p.clients,'klientas','klientai','klientų')}</div></div>`;
  }
 
  function buildModalHtml(p){
-  const ratingStr=Number(p.rating||0).toFixed(1).replace('.',',');
   const strengths=[...(p.features||[]),...(p.highlights||[])];
   const software=Array.isArray(p.software)?p.software:[];
   const legalForms=Array.isArray(p.legalForms)?p.legalForms:['UAB','MB'];
@@ -288,12 +289,6 @@ syncConditionalFields();
     <div class="pq-ey">Apie įmonę</div>
     <p class="pq-lead">${esc(p.summary||p.desc)}</p>
    </section>
-   <div class="pq-facts">
-    <div><b>${ratingStr}<span class="pq-star" aria-hidden="true">★</span></b><span>${p.reviews} atsiliepimai</span></div>
-    <div><b>${p.clients}</b><span>klientų pasirinko</span></div>
-    <div><b>${pr.base} €</b><span>bazė per mėn. be PVM</span></div>
-    <div><b>${ann.included?'Įskaičiuotos':'Atskirai'}</b><span>metinės deklaracijos</span></div>
-   </div>
    <section class="pq-strong">
     <div class="pq-ey">Pagrindiniai privalumai</div>
     <ol class="pq-strong-list">${strengths.map((f,i)=>`<li><span class="pq-num">${String(i+1).padStart(2,'0')}</span><span>${esc(f)}</span></li>`).join('')}</ol>
