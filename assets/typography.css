@@ -3559,9 +3559,9 @@ main.wrap > .hero > p:not(.meta) {
   margin-top: 52px;
 }
 
-/* ---------- 13.2 Pagrindinis puslapis: #duk atviras redakcinis akordeonas ---------- */
+/* ---------- 13.2 Pagrindinis puslapis: #duk kompaktiškas atviras akordeonas ---------- */
 #duk .faq h2 {
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 
 #duk .faq details {
@@ -3570,7 +3570,7 @@ main.wrap > .hero > p:not(.meta) {
   border-top: 1px solid #e6edf5;
   border-radius: 0;
   box-shadow: none;
-  padding: 28px 4px !important;
+  padding: 17px 4px !important;
   margin-bottom: 0;
   transition: border-color 0.2s ease;
 }
@@ -3590,9 +3590,9 @@ main.wrap > .hero > p:not(.meta) {
 }
 
 #duk .faq details p {
-  margin-top: 16px;
-  font-size: 0.96875rem;
-  line-height: 1.8;
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
 }
 
 /* ---------- 13.3 Kaip veikia (/kaip-tai-veikia.html – .page-how) ---------- */

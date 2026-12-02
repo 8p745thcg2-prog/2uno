@@ -63,7 +63,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/typography.css?v=82">
+<link rel="stylesheet" href="/assets/typography.css?v=83">
 <link rel="stylesheet" href="/assets/scroll-reveal.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
