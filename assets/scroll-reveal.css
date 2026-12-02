@@ -2,6 +2,6 @@
 .reveal.is-visible{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.reveal{transition:none;opacity:1;transform:none}}
 
-/* Svetainės fonas: labai blankus smulkus mėlynų 2UNO logo svarstyklių raštas su žaliais taškeliais per visą puslapį.
+/* Svetainės fonas: labai blankus smulkus žalių 2UNO logo svarstyklių raštas su taškeliais per visą puslapį.
    Didesnis specifiškumas (html:root) nusveria senąją fono eilutę kiekvieno HTML <head> gale. */
 html:root,html:root>body{background-color:#ffffff !important;background-image:url("bg-pattern.svg") !important;background-size:80px 80px !important;background-repeat:repeat !important}
