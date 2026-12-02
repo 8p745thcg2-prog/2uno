@@ -8,34 +8,63 @@ function fmtEur(n) {
   return `${Number(n).toFixed(2).replace('.', ',')} €`;
 }
 
+const ICON = {
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor"/></svg>',
+  users: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.4.1 4 1.7 4.5 4.3"/></g></svg>',
+  target: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g></svg>',
+  doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9 12.5h6M9 16h6" stroke-linecap="round"/></g></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5a2 2 0 0 1-1-1.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  calc: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></g></svg>',
+  shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.7v5.3c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.2z M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+
+// Orientacinis pavyzdys tiems patiems tarifams, kaip skaičiuoklėje (app.js: kiekiai virš įskaičiuoto limito).
+const EXAMPLE = { invoices: 25, bank: 40, employees: 1 };
+
+function exampleQuote(pr) {
+  const inc = pr.included || { invoices: 0, bank: 0, employees: 0 };
+  const rows = [];
+  const add = (label, qty, included, rate) => {
+    const units = Math.max(0, qty - (included || 0));
+    rows.push({ label, detail: units ? `${units} × ${fmtEur(rate)}` : 'įskaičiuota', value: units * rate });
+  };
+  add(`${EXAMPLE.invoices} sąskaitų`, EXAMPLE.invoices, inc.invoices, pr.invoiceRate);
+  add(`${EXAMPLE.bank} banko operacijų (importas)`, EXAMPLE.bank, inc.bank, pr.bankImportRate);
+  add(`${EXAMPLE.employees} darbuotojas`, EXAMPLE.employees, inc.employees, pr.employeeRate);
+  const total = Number(pr.base) + rows.reduce((a, r) => a + r.value, 0);
+  return { rows, total };
+}
+
 function renderPage(p, baseUrl) {
   const url = `${baseUrl}/imone/${p.slug}`;
   const ratingStr = p.rating.toFixed(1).replace('.', ',');
   const allStrengths = [...(p.features || []), ...(p.highlights || [])];
-  const featuresHtml = allStrengths.map((f) => `<li>${esc(f)}</li>`).join('\n');
   const software = Array.isArray(p.software) ? p.software : [];
-  const softwareChips = software.map((s) => `<span class="spec-chip">${esc(s)}</span>`).join('');
-  const legalFormsStr = Array.isArray(p.legalForms) ? p.legalForms.join(', ') : 'UAB, MB';
+  const legalForms = Array.isArray(p.legalForms) ? p.legalForms : ['UAB', 'MB'];
   const ws = p.workStyle || {};
   const pr = p.pricing || {};
   const inc = pr.included || { invoices: 0, bank: 0, employees: 0 };
   const ann = pr.annual || { included: false, base: 0, member: 8, employee: 4, asset: 2, vehicle: 15 };
   const isPackage = pr.model === 'package';
-  const modelLabel = isPackage ? 'Planas su įskaičiuotais kiekiais' : 'Bazinis mokestis ir atskiri darbai';
-  const includedText = isPackage
-    ? `${inc.invoices} sąskaitų, ${inc.bank} banko operacijų, ${inc.employees} darbuotojas`
-    : '0 (visi kiekiai skaičiuojami atskirai)';
-  const annualShort = ann.included ? 'įskaičiuotos į mėnesinę kainą' : `vienkartinis mokestis (bazė ${ann.base} €)`;
-  const annualDetailsHtml = ann.included
-    ? `<p>Metinės finansinės atskaitomybės ir metinių deklaracijų parengimas nuolatiniams klientams yra <strong>įskaičiuotas į mėnesinį mokestį</strong> – atskiro metinio mokesčio nėra.</p>
-<p class="pricing-sub">Jei užsakomas tik ankstesnio laikotarpio apskaitos sutvarkymas (be nuolatinės mėnesinės apskaitos), skaičiuoklėje apskaičiuojama atskira bendra suma už pasirinktus laikotarpio metus ir kiekius.</p>`
-    : `<p>Metinės deklaracijos skaičiuojamos kaip <strong>vienkartinis mokestis</strong> pagal jūsų veiklos apimtį deklaruojamu laikotarpiu.</p>
-<dl class="rate-list">
-<div><dt>Metinių deklaracijų bazė</dt><dd>${ann.base} € be PVM</dd></div>
-<div><dt>MB narių metinės paslaugos</dt><dd>${fmtEur(ann.member)}</dd></div>
-<div><dt>Darbuotojų metinės paslaugos</dt><dd>${fmtEur(ann.employee)}</dd></div>
-<div><dt>Ilgalaikio turto metinės paslaugos</dt><dd>${fmtEur(ann.asset)}</dd></div>
-<div><dt>Transporto priemonių metinės paslaugos</dt><dd>${fmtEur(ann.vehicle)}</dd></div>
+  const modelLabel = isPackage ? 'Planas su įskaičiuotais kiekiais' : 'Bazinis mokestis + faktiniai darbai';
+  const ex = exampleQuote(pr);
+  const stars = Array.from({ length: 5 }, (_, i) => `<span class="${i < Math.round(p.rating) ? 'on' : ''}">${ICON.star}</span>`).join('');
+
+  const strengthsHtml = allStrengths.map((f) => `<li><span class="ic">${ICON.check}</span><span>${esc(f)}</span></li>`).join('');
+  const chips = (arr) => arr.map((s) => `<span class="chip">${esc(s)}</span>`).join('');
+  const includedHtml = isPackage
+    ? `<ul class="inc"><li><b>${inc.invoices}</b> sąskaitų</li><li><b>${inc.bank}</b> banko operacijų</li><li><b>${inc.employees}</b> darbuotojas</li></ul>`
+    : `<p class="muted">Į bazę kiekiai neįskaičiuoti – mokate tik už faktiškai per mėnesį atliktus darbus.</p>`;
+  const annualHtml = ann.included
+    ? `<div class="ann-ok"><span class="ic">${ICON.check}</span><div><b>Įskaičiuota į mėnesinį mokestį</b><p>Metinė finansinė atskaitomybė ir metinės deklaracijos nuolatiniams klientams atskirai neapmokestinamos.</p></div></div>`
+    : `<p class="muted">Vienkartinis mokestis pagal veiklos apimtį deklaruojamu laikotarpiu.</p>
+<dl class="rates">
+<div><dt>Metinių deklaracijų bazė</dt><dd>${fmtEur(ann.base)}</dd></div>
+<div><dt>MB nariui</dt><dd>${fmtEur(ann.member)}</dd></div>
+<div><dt>Darbuotojui</dt><dd>${fmtEur(ann.employee)}</dd></div>
+<div><dt>Ilgalaikio turto vienetui</dt><dd>${fmtEur(ann.asset)}</dd></div>
+<div><dt>Transporto priemonei</dt><dd>${fmtEur(ann.vehicle)}</dd></div>
 </dl>`;
 
   return `<!doctype html>
@@ -45,7 +74,7 @@ function renderPage(p, baseUrl) {
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} – ${esc(p.tag)} | 2UNO</title>
-<meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Peržiūrėkite specializaciją, apskaitos programas, kainodaros principus ir reitingą, tada gaukite orientacinę kainą per 2UNO.">
+<meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Peržiūrėkite specializaciją, apskaitos programas, kainodarą ir reitingą, tada gaukite orientacinę kainą per 2UNO.">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(p.name)} | 2UNO">
 <meta property="og:description" content="${esc(p.tag)}: ${esc(p.desc)}">
@@ -53,33 +82,101 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<style>
-:root{--ink:#0f2042;--muted:#4a5b75;--line:#e2e8f0;--accent:#38b3b3;--brand:#142e52;--lime:#e6f5f5;--paper:#ffffff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink)}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-h1,h2,h3,h4{margin:0}
-.wrap{max-width:1280px;margin:auto;padding:0 32px}
-.backlink{display:inline-block;margin:28px 0 0;font-size:13px;font-weight:600;color:#3a5674}
-.backlink:hover{color:var(--brand)}
-.company-hero{display:flex;align-items:flex-start;gap:18px;margin:20px 0 10px;flex-wrap:wrap}
-.monogram{width:60px;height:60px;border-radius:14px;background:#e6f5f5;color:#166e73;display:grid;place-items:center;font-weight:700;font-size:24px;flex-shrink:0}
-.company-hero h1{margin-bottom:6px}
-.tag{display:inline-block;background:#e6f5f5;color:#166e73;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600}
-.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:16px 0 30px}
-.stats b{color:var(--ink);font-size:15px}
-.stats .star{color:#dfaa40}
-section.block{padding:26px 0;border-top:1px solid var(--line)}
-section.block h2{margin-bottom:12px}
-section.block p{margin:0}
-.features{margin:10px 0 0;padding:0;list-style:none}
-.features li{padding-left:22px;position:relative;font-size:14px;color:#4a5b75;line-height:1.9}
-.features li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;padding:0 18px;height:40px;font-weight:500;font-size:14px;margin-top:16px}
-.btn:hover{background:#1b4661;border-color:#1b4661}
-.note{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:800px){.wrap{padding:0 16px}}
-</style>
 <link rel="stylesheet" href="/assets/typography.css?v=67">
+<style>
+:root{--ink:#0f2042;--muted:#4a5b75;--line:#e3e9f1;--teal:#38b3b3;--teal-d:#166e73;--teal-s:#e6f5f5;--navy:#0b2569;--navy-2:#142e52;--blue-s:#edf3fa;--paper:#ffffff}
+body{margin:0;background:#f6f8fb;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.cp{max-width:1180px;margin:0 auto;padding:0 32px 72px}
+.cp svg{width:100%;height:100%;display:block}
+.cp .back{display:inline-flex;gap:6px;margin:26px 0 18px;font-size:13px;font-weight:600;color:var(--muted)}
+.cp .back:hover{color:var(--navy)}
+.cp .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.cp .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 32px;box-shadow:0 1px 2px rgba(15,32,66,.04),0 10px 30px -18px rgba(15,32,66,.12)}
+.cp .card+.card{margin-top:22px}
+.cp .eb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+.cp h2.t{font-size:22px;line-height:1.25;letter-spacing:-.02em;margin:0 0 16px;color:var(--navy-2)}
+.cp p{margin:0;line-height:1.65;color:var(--muted);font-size:15px}
+.cp .muted{color:var(--muted);font-size:14px}
+/* Hero */
+.cp .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 55%,#eef8f8 100%)}
+.cp .hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(56,179,179,.16),rgba(56,179,179,0) 70%)}
+.cp .id{display:flex;gap:20px;align-items:center;position:relative;z-index:1}
+.cp .mono{width:76px;height:76px;flex-shrink:0;border-radius:20px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:700;letter-spacing:-.02em;box-shadow:0 10px 24px -10px rgba(11,37,105,.5)}
+.cp h1{font-size:34px;line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;color:var(--navy-2)}
+.cp .tag{display:inline-flex;align-items:center;background:var(--teal-s);color:var(--teal-d);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.cp .lead{margin:22px 0 0;font-size:16px;color:#3c4d68;max-width:62ch;position:relative;z-index:1}
+.cp .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;position:relative;z-index:1}
+.cp .fact{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.cp .fact .fi{width:36px;height:36px;flex-shrink:0;border-radius:10px;background:var(--blue-s);color:var(--navy);padding:8px}
+.cp .fact b{display:block;font-size:17px;color:var(--navy-2);line-height:1.2}
+.cp .fact small{font-size:12.5px;color:var(--muted)}
+.cp .stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.cp .stars span{width:15px;height:15px;color:#d6dde7}
+.cp .stars span.on{color:#f0b43c}
+/* Stiprybės */
+.cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cp .strengths li{display:flex;gap:12px;align-items:flex-start;background:var(--teal-s);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5;color:#21405a;font-weight:500}
+.cp .ic{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:var(--teal);color:#fff;padding:4px;margin-top:1px}
+/* Darbo tvarka */
+.cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cp .how > div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.cp .how .hi{width:40px;height:40px;border-radius:12px;background:var(--blue-s);color:var(--navy);padding:9px;margin-bottom:12px}
+.cp .how h3{font-size:15px;margin:0 0 6px;color:var(--navy-2)}
+.cp .how p{font-size:14px;line-height:1.55}
+.cp .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.cp .row2 > div{background:#f8fafd;border-radius:14px;padding:16px 18px}
+.cp .row2 h4{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:600}
+.cp .chip{display:inline-flex;margin:0 6px 6px 0;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--navy-2)}
+/* Kainodara */
+.cp .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cp .pbox{border:1px solid var(--line);border-radius:16px;padding:20px}
+.cp .pbox h3{font-size:16px;margin:0 0 4px;color:var(--navy-2)}
+.cp .badge{display:inline-flex;font-size:12px;font-weight:600;color:var(--navy);background:var(--blue-s);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.cp .big{font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--navy-2);margin:6px 0 2px}
+.cp .big small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.cp .inc{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.cp .inc li{background:var(--teal-s);color:var(--teal-d);border-radius:10px;padding:6px 10px;font-size:13px}
+.cp .rates{margin:12px 0 0}
+.cp .rates div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+.cp .rates dt{color:var(--muted)}
+.cp .rates dd{margin:0;font-weight:600;color:var(--navy-2);text-align:right;white-space:nowrap}
+.cp .ann-ok{display:flex;gap:12px;background:var(--teal-s);border-radius:14px;padding:14px 16px;margin-top:6px}
+.cp .ann-ok b{color:var(--teal-d);font-size:14.5px}
+.cp .ann-ok p{font-size:13.5px;margin-top:4px}
+.cp .foot{font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.55}
+/* Šoninė kortelė */
+.cp .side{position:sticky;top:96px}
+.cp .quote{background:var(--navy);color:#fff;border:0;padding:26px}
+.cp .quote .eb{color:#7fd6d6}
+.cp .quote .from{font-size:14px;color:#b9c6e0}
+.cp .quote .sum{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:4px 0 2px}
+.cp .quote .sum small{font-size:15px;font-weight:500;color:#b9c6e0;letter-spacing:0}
+.cp .quote hr{border:0;border-top:1px solid rgba(255,255,255,.14);margin:18px 0}
+.cp .quote .ex{font-size:13px;color:#b9c6e0;margin-bottom:8px}
+.cp .quote .ex b{color:#fff}
+.cp .quote table{width:100%;border-collapse:collapse;font-size:13px}
+.cp .quote td{padding:5px 0;color:#d6e0f2}
+.cp .quote td:last-child{text-align:right;color:#fff;white-space:nowrap}
+.cp .quote td small{display:block;color:#8fa3c8;font-size:11.5px}
+.cp .quote tr.tot td{border-top:1px solid rgba(255,255,255,.18);padding-top:10px;font-weight:700;color:#fff;font-size:15px}
+.cp .cta{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:18px;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:15px;transition:background .2s}
+.cp .cta:hover{background:#2fa2a2}
+.cp .cta2{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:500;font-size:14px}
+.cp .cta2:hover{background:rgba(255,255,255,.08)}
+.cp .quote .note{font-size:12px;color:#8fa3c8;margin-top:14px;line-height:1.5}
+.cp .trust{margin-top:16px;padding:18px 20px}
+.cp .trust div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.5}
+.cp .trust div+div{margin-top:12px}
+.cp .trust .ti{width:22px;height:22px;flex-shrink:0;color:var(--teal)}
+/* Žingsniai */
+.cp .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.cp .steps div{position:relative;padding:18px 18px 18px 58px;border-radius:16px;background:#f8fafd;font-size:14px;line-height:1.5;color:var(--muted)}
+.cp .steps div:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.cp .steps b{display:block;color:var(--navy-2);font-size:14.5px;margin-bottom:2px}
+@media(max-width:980px){.cp .grid{grid-template-columns:1fr;gap:18px}.cp .grid>div:first-child{display:contents}.cp .grid .card+.card{margin-top:0}.cp .hero{order:1}.cp .side{position:static;order:2}.cp .grid>div:first-child>.card:not(.hero){order:3}.cp .trust{margin-top:16px}}
+@media(max-width:720px){.cp{padding:0 16px 56px}.cp .card{padding:22px 18px;border-radius:16px}.cp h1{font-size:26px}.cp .mono{width:60px;height:60px;font-size:26px;border-radius:16px}.cp .facts,.cp .how,.cp .steps,.cp .strengths,.cp .price-grid,.cp .row2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header>
@@ -99,84 +196,106 @@ section.block p{margin:0}
 </div></details>
 </header>
 
-<main class="wrap page-company">
-<a class="backlink" href="/imones.html">← Visos buhalterinės įmonės</a>
-<section class="company-hero">
-<div class="monogram">${esc(p.mark)}</div>
+<main class="cp">
+<a class="back" href="/imones.html">← Visos buhalterinės įmonės</a>
+<div class="grid">
+<div>
+
+<section class="card hero">
+<div class="id">
+<div class="mono" aria-hidden="true">${esc(p.mark)}</div>
 <div><h1>${esc(p.name)}</h1><span class="tag">${esc(p.tag)}</span></div>
-</section>
-<div class="stats">
-<span><span class="star">★</span> <b>${ratingStr}</b> · ${p.reviews} atsiliepimai</span>
-<span>Pasirinko <b>${p.clients}</b> klientai</span>
-<span>Bazinis mokestis nuo <b>${pr.base} € / mėn.</b></span>
-<span>Metinės deklaracijos: <b>${esc(annualShort)}</b></span>
 </div>
-
-<section class="block company-about">
-<div class="eyebrow">Apžvalga ir stiprybės</div>
-<h2>Apie įmonę: ${esc(p.name)}</h2>
-<p>${esc(p.summary || p.desc)}</p>
-<ul class="features">
-${featuresHtml}
-</ul>
-</section>
-
-<section class="company-section company-specs">
-<div class="eyebrow">Darbo tvarka</div>
-<h2>Darbo ir apskaitos parametrai</h2>
-<div class="specs-grid">
-<div class="spec-item">
-<h3>Apskaitos programos</h3>
-<div class="spec-chips">${softwareChips}</div>
-<p>Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, šis partneris bus rodomas jūsų palyginime.</p>
-</div>
-<div class="spec-item">
-<h3>Aptarnaujamos formos ir sritys</h3>
-<p class="spec-lead">${esc(legalFormsStr)}</p>
-<p>${esc(ws.focus || p.desc)}</p>
-</div>
-<div class="spec-item">
-<h3>Dokumentai ir komunikacija</h3>
-<p>${esc(ws.documents || 'Dokumentai perduodami elektroniniu būdu pagal suderintą grafiką.')}</p>
-<p class="spec-sub">${esc(ws.communication || 'Tiesioginis ryšys su priskirtu buhalteriu darbo dienomis.')}</p>
-</div>
+<p class="lead">${esc(p.summary || p.desc)}</p>
+<div class="facts">
+<div class="fact"><span class="fi">${ICON.star}</span><div><b>${ratingStr} <span class="stars" aria-label="${ratingStr} iš 5">${stars}</span></b><small>${p.reviews} atsiliepimai</small></div></div>
+<div class="fact"><span class="fi">${ICON.users}</span><div><b>${p.clients}</b><small>klientų pasirinko</small></div></div>
+<div class="fact"><span class="fi">${ICON.calc}</span><div><b>nuo ${pr.base} €</b><small>per mėn. be PVM</small></div></div>
 </div>
 </section>
 
-<section class="company-section company-pricing">
-<div class="eyebrow">Kainodaros principai</div>
-<h2>Mėnesio ir metinių deklaracijų skaičiavimas</h2>
-<p class="section-intro">Skaičiuoklėje orientacinė kaina apskaičiuojama pagal tuos pačius tarifus, kurie pateikti žemiau, atsižvelgiant į jūsų įvestus mėnesio ar laikotarpio kiekius.</p>
-<div class="pricing-grid">
-<div class="pricing-panel">
-<span class="pricing-badge">${esc(modelLabel)}</span>
+<section class="card">
+<div class="eb">Stiprybės</div>
+<h2 class="t">Kodėl verta rinktis</h2>
+<ul class="strengths">${strengthsHtml}</ul>
+</section>
+
+<section class="card">
+<div class="eb">Darbo tvarka</div>
+<h2 class="t">Kaip dirba ${esc(p.name)}</h2>
+<div class="how">
+<div><div class="hi">${ICON.target}</div><h3>Kam tinka geriausiai</h3><p>${esc(ws.focus || p.desc)}</p></div>
+<div><div class="hi">${ICON.doc}</div><h3>Dokumentai</h3><p>${esc(ws.documents || 'Dokumentai perduodami elektroniniu būdu pagal suderintą grafiką.')}</p></div>
+<div><div class="hi">${ICON.chat}</div><h3>Bendravimas</h3><p>${esc(ws.communication || 'Tiesioginis ryšys su priskirtu buhalteriu darbo dienomis.')}</p></div>
+</div>
+<div class="row2">
+<div><h4>Apskaitos programos</h4>${chips(software)}</div>
+<div><h4>Aptarnaujamos teisinės formos</h4>${chips(legalForms)}</div>
+</div>
+<p class="foot">Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, ši įmonė bus rodoma jūsų palyginime.</p>
+</section>
+
+<section class="card" id="kainodara">
+<div class="eb">Kainodara</div>
+<h2 class="t">Aiškūs įkainiai be staigmenų</h2>
+<div class="price-grid">
+<div class="pbox">
+<span class="badge">${esc(modelLabel)}</span>
 <h3>Mėnesinė apskaita</h3>
-<dl class="rate-list">
-<div><dt>Bazinis mėnesio mokestis</dt><dd>nuo ${pr.base} € / mėn. be PVM</dd></div>
-<div><dt>Įskaičiuota į bazę</dt><dd>${esc(includedText)}</dd></div>
+<div class="big">${pr.base} € <small>/ mėn. be PVM</small></div>
+${includedHtml}
+<dl class="rates">
 <div><dt>${isPackage ? 'Sąskaita virš limito' : 'Sąskaita (pirkimo / pardavimo)'}</dt><dd>${fmtEur(pr.invoiceRate)}</dd></div>
-<div><dt>Banko operacija</dt><dd>${fmtEur(pr.bankImportRate)} (importas) · ${fmtEur(pr.bankPdfRate)} (PDF)</dd></div>
+<div><dt>Banko operacija (importas)</dt><dd>${fmtEur(pr.bankImportRate)}</dd></div>
+<div><dt>Banko operacija (PDF)</dt><dd>${fmtEur(pr.bankPdfRate)}</dd></div>
 <div><dt>Darbuotojo apskaita</dt><dd>${fmtEur(pr.employeeRate)} / mėn.</dd></div>
 </dl>
 </div>
-<div class="pricing-panel">
-<span class="pricing-badge">${ann.included ? 'Įskaičiuota į planą' : 'Vienkartinis mokestis'}</span>
+<div class="pbox">
+<span class="badge">${ann.included ? 'Įskaičiuota į planą' : 'Vienkartinis mokestis'}</span>
 <h3>Metinės deklaracijos</h3>
-${annualDetailsHtml}
+${annualHtml}
 </div>
 </div>
-<p class="pricing-footnote">Papildomos paslaugos (PVM / SVS apskaita, kasa, ilgalaikis turtas, transporto priemonės, komandiruotės, valiutiniai ar ES / OSS sandoriai, sandėlio apskaita) skaičiuoklėje pridedamos tik tada, kai jas pažymite klausimyne. Visi įkainiai nurodyti be PVM.</p>
+<p class="foot">Papildomos paslaugos (PVM / SVS apskaita, kasa, ilgalaikis turtas, transporto priemonės, komandiruotės, valiutiniai ar ES / OSS sandoriai, sandėlio apskaita) skaičiuoklėje pridedamos tik tada, kai jas pažymite klausimyne. Visi įkainiai nurodyti be PVM.</p>
 </section>
 
-<section class="block company-cta">
-<div class="company-cta-copy">
-<div class="eyebrow">Pradėkite dabar</div>
-<h2>Gaukite orientacinę kainą</h2>
-<p>Užpildykite vieną klausimyną apie savo verslą – ${esc(p.name)} orientacinę kainą pamatysite iškart tarp palygintų pasiūlymų.</p>
-<div class="note">Galutinę kainą ir sąlygas patvirtina pati įmonė sutarties peržiūros etape.</div>
+<section class="card">
+<div class="eb">Kaip pradėti</div>
+<h2 class="t">Trys žingsniai iki sutarties</h2>
+<div class="steps">
+<div><b>Užpildykite klausimyną</b>Vieną kartą nurodote savo verslo duomenis ir mėnesio apimtis.</div>
+<div><b>Palyginkite pasiūlymus</b>Matote ${esc(p.name)} ir kitų partnerių orientacines kainas.</div>
+<div><b>Pasirašykite internetu</b>Sutartį pasirašote kvalifikuotu el. parašu, partneris susisiekia per 1 d. d.</div>
 </div>
-<a class="btn" href="/index.html#skaiciuokle">Gauti orientacinę kainą</a>
 </section>
+
+</div>
+
+<aside class="side">
+<div class="card quote">
+<div class="eb">Orientacinė kaina</div>
+<div class="from">Bazinis mokestis</div>
+<div class="sum">${pr.base} € <small>/ mėn.</small></div>
+<div class="from">be PVM · ${ann.included ? 'metinės deklaracijos įskaičiuotos' : 'metinės deklaracijos atskirai'}</div>
+<hr>
+<div class="ex">Pavyzdys: <b>mažai MB ar UAB</b> per mėnesį</div>
+<table>
+<tr><td>Bazinis mokestis</td><td>${fmtEur(pr.base)}</td></tr>
+${ex.rows.map((r) => `<tr><td>${esc(r.label)}<small>${esc(r.detail)}</small></td><td>${r.value ? fmtEur(r.value) : '0,00 €'}</td></tr>`).join('')}
+<tr class="tot"><td>Iš viso per mėn.</td><td>${fmtEur(ex.total)}</td></tr>
+</table>
+<a class="cta" href="/index.html#skaiciuokle">Gauti tikslią kainą</a>
+<a class="cta2" href="/imones.html">Palyginti su kitomis įmonėmis</a>
+<p class="note">Pavyzdys be papildomų paslaugų. Galutinę kainą ir sąlygas patvirtina pati įmonė sutarties peržiūros etape.</p>
+</div>
+<div class="card trust">
+<div><span class="ti">${ICON.shield}</span><span>Dirba pagal partnerystės sutartį su 2UNO</span></div>
+<div><span class="ti">${ICON.chat}</span><span>Atsako ir susisiekia per 1 darbo dieną</span></div>
+<div><span class="ti">${ICON.doc}</span><span>Sutartis pasirašoma kvalifikuotu el. parašu</span></div>
+</div>
+</aside>
+</div>
 </main>
 
 <footer class="site-footer">
