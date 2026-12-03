@@ -3963,7 +3963,8 @@ body:not(:has(#skaiciuokle)) .companies .company .company-actions .btn:not(.ligh
 }
 
 /* Antriniai veiksmo mygtukai (<button class="light">, pvz. „Peržiūrėti sutartį“, „Ieškoti registre“) – aiškiai įrėminti */
-body:not(:has(#skaiciuokle)) main button.light {
+body:not(:has(#skaiciuokle)) main button.light,
+body:not(:has(#skaiciuokle)) main .companies .company .company-actions .btn.light {
   background: #ffffff;
   border: 1px solid var(--silver-border);
   border-radius: 10px;
@@ -3975,7 +3976,8 @@ body:not(:has(#skaiciuokle)) main button.light {
   transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-body:not(:has(#skaiciuokle)) main button.light:hover:not(:disabled) {
+body:not(:has(#skaiciuokle)) main button.light:hover:not(:disabled),
+body:not(:has(#skaiciuokle)) main .companies .company .company-actions .btn.light:hover:not(:disabled) {
   background: var(--surface-pill);
   border-color: var(--silver-border-hover);
   box-shadow: 0 4px 12px -6px rgba(20, 46, 82, 0.16);
