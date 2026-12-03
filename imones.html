@@ -62,22 +62,24 @@ main.wrap>.closing{margin-top:12px!important}
 main.wrap>.companies{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
 .ic-head{display:flex;align-items:center;gap:14px}
 .ic-mono{width:46px;height:46px;border-radius:12px;background:#eef8f8;color:#1f7f7b;display:grid;place-items:center;font-size:18px;font-weight:700;flex-shrink:0}
-.ic-ht h2{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.03em;font-weight:800;color:#0b2569}
+.ic-ht h2{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.035em;font-weight:800;color:var(--ink,#0f172a)}
 .ic-tag{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:#2f9a96}
 .ic-desc{margin:10px 0 0!important;font-size:15px;line-height:1.6;color:#33445c}
-.ic-rating{margin-top:14px;font-size:13px;color:#6b7a90;line-height:1.4}
-.ic-rating b{font-weight:600;color:#0f2042}
-.ic-star{color:#e0a93b!important;font-size:12px}
+.ic-rating{margin-top:14px;font-size:14px;color:#5d6d83;line-height:1.4}
+.ic-rating b{font-size:16px;font-weight:700;color:var(--ink,#0f172a)}
+.ic-star{color:#e0a93b!important;font-size:15px}
 .ic-strong{padding-top:18px}
 .ic-ey{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#2f9a96;margin-bottom:6px}
 .ic-strong ol{list-style:none;margin:0;padding:0}
 .ic-strong li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid rgba(15,32,66,.06);font-size:14.5px;line-height:1.45;font-weight:600;color:#0f2042}
 .ic-strong li:first-child{border-top:0}
 .ic-num{flex:0 0 18px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#2f9a96}
-.ic-dl{margin:auto 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:14px;border-top:1px solid rgba(15,32,66,.08)}
+.ic-dl{margin:auto 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:14px 18px;background:#f7f9fc;border:1px solid rgba(15,32,66,.08);border-radius:14px}
+.ic .company-actions{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:10px!important}
+.ic .company-actions .btn{width:auto!important}
 .ic-dl dt{font-size:12.5px;color:#6b7a90}
 .ic-dl dd{margin:3px 0 0;font-size:14px;font-weight:600;color:#0f2042}
-@media(max-width:860px){main.wrap>.companies{grid-template-columns:1fr!important}.ic-ht h2{font-size:21px}.ic-dl{grid-template-columns:1fr 1fr;gap:14px 20px}}
+@media(max-width:860px){main.wrap>.companies{grid-template-columns:1fr!important}.ic-ht h2{font-size:25px}.ic-dl{grid-template-columns:1fr 1fr;gap:14px 20px}}
 </style>
 </head>
 <body>
