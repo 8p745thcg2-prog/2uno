@@ -30,13 +30,13 @@
     const annual = p.pricing && p.pricing.annual && p.pricing.annual.included ? 'Įskaičiuotos' : 'Atskirai';
     const price = p.pricing ? `nuo ${p.pricing.base} € / mėn.` : '—';
     const ratingLine = `<span class="ic-star" aria-hidden="true">★</span> <b>${ratingStr}</b> · ${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')} · Pasirinko ${p.clients} ${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')}`;
-    return `<article class="ic" id="imone-${esc(p.slug)}">
+    return `<article class="company ic" id="imone-${esc(p.slug)}">
 <header class="ic-head"><div class="ic-mono">${esc(p.mark)}</div><div class="ic-ht"><h2>${esc(p.name)}</h2><span class="ic-tag">${esc(p.tag)}</span></div></header>
 <div class="ic-rating">${ratingLine}</div>
 <p class="ic-desc">${esc(p.desc)}</p>
 <div class="ic-strong"><div class="ic-ey">Pagrindiniai privalumai</div><ol>${strong}</ol></div>
 <dl class="ic-dl"><div><dt>Kaina</dt><dd>${esc(price)}</dd></div><div><dt>Apskaitos programos</dt><dd>${esc(softwareStr)}</dd></div><div><dt>Metinės deklaracijos</dt><dd>${annual}</dd></div></dl>
-<div class="ic-actions"><a class="ic-btn" href="index.html#skaiciuokle">Gauti orientacinę kainą</a><a class="ic-link" href="imone/${esc(p.slug)}">Visas profilis →</a></div>
+<div class="company-actions"><a class="btn" href="index.html#skaiciuokle">Gauti orientacinę kainą</a><a class="btn light" href="imone/${esc(p.slug)}">Plačiau apie šią įmonę →</a></div>
 </article>`;
   }).join('');
 
