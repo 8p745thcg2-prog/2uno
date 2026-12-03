@@ -324,7 +324,7 @@ syncConditionalFields();
     </div>
     <p class="pq-foot">Papildomos paslaugos (PVM / SVS, kasa, ilgalaikis turtas, transportas, komandiruotės, valiutiniai ar ES / OSS sandoriai, sandėlis) pridedamos tik pažymėjus jas klausimyne. Visi įkainiai be PVM.</p>
    </section>
-   <div class="pq-actions"><a class="pq-link" href="/imone/${slug}">Visas įmonės profilis →</a></div>`;
+   <div class="pq-actions"><a class="btn light" href="/imone/${slug}">Plačiau apie šią įmonę →</a></div>`;
  }
 
  async function openModal(index,triggerEl){
