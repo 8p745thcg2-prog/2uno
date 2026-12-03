@@ -88,9 +88,9 @@ a{color:inherit;text-decoration:none}
 .cp .tag{display:inline-flex;align-items:center;gap:7px;background:rgba(230,245,245,.85);border:1px solid rgba(56,179,179,.2);color:var(--brand-teal-text);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:var(--weight-semibold);line-height:1.2}
 .cp .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-teal)}
 .cp h1{font-size:clamp(2.125rem,3.4vw,2.875rem);line-height:1.1;letter-spacing:-.03em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
-.cp .rating-line{margin-top:12px;font-size:13.5px;color:var(--text-muted);line-height:1.4}
-.cp .rating-line b{font-weight:var(--weight-semibold);color:var(--heading-color)}
-.cp .rating-line .star{color:#dfaa40;font-size:12.5px}
+.cp .rating-line{margin-top:12px;font-size:14px;color:#5d6d83;line-height:1.4}
+.cp .rating-line b{font-size:16px;font-weight:700;color:var(--ink,#0f172a)}
+.cp .rating-line .star{color:#e0a93b;font-size:15px}
 .cp .lead{margin:16px 0 0;font-size:17.5px;line-height:1.7;color:var(--text-secondary);max-width:58ch}
 
 .cp .hero-act{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
