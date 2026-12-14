@@ -36,9 +36,25 @@ function renderPage(p, baseUrl) {
   const reviewsLabel = `${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`;
 
   const pr = p.pricing || {};
-  const priceLabel = pr.base ? `nuo ${pr.base} €/mėn.` : 'Pagal apimtį';
-  const annualLabel = pr.annual && pr.annual.included ? 'Įskaičiuotos' : 'Atskirai';
+  const priceNum = pr.base ? `nuo ${pr.base} €` : 'Pagal apimtį';
+  const annualLabel = pr.annual && pr.annual.included
+    ? 'Įskaičiuotos'
+    : (pr.annual && pr.annual.mode === 'monthly_avg' ? `nuo ${pr.annual.min || 150} €` : 'Atskirai');
   const legalFormsShort = legalForms.map((f) => (f === 'Individuali veikla' ? 'IV' : f)).join(' · ');
+  const officeNames = Array.isArray(p.offices) && p.offices.length
+    ? p.offices.map((o) => String(o).split('(')[0].trim()).filter(Boolean)
+    : [];
+  const languages = Array.isArray(p.languages) ? p.languages : [];
+
+  const logoHtml = p.logo
+    ? `<div class="brand-logo-box"><img src="${esc(p.logo)}" alt="${esc(p.name)} logotipas"></div>`
+    : `<div class="mono" aria-hidden="true">${esc(p.mark)}</div>`;
+
+  const quickPills = [
+    officeNames.length ? officeNames.join(' · ') : '',
+    languages.length ? `Kalbos: ${languages.join(', ')}` : '',
+    'Sutartis el. parašu',
+  ].filter(Boolean);
 
   const strengthsHtml = allStrengths
     .map((item, idx) => {
@@ -75,43 +91,59 @@ a{color:inherit;text-decoration:none}
 
 .cp{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad) 96px}
 .cp svg{width:100%;height:100%;display:block}
-.cp .back{display:inline-flex;align-items:center;gap:6px;margin:30px 0 32px -10px;padding:7px 10px;border-radius:var(--radius-btn);font-size:var(--text-ui);font-weight:var(--weight-medium);color:var(--text-secondary);transition:background-color .18s ease,color .18s ease}
+.cp .back{display:inline-flex;align-items:center;gap:6px;margin:28px 0 28px -10px;padding:7px 10px;border-radius:var(--radius-btn);font-size:var(--text-ui);font-weight:var(--weight-medium);color:var(--text-secondary);transition:background-color .18s ease,color .18s ease}
 .cp .back:hover{background:#edf3fa;color:var(--btn-bg)}
 
 .cp .eb{display:block;font-size:var(--text-eyebrow);font-weight:var(--weight-bold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-eyebrow-color);margin:0 0 var(--eyebrow-gap)}
 .cp h2.t{font-size:var(--text-h2);line-height:1.2;letter-spacing:-.022em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
 
-/* 1. Hero – atvira, išraiškinga, nesuvaržyta rėmelių */
-.cp .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
-.cp .id{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.cp .mono{width:64px;height:64px;flex-shrink:0;border-radius:16px;background:linear-gradient(145deg,#eff9f9 0%,#dff2f2 100%);border:1px solid rgba(56,179,179,.22);color:var(--brand-teal-text);display:grid;place-items:center;font-size:26px;font-weight:var(--weight-bold);letter-spacing:-.02em;box-shadow:0 8px 20px -12px rgba(22,110,115,.28)}
-.cp .tag{display:inline-flex;align-items:center;gap:7px;background:rgba(230,245,245,.85);border:1px solid rgba(56,179,179,.2);color:var(--brand-teal-text);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:var(--weight-semibold);line-height:1.2}
+/* 1. Hero – reprezentatyvus 2 stulpelių profilio išdėstymas su suvestinės kortele dešinėje */
+.cp .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,400px);gap:32px 52px;align-items:start}
+.cp .hero-main{min-width:0;padding-top:4px}
+.cp .brand-lockup{display:flex;align-items:center;gap:20px;margin-bottom:20px}
+.cp .brand-logo-box{flex-shrink:0;height:72px;min-width:112px;max-width:168px;padding:12px 18px;border-radius:16px;background:#ffffff;border:1px solid rgba(15,30,45,.085);box-shadow:0 8px 22px -14px rgba(15,30,45,.2);display:flex;align-items:center;justify-content:center}
+.cp .brand-logo-box img{max-height:46px;max-width:132px;width:auto;height:auto;object-fit:contain;display:block}
+.cp .mono{width:72px;height:72px;flex-shrink:0;border-radius:16px;background:linear-gradient(145deg,#eff9f9 0%,#dff2f2 100%);border:1px solid rgba(56,179,179,.22);color:var(--brand-teal-text);display:grid;place-items:center;font-size:28px;font-weight:var(--weight-bold);letter-spacing:-.02em;box-shadow:0 8px 20px -12px rgba(22,110,115,.28)}
+.cp .brand-meta{min-width:0}
+.cp .brand-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.cp .tag{display:inline-flex;align-items:center;gap:7px;background:rgba(230,245,245,.9);border:1px solid rgba(56,179,179,.22);color:var(--brand-teal-text);padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:var(--weight-semibold);line-height:1.25}
 .cp .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-teal)}
-.cp h1{font-size:clamp(2.125rem,3.4vw,2.875rem);line-height:1.1;letter-spacing:-.03em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
-.cp .rating-line{margin-top:12px;font-size:14px;color:#5d6d83;line-height:1.4}
-.cp .rating-line b{font-size:16px;font-weight:700;color:var(--ink,#0f172a)}
-.cp .rating-line .star{color:#e0a93b;font-size:15px}
-.cp .lead{margin:16px 0 0;font-size:17.5px;line-height:1.7;color:var(--text-secondary);max-width:58ch}
+.cp .verified-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#ffffff;border:1px solid rgba(20,46,82,.12);color:var(--heading-color);font-size:12px;font-weight:var(--weight-semibold);line-height:1.25}
+.cp .verified-pill svg{width:13px;height:13px;color:var(--brand-teal-text);flex-shrink:0}
+.cp h1{font-size:clamp(2rem,3.2vw,2.75rem);line-height:1.1;letter-spacing:-.03em;font-weight:var(--weight-bold);margin:0;color:var(--heading-color)}
+.cp .legal-sub{margin-top:4px;font-size:13.5px;font-weight:var(--weight-medium);color:var(--text-muted)}
+.cp .rating-line{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14.5px;color:var(--text-secondary);line-height:1.45}
+.cp .rating-line b{font-size:16px;font-weight:700;color:var(--heading-color)}
+.cp .rating-line .star{color:#e0a93b;font-size:16px}
+.cp .rating-sep{color:#cbd5e1}
+.cp .lead{margin:20px 0 0;font-size:16.5px;line-height:1.74;color:var(--text-secondary);max-width:66ch}
+.cp .hero-pills{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 10px}
+.cp .hero-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:10px;background:rgba(255,255,255,.85);border:1px solid rgba(15,30,45,.08);font-size:13.5px;font-weight:var(--weight-medium);color:var(--text-primary);box-shadow:0 2px 6px -4px rgba(15,30,45,.08)}
+.cp .hero-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand-teal)}
 
-.cp .hero-act{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.cp .btn-main{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 24px;border-radius:11px;background:var(--btn-bg);border:1px solid var(--btn-bg);color:#ffffff;font-size:14.5px;font-weight:var(--weight-semibold);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(20,46,82,.45);transition:background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+/* Dešinės pusės reprezentatyvi suvestinės ir CTA kortelė */
+.cp .hero-card{position:relative;background:#ffffff;border:1px solid rgba(20,46,82,.1);border-radius:20px;padding:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 42px -24px rgba(15,30,45,.2)}
+.cp .hero-card::before{content:"";position:absolute;top:0;left:24px;right:24px;height:2px;background:linear-gradient(90deg,rgba(56,179,179,.15) 0%,var(--brand-teal) 50%,rgba(56,179,179,.15) 100%);border-radius:999px}
+.cp .hc-eyebrow{font-size:12px;font-weight:var(--weight-bold);letter-spacing:.08em;text-transform:uppercase;color:var(--text-eyebrow-color)}
+.cp .hc-price{margin-top:8px;display:flex;align-items:baseline;gap:6px;color:var(--heading-color)}
+.cp .hc-price strong{font-size:30px;line-height:1.1;letter-spacing:-.03em;font-weight:var(--weight-bold);font-variant-numeric:tabular-nums}
+.cp .hc-price span{font-size:15px;font-weight:var(--weight-medium);color:var(--text-muted)}
+.cp .hc-sub{margin:6px 0 0;font-size:13px;color:var(--text-muted);line-height:1.45}
+.cp .hc-specs{margin:20px 0 22px;padding:16px 0;border-top:1px solid rgba(15,30,45,.08);border-bottom:1px solid rgba(15,30,45,.08);display:grid;gap:11px}
+.cp .hc-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:13.5px;line-height:1.4}
+.cp .hc-row dt{margin:0;color:var(--text-muted);font-weight:var(--weight-medium);flex-shrink:0}
+.cp .hc-row dd{margin:0;color:var(--heading-color);font-weight:var(--weight-semibold);text-align:right}
+.cp .btn-main{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 24px;border-radius:11px;background:var(--btn-bg);border:1px solid var(--btn-bg);color:#ffffff;font-size:14.5px;font-weight:var(--weight-semibold);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(20,46,82,.45);transition:background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.cp .hero-card .btn-main{width:100%}
 .cp .btn-main:hover{background:var(--btn-bg-hover);border-color:var(--btn-bg-hover);color:#ffffff;transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(20,46,82,.5)}
 .cp .btn-main .ar{width:17px;height:17px;transition:transform .2s ease}
 .cp .btn-main:hover .ar{transform:translateX(2px)}
-.cp .hero-note{font-size:12.5px;color:var(--text-muted)}
-
-/* Subtili stiklinė pasitikėjimo juosta po hero */
-.cp .ribbon{margin-top:38px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(15,30,45,.075);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px -18px rgba(15,30,45,.1)}
-.cp .rb-item{padding:20px 24px;min-width:0}
-.cp .rb-item+.rb-item{border-left:1px solid rgba(15,30,45,.07)}
-.cp .rb-val{display:flex;align-items:baseline;gap:6px;font-size:21px;font-weight:var(--weight-bold);letter-spacing:-.02em;color:var(--heading-color);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cp .rb-val .star{color:#dfaa40;font-size:17px}
-.cp .rb-lbl{margin-top:5px;font-size:13px;color:var(--text-muted);line-height:1.35}
+.cp .hc-foot{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--text-muted);line-height:1.45}
 
 /* 2. Stipriosios pusės – pagrindinė redakcinė sekcija su numeruotais akcentais */
-.cp .strengths-sec{margin-top:96px;display:grid;grid-template-columns:440px minmax(0,1fr);gap:40px 64px;align-items:start}
+.cp .strengths-sec{margin-top:84px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:36px 64px;align-items:start}
 .cp .sec-sub{margin:18px 0 0;font-size:15.5px;line-height:1.76;color:var(--text-secondary);max-width:38ch}
-.cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 52px}
+.cp .strengths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
 .cp .strengths li{position:relative;padding-top:26px;border-top:1px solid rgba(15,30,45,.1);transition:border-color .22s ease}
 .cp .strengths li::before{content:"";position:absolute;top:-1px;left:0;width:42px;height:2px;background:var(--brand-teal);border-radius:2px;transition:width .25s ease}
 .cp .strengths li.is-hi::before{width:64px}
@@ -122,37 +154,37 @@ a{color:inherit;text-decoration:none}
 .cp .strengths li p{margin:0;font-size:16px;line-height:1.68;font-weight:var(--weight-semibold);color:var(--text-primary);letter-spacing:-.006em}
 
 /* 3. Darbo tvarka – ramus šviesus sluoksnis vizualiniam ritmui */
-.cp .work-band{margin-top:96px;padding:54px 56px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.86) 0%,rgba(244,249,252,.78) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(15,30,45,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.94)}
-.cp .work-head{max-width:58ch;margin-bottom:44px}
-.cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.cp .work-band{margin-top:88px;padding:52px 54px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.88) 0%,rgba(244,249,252,.8) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(15,30,45,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.94)}
+.cp .work-head{max-width:58ch;margin-bottom:40px}
+.cp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}
 .cp .how > div{min-width:0}
-.cp .how-ic{width:40px;height:40px;border-radius:12px;background:#ffffff;border:1px solid rgba(15,30,45,.075);box-shadow:0 4px 12px -6px rgba(15,30,45,.12);color:var(--brand-teal-text);padding:9px;margin-bottom:20px}
-.cp .how h3{font-size:16.5px;font-weight:var(--weight-semibold);margin:0 0 12px;color:var(--heading-color);line-height:1.35}
-.cp .how p{margin:0;font-size:15px;line-height:1.76;color:var(--text-secondary)}
+.cp .how-ic{width:40px;height:40px;border-radius:12px;background:#ffffff;border:1px solid rgba(15,30,45,.075);box-shadow:0 4px 12px -6px rgba(15,30,45,.12);color:var(--brand-teal-text);padding:9px;margin-bottom:18px}
+.cp .how h3{font-size:16.5px;font-weight:var(--weight-semibold);margin:0 0 10px;color:var(--heading-color);line-height:1.35}
+.cp .how p{margin:0;font-size:15px;line-height:1.74;color:var(--text-secondary)}
 
-.cp .cap-row{margin-top:44px;padding-top:34px;border-top:1px solid rgba(15,30,45,.08);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:start}
+.cp .cap-row{margin-top:40px;padding-top:32px;border-top:1px solid rgba(15,30,45,.08);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:start}
 .cp .cap-row h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px;color:var(--text-muted);font-weight:var(--weight-semibold)}
 .cp .chips{display:flex;flex-wrap:wrap;gap:9px}
 .cp .chip{display:inline-flex;align-items:center;padding:6px 13px;border-radius:8px;background:#ffffff;border:1px solid rgba(15,30,45,.085);box-shadow:0 1px 2px rgba(15,30,45,.03);font-size:13.5px;font-weight:var(--weight-semibold);color:var(--heading-color);line-height:1.25}
-.cp .cap-note{margin:22px 0 0;font-size:13.5px;color:var(--text-muted);line-height:1.68;max-width:72ch}
+.cp .cap-note{margin:20px 0 0;font-size:13.5px;color:var(--text-muted);line-height:1.68;max-width:74ch}
 
 /* 4. Bendradarbiavimo eiga – sujungta horizontali linija */
-.cp .flow-sec{margin-top:96px}
-.cp .flow-head{margin-bottom:48px}
-.cp .timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.cp .flow-sec{margin-top:88px}
+.cp .flow-head{margin-bottom:44px}
+.cp .timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}
 .cp .timeline::before{content:"";position:absolute;top:21px;left:21px;right:calc(33.333% - 24px);height:1px;background:linear-gradient(90deg,rgba(56,179,179,.45) 0%,rgba(20,46,82,.14) 100%);pointer-events:none}
 .cp .tl-step{position:relative;z-index:1;min-width:0}
-.cp .tl-dot{width:42px;height:42px;border-radius:50%;background:#ffffff;border:1px solid rgba(20,46,82,.15);box-shadow:0 6px 16px -8px rgba(20,46,82,.2);display:grid;place-items:center;font-size:13px;font-weight:var(--weight-bold);color:var(--heading-color);font-variant-numeric:tabular-nums;margin-bottom:24px}
+.cp .tl-dot{width:42px;height:42px;border-radius:50%;background:#ffffff;border:1px solid rgba(20,46,82,.15);box-shadow:0 6px 16px -8px rgba(20,46,82,.2);display:grid;place-items:center;font-size:13px;font-weight:var(--weight-bold);color:var(--heading-color);font-variant-numeric:tabular-nums;margin-bottom:22px}
 .cp .tl-step:first-child .tl-dot{border-color:rgba(56,179,179,.45);color:var(--brand-teal-text)}
-.cp .tl-step h3{font-size:16.5px;font-weight:var(--weight-semibold);color:var(--heading-color);margin:0 0 12px;line-height:1.35}
-.cp .tl-step p{margin:0;font-size:15px;line-height:1.76;color:var(--text-secondary)}
+.cp .tl-step h3{font-size:16.5px;font-weight:var(--weight-semibold);color:var(--heading-color);margin:0 0 10px;line-height:1.35}
+.cp .tl-step p{margin:0;font-size:15px;line-height:1.74;color:var(--text-secondary)}
 
-.cp .trust-strip{margin-top:48px;padding-top:28px;border-top:1px solid #edf2f7;display:flex;flex-wrap:wrap;gap:16px 40px}
+.cp .trust-strip{margin-top:44px;padding-top:26px;border-top:1px solid #edf2f7;display:flex;flex-wrap:wrap;gap:16px 40px}
 .cp .trust-strip > div{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--text-secondary)}
 .cp .trust-strip .ti{width:17px;height:17px;flex-shrink:0;color:var(--brand-teal-text)}
 
 /* 5. Švarus, modernus apatinis CTA blokas */
-.cp .cta-banner{position:relative;margin-top:92px;padding:48px 52px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#f5f9fd 58%,#edf7f7 100%);border:1px solid rgba(20,46,82,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 48px -28px rgba(20,46,82,.18);display:flex;align-items:center;justify-content:space-between;gap:36px}
+.cp .cta-banner{position:relative;margin-top:88px;padding:46px 50px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#f5f9fd 58%,#edf7f7 100%);border:1px solid rgba(20,46,82,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 48px -28px rgba(20,46,82,.18);display:flex;align-items:center;justify-content:space-between;gap:36px}
 .cp .cta-banner::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:var(--silver-sheen);pointer-events:none}
 .cp .cta-copy{max-width:54ch}
 .cp .cta-copy h2{font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.24;letter-spacing:-.02em;font-weight:var(--weight-bold);color:var(--heading-color);margin:0 0 10px}
@@ -163,11 +195,7 @@ a{color:inherit;text-decoration:none}
 .cp .cta-secondary:hover{color:var(--heading-color)}
 
 @media(max-width:960px){
-  .cp .hero-grid{grid-template-columns:1fr;gap:24px}
-  .cp .hero-act{align-items:flex-start}
-  .cp .ribbon{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cp .rb-item:nth-child(3){border-left:0;border-top:1px solid rgba(15,30,45,.07)}
-  .cp .rb-item:nth-child(4){border-top:1px solid rgba(15,30,45,.07)}
+  .cp .hero-grid{grid-template-columns:1fr;gap:28px}
   .cp .strengths-sec{grid-template-columns:1fr;gap:28px}
   .cp .work-band{padding:34px 28px}
   .cp .how,.cp .timeline{grid-template-columns:1fr;gap:26px}
@@ -178,13 +206,15 @@ a{color:inherit;text-decoration:none}
 @media(max-width:680px){
   .cp{padding:0 18px 64px}
   .cp .back{margin:20px 0 22px -10px}
-  .cp .mono{width:54px;height:54px;font-size:22px;border-radius:14px}
+  .cp .brand-lockup{flex-direction:column;align-items:flex-start;gap:14px}
+  .cp .brand-logo-box{height:60px;padding:10px 14px}
+  .cp .brand-logo-box img{max-height:38px}
+  .cp .mono{width:56px;height:56px;font-size:22px;border-radius:14px}
   .cp h1{font-size:28px;line-height:1.15}
   .cp .lead{font-size:15.5px}
+  .cp .hero-card{padding:22px 20px;border-radius:16px}
+  .cp .hc-price strong{font-size:26px}
   .cp .btn-main{width:100%}
-  .cp .hero-act{width:100%}
-  .cp .rb-item{padding:16px 16px}
-  .cp .rb-val{font-size:17px;white-space:normal}
   .cp .strengths-sec,.cp .work-band,.cp .flow-sec,.cp .cta-banner{margin-top:52px}
   .cp .strengths,.cp .cap-row{grid-template-columns:1fr;gap:24px}
   .cp .work-band{padding:28px 20px;border-radius:18px}
@@ -213,38 +243,37 @@ a{color:inherit;text-decoration:none}
 
 <section class="hero">
 <div class="hero-grid">
-<div>
-<div class="id">
-<div class="mono" aria-hidden="true">${esc(p.mark)}</div>
+<div class="hero-main">
+<div class="brand-lockup">
+${logoHtml}
+<div class="brand-meta">
+<div class="brand-badges">
 <span class="tag">${esc(p.tag)}</span>
+<span class="verified-pill">${ICON.shield} Patikrintas 2UNO partneris</span>
 </div>
 <h1>${esc(p.name)}</h1>
-<div class="rating-line"><span class="star" aria-hidden="true">★</span> <b>${ratingStr}</b> · ${esc(reviewsLabel)} · Pasirinko ${p.clients} ${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')}</div>
+${p.legalName ? `<div class="legal-sub">${esc(p.legalName)}${p.companyCode ? ` · į. k. ${esc(p.companyCode)}` : ''}</div>` : ''}
+</div>
+</div>
+<div class="rating-line"><span class="star" aria-hidden="true">★</span> <b>${ratingStr}</b> <span class="rating-sep">·</span> <span>${esc(reviewsLabel)}</span> <span class="rating-sep">·</span> <span>Pasirinko ${p.clients} ${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')}</span></div>
 <p class="lead">${esc(p.summary || p.desc)}</p>
-</div>
-<div class="hero-act">
-<a class="btn-main" href="/index.html#skaiciuokle">Užpildyti klausimyną <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
-<span class="hero-note">Patikrintas 2UNO partneris</span>
-</div>
+<div class="hero-pills">${quickPills.map((t) => `<span class="hero-pill">${esc(t)}</span>`).join('')}</div>
 </div>
 
-<div class="ribbon" aria-label="Pagrindiniai rodikliai">
-<div class="rb-item">
-<div class="rb-val">${esc(priceLabel)}</div>
-<div class="rb-lbl">mėnesinė apskaita be PVM</div>
-</div>
-<div class="rb-item">
-<div class="rb-val">${esc(annualLabel)}</div>
-<div class="rb-lbl">metinės deklaracijos</div>
-</div>
-<div class="rb-item">
-<div class="rb-val">${esc(software.join(' · ') || 'Lanksčiai')}</div>
-<div class="rb-lbl">apskaitos programos</div>
-</div>
-<div class="rb-item">
-<div class="rb-val">${esc(legalFormsShort)}</div>
-<div class="rb-lbl">aptarnaujamos formos</div>
-</div>
+<aside class="hero-card" aria-label="Pagrindinės sąlygos">
+<div class="hc-eyebrow">Mėnesinė apskaita</div>
+<div class="hc-price"><strong>${esc(priceNum)}</strong>${pr.base ? '<span>/ mėn.</span>' : ''}</div>
+<p class="hc-sub">Be PVM · tiksli kaina apskaičiuojama pagal jūsų veiklos apimtis</p>
+<dl class="hc-specs">
+<div class="hc-row"><dt>Apskaitos sistema</dt><dd>${esc(software.join(' · ') || 'Lanksčiai')}</dd></div>
+<div class="hc-row"><dt>Teisinės formos</dt><dd>${esc(legalFormsShort)}</dd></div>
+<div class="hc-row"><dt>Metinės deklaracijos</dt><dd>${esc(annualLabel)}</dd></div>
+${officeNames.length ? `<div class="hc-row"><dt>Paslaugų centrai</dt><dd>${esc(officeNames.join(', '))}</dd></div>` : ''}
+${languages.length ? `<div class="hc-row"><dt>Kalbos</dt><dd>${esc(languages.join(', '))}</dd></div>` : ''}
+</dl>
+<a class="btn-main" href="/index.html#skaiciuokle">Apskaičiuoti kainą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
+<p class="hc-foot">Nemokamas palyginimas · Sutartis pasirašoma internetu</p>
+</aside>
 </div>
 </section>
 
