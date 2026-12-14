@@ -288,7 +288,10 @@ a{color:inherit;text-decoration:none}
 <h4>Aptarnaujamos teisinės formos</h4>
 <div class="chips">${chips(legalForms)}</div>
 </div>
+${Array.isArray(p.offices) && p.offices.length ? `<div><h4>Paslaugų centrai</h4><div class="chips">${chips(p.offices)}</div></div>` : ''}
+${Array.isArray(p.languages) && p.languages.length ? `<div><h4>Aptarnavimo kalbos</h4><div class="chips">${chips(p.languages)}</div></div>` : ''}
 </div>
+${p.legalName ? `<p class="cap-note">Paslaugų teikėjas: <strong>${esc(p.legalName)}</strong>${p.companyCode ? `, į. k. ${esc(p.companyCode)}` : ''}${p.vatCode ? `, PVM kodas ${esc(p.vatCode)}` : ''}${p.address ? `, ${esc(p.address)}` : ''}.</p>` : ''}
 <p class="cap-note">Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, ši įmonė bus rodoma tarp jūsų pasiūlymų.</p>
 </section>
 

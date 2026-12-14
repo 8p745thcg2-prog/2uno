@@ -1,5 +1,55 @@
 [
   {
+    "slug": "kvantas",
+    "mark": "K",
+    "name": "Kvantas",
+    "legalName": "UAB „ADMONEO“",
+    "companyCode": "301844037",
+    "vatCode": "LT100008119519",
+    "address": "Justiniškių g. 62A-201, LT-05239 Vilnius",
+    "offices": ["Vilnius (Justiniškių g. 62A)", "Marijampolė (Vasario 16-osios g. 5)"],
+    "phone": "+370 646 90321",
+    "email": "info@kvantas.lt",
+    "website": "https://kvantas.lt",
+    "languages": ["Lietuvių", "Anglų", "Rusų"],
+    "tag": "Automatizuota apskaita internetu",
+    "desc": "Beveik 20 metų patirtis ir nuotolinė apskaita visoje Lietuvoje per Monet.lt sistemą su IT integracijomis prekybos, paslaugų ir gamybos įmonėms.",
+    "summary": "„Kvantas“ (UAB „ADMONEO“) – beveik 20 metų patirtį turinti buhalterinės apskaitos įmonė, aptarnaujanti daugiau nei 500 klientų visoje Lietuvoje (fiziniai paslaugų centrai Vilniuje ir Marijampolėje). Visa apskaita tvarkoma debesų sistemoje Monet.lt su neribotu vartotojų skaičiumi, realaus laiko finansinėmis ataskaitomis ir pažangiomis e. prekybos, kasos aparatų bei API integracijomis. Paslaugos teikiamos lietuvių, anglų ir rusų kalbomis.",
+    "features": [
+      "Internetinė Monet.lt sistema su neribotu vartotojų skaičiumi ir ataskaitomis realiu laiku",
+      "Asmeninis buhalteris ir reakcija į užklausas darbo dienomis per 3 val.",
+      "1 val./mėn. konsultacijų, i.SAF ir atstovavimas VMI, „Sodroje“ bei kt. institucijose įskaičiuota į bazinį mokestį"
+    ],
+    "highlights": [
+      "IT integracijos su e. parduotuvėmis ir kasos aparatais bei galimybė sąskaitas vestis patiems (tik patikros įkainis – 0,20 €/vnt.)"
+    ],
+    "software": ["Monet.lt"],
+    "legalForms": ["UAB", "MB", "VšĮ", "Asociacija"],
+    "workStyle": {
+      "focus": "Prekybos, e. prekybos, paslaugų ir gamybos įmonės visoje Lietuvoje (UAB, MB, VšĮ, asociacijos); paslaugos teikiamos LT, EN ir RU kalbomis",
+      "documents": "Skaitmeninis pateikimas per e.monet.lt, el. paštu arba automatines API / e. parduotuvių integracijas; galimybė rinktis pilną apskaitą arba tik kliento suvestų sąskaitų patikrą",
+      "communication": "Priskirtas nuolatinis buhalteris, atsakymai darbo dienomis 8:00–17:00 per 3 val.; gyvos ir nuotolinės konsultacijos (padaliniai Vilniuje ir Marijampolėje)"
+    },
+    "pricing": {
+      "model": "itemized",
+      "base": 59,
+      "included": { "invoices": 0, "bank": 0, "employees": 0 },
+      "invoiceRate": 1.2,
+      "purchaseInvoiceRate": 1.2,
+      "saleInvoiceRate": 1.8,
+      "selfEntryCheckRate": 0.2,
+      "bankImportRate": 0.2,
+      "bankPdfRate": 0.2,
+      "employeeRate": 15,
+      "vatRate": 40,
+      "svsRate": 30,
+      "annual": { "included": false, "mode": "monthly_avg", "min": 150, "base": 150, "member": 0, "employee": 0, "asset": 0, "vehicle": 0 }
+    },
+    "rating": 5.0,
+    "reviews": 7,
+    "clients": 500
+  },
+  {
     "slug": "a",
     "mark": "A",
     "name": "Pavyzdinė įmonė A",
