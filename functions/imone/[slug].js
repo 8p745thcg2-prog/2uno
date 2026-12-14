@@ -28,7 +28,9 @@ const ICON = {
 
 function renderPage(p, baseUrl) {
   const url = `${baseUrl}/imone/${p.slug}`;
-  const ratingStr = p.rating.toFixed(1).replace('.', ',');
+  const hasRating = typeof p.rating === 'number' && Number(p.reviews) > 0;
+  const hasClients = Number(p.clients) > 0;
+  const ratingStr = hasRating ? p.rating.toFixed(1).replace('.', ',') : '';
   const features = Array.isArray(p.features) ? p.features : [];
   const highlights = Array.isArray(p.highlights) ? p.highlights : [];
   const allStrengths = [
@@ -38,7 +40,7 @@ function renderPage(p, baseUrl) {
   const software = Array.isArray(p.software) ? p.software : [];
   const legalForms = Array.isArray(p.legalForms) ? p.legalForms : ['UAB', 'MB'];
   const ws = p.workStyle || {};
-  const reviewsLabel = `${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`;
+  const reviewsLabel = hasRating ? `${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}` : '';
 
   const officeNames = Array.isArray(p.offices) && p.offices.length
     ? p.offices.map((o) => String(o).split('(')[0].trim()).filter(Boolean)
@@ -48,9 +50,9 @@ function renderPage(p, baseUrl) {
 
   const proofMetrics = [
     ...(p.experience ? [{ val: p.experience, lbl: 'apskaitos patirties' }] : []),
-    { val: `${p.clients >= 500 ? `${p.clients}+` : p.clients}`, lbl: ltPlural(p.clients, 'klientas', 'klientai', 'klientų') },
+    ...(hasClients ? [{ val: `${p.clients}`, lbl: ltPlural(p.clients, 'klientas', 'klientai', 'klientų') }] : []),
     { val: p.responseTime || 'Per 1 d. d.', lbl: 'reakcijos laikas' },
-    { val: `★ ${ratingStr}`, lbl: reviewsLabel, accent: true },
+    ...(hasRating ? [{ val: `★ ${ratingStr}`, lbl: reviewsLabel, accent: true }] : []),
   ];
 
   const factRows = [
@@ -413,7 +415,7 @@ ${JSON.stringify({
   name: p.name,
   description: p.desc,
   areaServed: 'LT',
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: String(p.rating), reviewCount: String(p.reviews) },
+  ...(hasRating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: String(p.rating), reviewCount: String(p.reviews) } } : {}),
 })}
 </script>
 <link rel="stylesheet" href="/assets/cookie-consent.css">

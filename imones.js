@@ -24,15 +24,24 @@
   };
 
   list.innerHTML = providers.map((p) => {
-    const ratingStr = p.rating.toFixed(1).replace('.', ',');
+    const hasRating = typeof p.rating === 'number' && Number(p.reviews) > 0;
+    const hasClients = Number(p.clients) > 0;
     const strong = p.features.slice(0, 3).map((f, i) => `<li><span class="ic-num">0${i + 1}</span><span>${esc(f)}</span></li>`).join('');
     const softwareStr = Array.isArray(p.software) && p.software.length ? p.software.join(', ') : '—';
-    const annual = p.pricing && p.pricing.annual && p.pricing.annual.included ? 'Įskaičiuotos' : 'Atskirai';
+    const annual = p.pricing && p.pricing.annual && p.pricing.annual.included
+      ? 'Įskaičiuotos'
+      : (p.pricing && p.pricing.annual && p.pricing.annual.mode === 'monthly_avg' ? `nuo ${p.pricing.annual.min || 150} €` : 'Atskirai');
     const price = p.pricing ? `nuo ${p.pricing.base} € / mėn.` : '—';
-    const ratingLine = `<span class="ic-star" aria-hidden="true">★</span> <b>${ratingStr}</b> · ${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')} · Pasirinko ${p.clients} ${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')}`;
+    const ratingParts = [];
+    if (hasRating) ratingParts.push(`<span class="ic-star" aria-hidden="true">★</span> <b>${p.rating.toFixed(1).replace('.', ',')}</b> · ${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`);
+    if (hasClients) ratingParts.push(`Pasirinko ${p.clients} ${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')}`);
+    const ratingHtml = ratingParts.length ? `<div class="ic-rating">${ratingParts.join(' · ')}</div>` : '';
+    const markHtml = p.logo
+      ? `<div class="ic-mono has-logo"><img src="${esc(p.logo)}" alt="${esc(p.name)}"></div>`
+      : `<div class="ic-mono">${esc(p.mark)}</div>`;
     return `<article class="company ic" id="imone-${esc(p.slug)}">
-<header class="ic-head"><div class="ic-mono">${esc(p.mark)}</div><div class="ic-ht"><h2>${esc(p.name)}</h2><span class="ic-tag">${esc(p.tag)}</span></div></header>
-<div class="ic-rating">${ratingLine}</div>
+<header class="ic-head">${markHtml}<div class="ic-ht"><h2>${esc(p.name)}</h2><span class="ic-tag">${esc(p.tag)}</span></div></header>
+${ratingHtml}
 <p class="ic-desc">${esc(p.desc)}</p>
 <div class="ic-strong"><div class="ic-ey">Pagrindiniai privalumai</div><ol>${strong}</ol></div>
 <dl class="ic-dl"><div><dt>Kaina</dt><dd>${esc(price)}</dd></div><div><dt>Apskaitos programos</dt><dd>${esc(softwareStr)}</dd></div><div><dt>Metinės deklaracijos</dt><dd>${annual}</dd></div></dl>
@@ -54,7 +63,9 @@
         name: p.name,
         description: p.desc,
         areaServed: 'LT',
-        aggregateRating: { '@type': 'AggregateRating', ratingValue: String(p.rating), reviewCount: String(p.reviews) },
+        ...(typeof p.rating === 'number' && Number(p.reviews) > 0
+          ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: String(p.rating), reviewCount: String(p.reviews) } }
+          : {}),
       },
     })),
   });
