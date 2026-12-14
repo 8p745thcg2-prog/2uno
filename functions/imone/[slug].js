@@ -144,11 +144,13 @@ a{color:inherit;text-decoration:none}
 .cp .how h3{font-size:16.5px;font-weight:var(--weight-semibold);margin:0 0 10px;color:var(--heading-color);line-height:1.35}
 .cp .how p{margin:0;font-size:15px;line-height:1.74;color:var(--text-secondary)}
 
-.cp .cap-row{margin-top:40px;padding-top:32px;border-top:1px solid rgba(15,30,45,.08);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:start}
-.cp .cap-row h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px;color:var(--text-muted);font-weight:var(--weight-semibold)}
+.cp .cap-row{margin-top:40px;padding-top:32px;border-top:1px solid rgba(15,30,45,.08);display:grid;grid-template-columns:1fr 1fr;gap:28px 52px;align-items:start}
+.cp .cap-row h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px;color:var(--text-muted);font-weight:var(--weight-semibold)}
 .cp .chips{display:flex;flex-wrap:wrap;gap:9px}
 .cp .chip{display:inline-flex;align-items:center;padding:6px 13px;border-radius:8px;background:#ffffff;border:1px solid rgba(15,30,45,.085);box-shadow:0 1px 2px rgba(15,30,45,.03);font-size:13.5px;font-weight:var(--weight-semibold);color:var(--heading-color);line-height:1.25}
-.cp .cap-note{margin:20px 0 0;font-size:13.5px;color:var(--text-muted);line-height:1.68;max-width:74ch}
+.cp .cap-note{margin:14px 0 0;font-size:13.5px;color:var(--text-muted);line-height:1.65;max-width:48ch}
+.cp .cap-meta{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;line-height:1.55;color:var(--text-secondary)}
+.cp .cap-meta strong{color:var(--heading-color);font-weight:var(--weight-semibold)}
 
 /* 4. Bendradarbiavimo eiga – sujungta horizontali linija */
 .cp .flow-sec{margin-top:84px}
@@ -281,16 +283,20 @@ ${factRows.map(([k, v]) => `<div class="hf-row"><dt>${esc(k)}</dt><dd>${esc(v)}<
 <div>
 <h4>Apskaitos programos</h4>
 <div class="chips">${chips(software)}</div>
+<p class="cap-note">Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, ši įmonė bus rodoma tarp jūsų pasiūlymų.</p>
 </div>
-<div>
+${p.legalName || (Array.isArray(p.offices) && p.offices.length) ? `<div>
+<h4>Paslaugų teikėjas ir padaliniai</h4>
+<ul class="cap-meta">
+${p.legalName ? `<li><strong>${esc(p.legalName)}</strong>${p.companyCode ? ` · į. k. ${esc(p.companyCode)}` : ''}${p.vatCode ? ` · PVM kodas ${esc(p.vatCode)}` : ''}</li>` : ''}
+${p.address ? `<li>Buveinė: ${esc(p.address)}</li>` : ''}
+${Array.isArray(p.offices) && p.offices.length ? `<li>Paslaugų centrai: ${esc(p.offices.join(' · '))}</li>` : ''}
+</ul>
+</div>` : `<div>
 <h4>Aptarnaujamos teisinės formos</h4>
 <div class="chips">${chips(legalForms)}</div>
+</div>`}
 </div>
-${Array.isArray(p.offices) && p.offices.length ? `<div><h4>Paslaugų centrai</h4><div class="chips">${chips(p.offices)}</div></div>` : ''}
-${Array.isArray(p.languages) && p.languages.length ? `<div><h4>Aptarnavimo kalbos</h4><div class="chips">${chips(p.languages)}</div></div>` : ''}
-</div>
-${p.legalName ? `<p class="cap-note">Paslaugų teikėjas: <strong>${esc(p.legalName)}</strong>${p.companyCode ? `, į. k. ${esc(p.companyCode)}` : ''}${p.vatCode ? `, PVM kodas ${esc(p.vatCode)}` : ''}${p.address ? `, ${esc(p.address)}` : ''}.</p>` : ''}
-<p class="cap-note">Jei jau naudojate vieną iš šių programų ir klausimyne pasirinksite jos nekeisti, ši įmonė bus rodoma tarp jūsų pasiūlymų.</p>
 </section>
 
 <section class="flow-sec">
