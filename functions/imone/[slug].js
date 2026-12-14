@@ -40,7 +40,7 @@ function renderPage(p, baseUrl) {
   const software = Array.isArray(p.software) ? p.software : [];
   const legalForms = Array.isArray(p.legalForms) ? p.legalForms : ['UAB', 'MB'];
   const ws = p.workStyle || {};
-  const reviewsLabel = hasRating ? `${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}` : '';
+  const reviewsLabel = hasRating ? `${p.reviews}${p.reviewsSource ? ` ${p.reviewsSource}` : ''} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}` : '';
 
   const officeNames = Array.isArray(p.offices) && p.offices.length
     ? p.offices.map((o) => String(o).split('(')[0].trim()).filter(Boolean)
@@ -50,7 +50,9 @@ function renderPage(p, baseUrl) {
 
   const proofMetrics = [
     ...(p.experience ? [{ val: p.experience, lbl: 'apskaitos patirties' }] : []),
-    ...(hasClients ? [{ val: `${p.clients}`, lbl: ltPlural(p.clients, 'klientas', 'klientai', 'klientų') }] : []),
+    ...(hasClients
+      ? [{ val: `${p.clients}`, lbl: ltPlural(p.clients, 'klientas', 'klientai', 'klientų') }]
+      : (p.totalClients ? [{ val: String(p.totalClients), lbl: 'aptarnaujamų klientų' }] : [])),
     { val: p.responseTime || 'Per 1 d. d.', lbl: 'reakcijos laikas' },
     ...(hasRating ? [{ val: `★ ${ratingStr}`, lbl: reviewsLabel, accent: true }] : []),
   ];

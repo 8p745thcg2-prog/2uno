@@ -48,9 +48,11 @@
       "svsRate": 30,
       "annual": { "included": false, "mode": "monthly_avg", "min": 150, "base": 150, "member": 0, "employee": 0, "asset": 0, "vehicle": 0 }
     },
-    "rating": null,
-    "reviews": 0,
-    "clients": 0
+    "rating": 5.0,
+    "reviews": 7,
+    "reviewsSource": "Google",
+    "clients": 0,
+    "totalClients": "500+"
   },
   {
     "slug": "a",

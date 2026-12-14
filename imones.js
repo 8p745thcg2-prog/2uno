@@ -33,8 +33,9 @@
       : (p.pricing && p.pricing.annual && p.pricing.annual.mode === 'monthly_avg' ? `nuo ${p.pricing.annual.min || 150} €` : 'Atskirai');
     const price = p.pricing ? `nuo ${p.pricing.base} € / mėn.` : '—';
     const ratingParts = [];
-    if (hasRating) ratingParts.push(`<span class="ic-star" aria-hidden="true">★</span> <b>${p.rating.toFixed(1).replace('.', ',')}</b> · ${p.reviews} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`);
+    if (hasRating) ratingParts.push(`<span class="ic-star" aria-hidden="true">★</span> <b>${p.rating.toFixed(1).replace('.', ',')}</b> · ${p.reviews}${p.reviewsSource ? ` ${esc(p.reviewsSource)}` : ''} ${ltPlural(p.reviews, 'atsiliepimas', 'atsiliepimai', 'atsiliepimų')}`);
     if (hasClients) ratingParts.push(`Pasirinko ${p.clients} ${ltPlural(p.clients, 'klientas', 'klientai', 'klientų')}`);
+    else if (p.totalClients) ratingParts.push(`Aptarnauja ${esc(p.totalClients)} klientų`);
     const ratingHtml = ratingParts.length ? `<div class="ic-rating">${ratingParts.join(' · ')}</div>` : '';
     const markHtml = p.logo
       ? `<div class="ic-mono has-logo"><img src="${esc(p.logo)}" alt="${esc(p.name)}"></div>`
