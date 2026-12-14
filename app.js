@@ -138,8 +138,9 @@ function view(v){['formview','resultview','contractview'].forEach((x,i)=>$(x).cl
 function syncCards(markup){
  const track=$('cards'),template=document.createElement('template');template.innerHTML=markup;
  const fresh=[...template.content.querySelectorAll('.provider')];
- if(!fresh.length){if(track.innerHTML!==markup)track.innerHTML=markup;return;}
+ if(!fresh.length){if(track.innerHTML!==markup)track.innerHTML=markup;track.scrollLeft=0;return;}
  const existing=new Map([...track.querySelectorAll('.provider')].map(el=>[el.dataset.provider,el]));
+ const prevKeys=[...existing.keys()].join(',');
  if(!existing.size)track.replaceChildren();
  const order=[];
  for(const incoming of fresh){
@@ -164,7 +165,12 @@ function syncCards(markup){
   order.push(current);
  }
  for(const [key,el] of existing)if(!fresh.some(card=>card.dataset.provider===key))el.remove();
+ const nextKeys=order.map(card=>card.dataset.provider).join(',');
  if(order.some((card,i)=>track.children[i]!==card))for(const card of order)track.appendChild(card);
+ if(prevKeys!==nextKeys){
+  track.scrollLeft=0;
+  try{track.dispatchEvent(new Event('scroll'));}catch{}
+ }
 }
 let selectedProvider=null;
 let focusedProvider=(()=>{
