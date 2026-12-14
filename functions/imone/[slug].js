@@ -259,7 +259,7 @@ ${p.logo ? `<img class="brand-logo-img" src="${esc(p.logo)}" alt="${esc(p.name)}
 ${proofMetrics.map((m) => `<div class="pf-item${m.accent ? ' is-star' : ''}"><div class="pf-val">${esc(m.val)}</div><div class="pf-lbl">${esc(m.lbl)}</div></div>`).join('')}
 </div>
 <div class="hero-actions">
-<a class="btn-main" href="/index.html#skaiciuokle">Gauti individualų pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
+<a class="btn-main" href="/index.html?partneris=${encodeURIComponent(p.slug)}#skaiciuokle">Gauti „${esc(p.name)}“ pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
 <span class="hero-note">Sutartis pasirašoma kvalifikuotu el. parašu</span>
 </div>
 </div>
@@ -361,7 +361,7 @@ ${Array.isArray(p.offices) && p.offices.length ? `<li>Paslaugų centrai: ${esc(p
 <p class="fine">Galutines bendradarbiavimo sąlygas patvirtina pati įmonė sutarties peržiūros etape.</p>
 </div>
 <div class="cta-actions">
-<a class="btn-main" href="/index.html#skaiciuokle">Gauti individualų pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
+<a class="btn-main" href="/index.html?partneris=${encodeURIComponent(p.slug)}#skaiciuokle">Gauti „${esc(p.name)}“ pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
 <a class="cta-secondary" href="/imones.html">Peržiūrėti kitas įmones →</a>
 </div>
 </section>

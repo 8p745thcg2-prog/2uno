@@ -36,7 +36,7 @@
 <p class="ic-desc">${esc(p.desc)}</p>
 <div class="ic-strong"><div class="ic-ey">Pagrindiniai privalumai</div><ol>${strong}</ol></div>
 <dl class="ic-dl"><div><dt>Kaina</dt><dd>${esc(price)}</dd></div><div><dt>Apskaitos programos</dt><dd>${esc(softwareStr)}</dd></div><div><dt>Metinės deklaracijos</dt><dd>${annual}</dd></div></dl>
-<div class="company-actions"><a class="btn" href="index.html#skaiciuokle">Gauti orientacinę kainą</a><a class="btn light" href="imone/${esc(p.slug)}">Plačiau apie šią įmonę →</a></div>
+<div class="company-actions"><a class="btn" href="index.html?partneris=${encodeURIComponent(p.slug)}#skaiciuokle">Gauti orientacinę kainą</a><a class="btn light" href="imone/${esc(p.slug)}">Plačiau apie šią įmonę →</a></div>
 </article>`;
   }).join('');
 
