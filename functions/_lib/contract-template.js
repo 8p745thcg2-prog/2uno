@@ -1,6 +1,8 @@
-// DEMONSTRACINIS sutarties šablonas. Tikri partnerių šablonai bus įkeliami vėliau,
-// o kintamieji ({{...}}) bus susieti su tais pačiais laukais.
+// Sutarties šablonai ir maršrutizavimas pagal partnerio šablono raktą (templateKey).
 import { PdfDoc } from './pdf.js';
+import { renderKvantasContract, KVANTAS_PARTNER } from './contracts/kvantas.js';
+
+export { renderKvantasContract, KVANTAS_PARTNER };
 
 // Demo partneris (išgalvotas).
 export const DEMO_PARTNER = {
@@ -17,11 +19,11 @@ export const DEMO_PARTNER = {
 };
 
 export const CLIENT_FIELDS = [
-  'name', 'code', 'vat', 'address', 'representative', 'position', 'basis', 'email', 'phone', 'bank',
+  'name', 'code', 'vat', 'address', 'zip', 'city', 'legalForm', 'representative', 'position', 'basis', 'email', 'phone', 'bank',
 ];
 
 export const LIMITS = {
-  name: 200, code: 9, vat: 14, address: 250, representative: 120, position: 80, basis: 120, email: 120, phone: 30, bank: 40,
+  name: 200, code: 9, vat: 14, address: 250, zip: 16, city: 80, legalForm: 40, representative: 120, position: 80, basis: 120, email: 120, phone: 30, bank: 40,
 };
 
 // Kliento duomenų patikra serveryje. Grąžina { ok, errors, client }.
@@ -108,6 +110,14 @@ export async function renderDemoContract({ number, date = new Date(), client, pa
   doc.columns(rows);
 
   return doc.save();
+}
+
+export async function renderContract(opts = {}) {
+  const key = String(opts.templateKey || '').trim().toLowerCase();
+  if (key === 'kvantas') {
+    return renderKvantasContract(opts);
+  }
+  return renderDemoContract(opts);
 }
 
 function cap(s) {

@@ -59,7 +59,7 @@ function pdfString(s) {
 }
 
 export class PdfDoc {
-  constructor({ margin = 56.7, title = '', footer = '' } = {}) {
+  constructor({ margin = 56.7, title = '', header = '', footer = '' } = {}) {
     // Vienas įterptas šriftas; paryškinimas – tuo pačiu šriftu su kontūru (mažesnis PDF).
     const regular = new Font('F1', FONT_META);
     const bold = new Font('F1', FONT_META, true);
@@ -67,33 +67,49 @@ export class PdfDoc {
     this.fonts = { regular, bold };
     this.margin = margin;
     this.title = title;
+    this.header = header;
     this.footer = footer;
     this.pages = [];
     this.newPage();
   }
 
-  get contentWidth() {
-    return A4.w - 2 * this.margin;
+  get pageW() {
+    return this.page ? this.page.w : A4.w;
   }
 
-  newPage() {
-    this.page = { ops: [] };
+  get pageH() {
+    return this.page ? this.page.h : A4.h;
+  }
+
+  get contentWidth() {
+    return this.pageW - 2 * this.margin;
+  }
+
+  newPage({ landscape = false } = {}) {
+    const w = landscape ? A4.h : A4.w;
+    const h = landscape ? A4.w : A4.h;
+    this.page = { ops: [], w, h };
     this.pages.push(this.page);
-    this.y = A4.h - this.margin;
+    this.y = h - this.margin - (this.header ? 16 : 0);
   }
 
   ensure(height) {
-    if (this.y - height < this.margin + 20) this.newPage();
+    if (this.y - height < this.margin + 20) this.newPage({ landscape: this.page && this.page.w > this.page.h });
+  }
+
+  normalizeText(text) {
+    return String(text).replace(/≤/g, '<=').replace(/≥/g, '>=');
   }
 
   drawText(text, x, y, font, size) {
+    const clean = this.normalizeText(text);
     const mode = font.fakeBold ? `2 Tr ${(size * 0.03).toFixed(3)} w ` : '0 Tr ';
-    this.page.ops.push(`BT ${mode}/${font.key} ${size} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td <${font.hex(text)}> Tj ET`);
+    this.page.ops.push(`BT ${mode}/${font.key} ${size} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td <${font.hex(clean)}> Tj ET`);
   }
 
   wrap(text, font, size, width) {
     const lines = [];
-    for (const para of String(text).split('\n')) {
+    for (const para of this.normalizeText(text).split('\n')) {
       const words = para.split(/ +/);
       let line = '';
       for (const word of words) {
@@ -169,6 +185,58 @@ export class PdfDoc {
     }
   }
 
+  // Lentelė su rėmeliais, eilučių laužymu ir antraštės kartojimu naujame puslapyje.
+  table(rows, { colWidths = null, size = 9, padding = 4, lineHeight = 1.25, repeatHeader = true, spaceAfter = 8 } = {}) {
+    if (!rows || !rows.length) return;
+    const numCols = rows[0].cells.length;
+    const widths = colWidths && colWidths.length === numCols
+      ? colWidths
+      : Array(numCols).fill(this.contentWidth / numCols);
+    const lh = size * lineHeight;
+    const headerRow = repeatHeader && rows[0].bold ? rows[0] : null;
+
+    const measureRow = (row) => {
+      const font = row.bold ? this.fonts.bold : this.fonts.regular;
+      const wrapped = row.cells.map((c, idx) => this.wrap(String(c ?? ''), font, size, Math.max(10, widths[idx] - 2 * padding)));
+      const maxLines = Math.max(1, ...wrapped.map((w) => w.length));
+      return { font, wrapped, height: maxLines * lh + 2 * padding };
+    };
+
+    const drawRow = (row, m) => {
+      const yTop = this.y;
+      const yBot = yTop - m.height;
+      let cx = this.margin;
+      const totalW = widths.reduce((a, b) => a + b, 0);
+      // Išoriniai ir vidiniai rėmeliai
+      this.page.ops.push(`0.4 w ${cx.toFixed(2)} ${yBot.toFixed(2)} ${totalW.toFixed(2)} ${m.height.toFixed(2)} re S`);
+      for (let i = 0; i < numCols; i++) {
+        if (i > 0) this.line(cx, yTop, cx, yBot, 0.4);
+        const cellLines = m.wrapped[i];
+        let ly = yTop - padding;
+        for (const line of cellLines) {
+          ly -= lh;
+          const baseline = ly + (lh - size) / 2;
+          if (line) this.drawText(line, cx + padding, baseline, m.font, size);
+        }
+        cx += widths[i];
+      }
+      this.y = yBot;
+    };
+
+    for (let idx = 0; idx < rows.length; idx++) {
+      const row = rows[idx];
+      const m = measureRow(row);
+      if (this.y - m.height < this.margin + 20) {
+        this.newPage({ landscape: this.page && this.page.w > this.page.h });
+        if (headerRow && idx > 0) {
+          drawRow(headerRow, measureRow(headerRow));
+        }
+      }
+      drawRow(row, m);
+    }
+    this.y -= spaceAfter;
+  }
+
   line(x1, y1, x2, y2, width = 0.6) {
     this.page.ops.push(`${width} w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`);
   }
@@ -179,14 +247,19 @@ export class PdfDoc {
 
   async save() {
     const total = this.pages.length;
-    if (this.footer || total > 1) {
-      this.pages.forEach((p, i) => {
-        this.page = p;
+    this.pages.forEach((p, i) => {
+      this.page = p;
+      const f = this.fonts.regular;
+      if (this.header) {
+        const hy = p.h - this.margin + 2;
+        this.drawText(this.header, this.margin, hy, f, 8);
+        this.line(this.margin, hy - 3, p.w - this.margin, hy - 3, 0.4);
+      }
+      if (this.footer || total > 1) {
         const txt = `${this.footer ? this.footer + '   ' : ''}${i + 1} / ${total}`;
-        const f = this.fonts.regular;
-        this.drawText(txt, A4.w - this.margin - f.width(txt, 8), this.margin / 2, f, 8);
-      });
-    }
+        this.drawText(txt, p.w - this.margin - f.width(txt, 8), this.margin / 2, f, 8);
+      }
+    });
 
     const objects = []; // index = obj number - 1
     const add = (body) => {
@@ -234,7 +307,7 @@ export class PdfDoc {
       const content = await deflate(enc.encode(p.ops.join('\n')));
       const cId = add({ dict: `<< /Length ${content.length} /Filter /FlateDecode >>`, stream: content });
       pageIds.push(
-        add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${A4.w} ${A4.h}] /Resources << /Font << ${fontRes} >> >> /Contents ${cId} 0 R >>`)
+        add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${p.w} ${p.h}] /Resources << /Font << ${fontRes} >> >> /Contents ${cId} 0 R >>`)
       );
     }
     objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map((i) => `${i} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;

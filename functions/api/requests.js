@@ -1,4 +1,4 @@
-import { renderDemoContract, validateClient } from '../_lib/contract-template.js';
+import { renderContract, validateClient } from '../_lib/contract-template.js';
 import { encryptField, sha256Hex, randomId, b64encode } from '../_lib/crypto.js';
 import { json, notFound, isProduction, readJson, sameOrigin, audit } from '../_lib/http.js';
 import { verifyTurnstile, TURNSTILE_ERROR } from '../_lib/turnstile.js';
@@ -42,16 +42,42 @@ export async function onRequestPost({ request, env, waitUntil }) {
     providerName: clean(body.providerName, 80),
   };
 
-  await env.DB.prepare(
-    "INSERT OR IGNORE INTO partners (id, name, company_code, notify_emails, active) VALUES (?, 'UAB „Demo apskaita“', '300000000', '[]', 1)"
-  ).bind(DEMO_PARTNER_ID).run();
+  let partnerId = DEMO_PARTNER_ID;
+  let templateKey = '';
+  const reqPartnerId = clean(body.partnerId, 64);
+  if (reqPartnerId && /^[A-Za-z0-9_-]{3,64}$/.test(reqPartnerId)) {
+    const partnerRow = await env.DB.prepare(
+      'SELECT id, company_code, template_key FROM partners WHERE id = ? AND active = 1'
+    ).bind(reqPartnerId).first();
+    if (partnerRow) {
+      partnerId = partnerRow.id;
+      templateKey = partnerRow.template_key || (partnerRow.company_code === '301844037' ? 'kvantas' : '');
+    }
+  }
+  if (partnerId === DEMO_PARTNER_ID) {
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO partners (id, name, company_code, notify_emails, active) VALUES (?, 'UAB „Demo apskaita“', '300000000', '[]', 1)"
+    ).bind(DEMO_PARTNER_ID).run();
+  }
 
   const now = new Date();
   const requestId = randomId();
   const contractId = randomId();
   const number = `2UNO-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${randomId(3).toUpperCase()}`;
   summary.number = number;
-  const pdf = await renderDemoContract({ number, date: now, client, priceEur: price });
+  const pdf = await renderContract({
+    templateKey,
+    number,
+    date: now,
+    client,
+    startDate: summary.startDate,
+    endDate: clean(body.endDate, 40),
+    priceEur: price,
+    annualEur: Math.max(0, Number(body.annualEur || 0) || 0),
+    summary,
+    items: Array.isArray(body.items) ? body.items : null,
+    demo: partnerId === DEMO_PARTNER_ID,
+  });
   const origin = new URL(request.url).origin;
 
   const signingProvider = useSigna ? 'signa' : useDokobit ? 'dokobit' : 'internal';
@@ -59,7 +85,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   await env.DB.batch([
     env.DB.prepare(
       "INSERT INTO requests (id, status, partner_id, client_enc, summary, price_eur) VALUES (?, 'laukia_kliento_paraso', ?, ?, ?, ?)"
-    ).bind(requestId, DEMO_PARTNER_ID, await encryptField(env, JSON.stringify(client), `request:${requestId}`), JSON.stringify(summary), price),
+    ).bind(requestId, partnerId, await encryptField(env, JSON.stringify(client), `request:${requestId}`), JSON.stringify(summary), price),
     env.DB.prepare("INSERT INTO contracts (id, request_id, signing_provider) VALUES (?, ?, ?)")
       .bind(contractId, requestId, signingProvider),
   ]);
