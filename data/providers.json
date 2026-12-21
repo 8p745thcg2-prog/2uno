@@ -55,6 +55,53 @@
     "totalClients": "500+"
   },
   {
+    "slug": "robolabs",
+    "mark": "R",
+    "name": "RoboLabs",
+    "legalName": "UAB „Robolabs“",
+    "companyCode": "304222026",
+    "vatCode": "LT100010108615",
+    "address": "Betono aklg. 16, LT-03153 Vilnius",
+    "offices": ["Vilnius (Betono aklg. 16)", "Kaunas (Drobės g.)", "Klaipėda (Dubysos g.)"],
+    "email": "hello@robolabs.lt",
+    "website": "https://www.robolabs.lt",
+    "languages": ["Lietuvių", "Anglų"],
+    "responseTime": "Per 1 d. d.",
+    "tag": "Išmani automatizuota apskaita",
+    "desc": "Automatizuota buhalterinė apskaita per RoboLabs portalą su realaus laiko ataskaitomis, automatiniu dokumentų išskaitymu ir e. prekybos bei API integracijomis.",
+    "summary": "„RoboLabs“ (UAB „Robolabs“) – moderni buhalterinės apskaitos įmonė, jungianti profesionalių buhalterių komandą ir pačių sukurtą išmaniąją apskaitos sistemą. Klientai visus dokumentus valdo viename RoboLabs portale, mato finansinius duomenis realiu laiku ir gali jungti e. parduotuves, kasos aparatus bei API integracijas. Paslaugos teikiamos visoje Lietuvoje (padaliniai Vilniuje, Kaune ir Klaipėdoje) lietuvių ir anglų kalbomis pagal VAS.",
+    "features": [
+      "RoboLabs portalas su automatiniu dokumentų išskaitymu ir finansinėmis ataskaitomis realiu laiku",
+      "Į bazinį planą įskaičiuota 20 operacijų/mėn., banko sudengimas, mėnesinės GPM ir PVM (PVM plane) deklaracijos",
+      "Integracijos su e. parduotuvėmis (WooCommerce ir kt.), kasos aparatais, SABIS bei API"
+    ],
+    "highlights": [
+      "Aiškus mėnesinis planas (100 € ne PVM / 150 € PVM) ir paprasta planinė operacijos kaina 0,70 € virš 20 operacijų"
+    ],
+    "software": ["RoboLabs"],
+    "legalForms": ["UAB", "MB", "IĮ", "VšĮ"],
+    "workStyle": {
+      "focus": "UAB, MB, IĮ ir VšĮ visoje Lietuvoje pagal VAS (neaptarnauja IV, ūkininkų, KŪB, AB, turizmo, kriptovaliutų, antikvariatų, konsoliduojamų grupių ir biologinio turto)",
+      "documents": "100 % elektroninis dokumentų pateikimas per RoboLabs portalą, el. paštu arba per API / e. parduotuvių integracijas",
+      "communication": "Skaitmeninė komunikacija per RoboLabs portalą ir el. paštu lietuvių arba anglų kalbomis"
+    },
+    "pricing": {
+      "model": "package",
+      "base": 100,
+      "included": { "invoices": 20, "bank": 0, "employees": 0 },
+      "invoiceRate": 0.7,
+      "bankImportRate": 0.7,
+      "bankPdfRate": 0.7,
+      "employeeRate": 15,
+      "vatRate": 50,
+      "svsRate": 20,
+      "annual": { "included": false, "mode": "monthly_avg", "min": 100, "base": 100, "member": 0, "employee": 0, "asset": 0, "vehicle": 0 }
+    },
+    "rating": null,
+    "reviews": 0,
+    "clients": 0
+  },
+  {
     "slug": "a",
     "mark": "A",
     "name": "Pavyzdinė įmonė A",
