@@ -26,6 +26,7 @@
     stage.setAttribute('aria-hidden', 'true');
     stage.innerHTML =
       '<div class="ambient-soft-top"></div>' +
+      '<div class="ambient-orbital" aria-hidden="true"></div>' +
       '<div class="cursor-sky-halo" id="cursor-sky-halo"></div>';
     document.body.prepend(stage);
 
@@ -755,10 +756,63 @@
       { value: 'Ne', label: 'Ne PVM' }
     ], 'seg-grid-3');
 
+    enhanceSelectWithPills('industry', [
+      { value: 'Paslaugos', label: 'Paslaugos' },
+      { value: 'Prekyba', label: 'Prekyba' },
+      { value: 'Elektroninė prekyba', label: 'E. prekyba' },
+      { value: 'Gamyba', label: 'Gamyba' },
+      { value: 'Statyba', label: 'Statyba' },
+      { value: 'Transportas', label: 'Transportas' },
+      { value: 'Kita', label: 'Kita' }
+    ], 'seg-row seg-compact');
+
     enhanceSelectWithPills('bank-format', [
       { value: 'import', label: 'XML importas' },
       { value: 'pdf', label: 'PDF išrašas' }
     ], 'seg-grid-2');
+
+    function enhanceNumberStepper(inputId, stepSize) {
+      var input = document.getElementById(inputId);
+      if (!input || !input.parentNode || input.parentNode.classList.contains('num-stepper')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'num-stepper';
+
+      var dec = document.createElement('button');
+      dec.type = 'button';
+      dec.className = 'num-btn num-dec';
+      dec.setAttribute('aria-label', 'Sumažinti');
+      dec.textContent = '−';
+
+      var inc = document.createElement('button');
+      inc.type = 'button';
+      inc.className = 'num-btn num-inc';
+      inc.setAttribute('aria-label', 'Padidinti');
+      inc.textContent = '+';
+
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(dec);
+      wrap.appendChild(input);
+      wrap.appendChild(inc);
+
+      dec.addEventListener('click', function () {
+        var cur = parseInt(input.value, 10);
+        if (isNaN(cur)) cur = 0;
+        var next = Math.max(0, cur - stepSize);
+        fireField(input, String(next));
+      });
+
+      inc.addEventListener('click', function () {
+        var cur = parseInt(input.value, 10);
+        if (isNaN(cur)) cur = 0;
+        var next = cur + stepSize;
+        fireField(input, String(next));
+      });
+    }
+
+    enhanceNumberStepper('purchases', 5);
+    enhanceNumberStepper('sales', 5);
+    enhanceNumberStepper('bank', 10);
+    enhanceNumberStepper('employees', 1);
 
     var progress = document.querySelector('#formview .calc-progress');
     if (!progress || document.querySelector('#formview .quick-presets')) return;
@@ -860,11 +914,146 @@
     progress.insertAdjacentElement('afterend', bar);
   }
 
+  /* 6. Gyvas įmonių skaičiukas, geriausios kainos akcentas ir sklandus sumos skaitiklis */
+  function initLiveOffersPolish() {
+    var cardsHost = document.getElementById('cards');
+    if (!cardsHost) return;
+
+    var countEl = document.getElementById('offers-count');
+    var fmt = null;
+    try {
+      fmt = new Intl.NumberFormat('lt-LT', { style: 'currency', currency: 'EUR' });
+    } catch (e) {
+      fmt = null;
+    }
+
+    var prevEurMap = Object.create(null);
+    var animTokenMap = Object.create(null);
+
+    function formatLtCount(n) {
+      if (n <= 0) return '';
+      if (n % 10 === 1 && n % 100 !== 11) return n + ' įmonė';
+      if (n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 10 || n % 100 >= 20)) return n + ' įmonės';
+      return n + ' įmonių';
+    }
+
+    function animateValue(el, key, from, to) {
+      var token = (animTokenMap[key] || 0) + 1;
+      animTokenMap[key] = token;
+      var duration = 320;
+      var start = performance.now ? performance.now() : Date.now();
+      var diff = to - from;
+
+      function tick(now) {
+        if (animTokenMap[key] !== token || !el.isConnected) return;
+        var t = Math.min(1, Math.max(0, (now - start) / duration));
+        var eased = 1 - Math.pow(1 - t, 3);
+        var val = t >= 1 ? to : from + diff * eased;
+        el.textContent = fmt ? fmt.format(val) : val.toFixed(2).replace('.', ',') + ' €';
+        if (t < 1) {
+          requestAnimationFrame(tick);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function syncOffersPolish() {
+      var articles = cardsHost.querySelectorAll('.provider');
+      if (countEl) {
+        countEl.textContent = formatLtCount(articles.length);
+      }
+
+      var bestEl = null;
+      var bestVal = Infinity;
+
+      for (var i = 0; i < articles.length; i++) {
+        var art = articles[i];
+        art.classList.remove('is-best-value');
+        if (!art.classList.contains('has-quote')) continue;
+        var strong = art.querySelector('.price-main strong[data-eur]');
+        if (!strong) continue;
+        var eurVal = Number(strong.getAttribute('data-eur'));
+        if (!isFinite(eurVal) || eurVal <= 0) continue;
+
+        if (eurVal < bestVal) {
+          bestVal = eurVal;
+          bestEl = art;
+        }
+
+        var key = art.getAttribute('data-provider') || String(i);
+        var prev = prevEurMap[key];
+        if (prev !== eurVal) {
+          prevEurMap[key] = eurVal;
+          if (!reduceMotion && fmt) {
+            var startVal = (typeof prev === 'number' && isFinite(prev) && prev > 0) ? prev : eurVal * 0.72;
+            animateValue(strong, key, startVal, eurVal);
+          }
+        }
+      }
+
+      if (bestEl) {
+        bestEl.classList.add('is-best-value');
+      }
+    }
+
+    syncOffersPolish();
+    if ('MutationObserver' in window) {
+      var polishRaf = 0;
+      new MutationObserver(function () {
+        if (polishRaf) return;
+        polishRaf = requestAnimationFrame(function () {
+          polishRaf = 0;
+          syncOffersPolish();
+        });
+      }).observe(cardsHost, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-eur']
+      });
+    }
+  }
+
+  /* 7. Subtilus magnetinis CTA traukos efektas (±3.5px) tik pelei */
+  function initMagneticButtons() {
+    if (reduceMotion) return;
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    var btns = document.querySelectorAll('header .navcta, .closing .btn, .k-t .btn');
+    for (var i = 0; i < btns.length; i++) {
+      (function (btn) {
+        var rect = null;
+        btn.addEventListener('pointerenter', function () {
+          rect = btn.getBoundingClientRect();
+        });
+        btn.addEventListener('pointermove', function (e) {
+          if (e.pointerType === 'touch') return;
+          if (!rect) rect = btn.getBoundingClientRect();
+          if (rect.width < 4 || rect.height < 4) return;
+          var nx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+          var ny = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+          var mx = Math.max(-3.5, Math.min(3.5, nx * 3.5));
+          var my = Math.max(-3.5, Math.min(3.5, ny * 3.5));
+          btn.style.setProperty('--mag-x', mx.toFixed(2) + 'px');
+          btn.style.setProperty('--mag-y', my.toFixed(2) + 'px');
+        }, { passive: true });
+        btn.addEventListener('pointerleave', function () {
+          rect = null;
+          btn.style.setProperty('--mag-x', '0px');
+          btn.style.setProperty('--mag-y', '0px');
+        });
+      })(btns[i]);
+    }
+  }
+
   function boot() {
     initCursorSkyHalo();
     initGlassHeaderAndScroll();
     initProximityGlassAndTilt();
     initFintechFormControls();
+    initLiveOffersPolish();
+    initMagneticButtons();
     initChoreography();
   }
 
