@@ -608,10 +608,10 @@
     if (reduceMotion || !document.body) return;
 
     var heroTargets = document.querySelectorAll(
-      '.intro-stage .intro-copy, .intro-stage .intro-trust-inline, .page-hero, #skaiciuokle .workspace-heading, #formview, #cards .provider, .cp .hero-shell, .companies .company.ic, .authshell'
+      '.intro-stage .eyebrow, .intro-stage h1, .intro-stage .lead, .intro-stage .intro-trust-inline, .page-hero, #formview, #skaiciuokle .heading-offers, #cards .provider, .cp .hero-shell, .companies .company.ic, .authshell'
     );
     Array.prototype.forEach.call(heroTargets, function (el, idx) {
-      var delay = Math.min(idx, 6) * 50;
+      var delay = Math.min(idx, 7) * 55;
       el.style.setProperty('--enter-delay', delay + 'ms');
       el.classList.add('enter-rise');
     });
@@ -661,6 +661,20 @@
         stepsIo.observe(stepsWrap);
       }
     }
+
+    var cmpWrap = document.querySelector('.xcmp .k-tw');
+    if (cmpWrap) {
+      if (cmpWrap.getBoundingClientRect().top < vh * 0.92) {
+        cmpWrap.classList.add('is-inview');
+      } else {
+        var cmpIo = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          cmpWrap.classList.add('is-inview');
+          cmpIo.disconnect();
+        }, { threshold: 0.18 });
+        cmpIo.observe(cmpWrap);
+      }
+    }
   }
 
   /* 5. Taktiliniai fintech segmentiniai valdikliai ir 1 paspaudimo profiliai (be app.js pakeitimų) */
@@ -686,6 +700,8 @@
       return y + '-' + (m < 10 ? '0' + m : '' + m) + '-01';
     }
 
+    var gliderSyncers = [];
+
     function enhanceSelectWithPills(selectId, optionsMap, gridClass) {
       var select = document.getElementById(selectId);
       if (!select) return;
@@ -704,6 +720,15 @@
         group.setAttribute('aria-label', labelEl.textContent.trim());
       }
 
+      var hasGlider = gridClass && gridClass.indexOf('seg-track') !== -1;
+      var glider = null;
+      if (hasGlider) {
+        glider = document.createElement('span');
+        glider.className = 'seg-glider';
+        glider.setAttribute('aria-hidden', 'true');
+        group.appendChild(glider);
+      }
+
       var pills = [];
       optionsMap.forEach(function (opt) {
         var btn = document.createElement('button');
@@ -720,13 +745,31 @@
         pills.push(btn);
       });
 
+      function syncGlider(activeBtn) {
+        if (!glider) return;
+        if (!activeBtn || activeBtn.offsetWidth < 2) {
+          glider.classList.remove('is-ready');
+          return;
+        }
+        glider.style.width = activeBtn.offsetWidth + 'px';
+        glider.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, 0, 0)';
+        glider.classList.add('is-ready');
+      }
+
       function syncPills() {
         var cur = select.value;
+        var activeBtn = null;
         for (var i = 0; i < pills.length; i++) {
           var active = pills[i].getAttribute('data-val') === cur;
           pills[i].classList.toggle('is-active', active);
           pills[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) activeBtn = pills[i];
         }
+        syncGlider(activeBtn);
+      }
+
+      if (hasGlider) {
+        gliderSyncers.push(syncPills);
       }
 
       select.addEventListener('change', syncPills);
@@ -753,6 +796,21 @@
       { value: 'pdf', label: 'PDF išrašas' }
     ], 'seg-track seg-track-2');
 
+    if (gliderSyncers.length) {
+      var gliderResizeTimer = 0;
+      window.addEventListener('resize', function () {
+        if (gliderResizeTimer) clearTimeout(gliderResizeTimer);
+        gliderResizeTimer = setTimeout(function () {
+          gliderSyncers.forEach(function (fn) { fn(); });
+        }, 120);
+      }, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          gliderSyncers.forEach(function (fn) { fn(); });
+        });
+      }
+    }
+
     function enhanceNumberStepper(inputId, stepSize) {
       var input = document.getElementById(inputId);
       if (!input || !input.parentNode || input.parentNode.classList.contains('num-stepper')) return;
@@ -776,11 +834,19 @@
       wrap.appendChild(input);
       wrap.appendChild(inc);
 
+      function bumpInput() {
+        if (reduceMotion) return;
+        input.classList.remove('is-bumped');
+        void input.offsetWidth;
+        input.classList.add('is-bumped');
+      }
+
       dec.addEventListener('click', function () {
         var cur = parseInt(input.value, 10);
         if (isNaN(cur)) cur = 0;
         var next = Math.max(0, cur - stepSize);
         fireField(input, String(next));
+        bumpInput();
       });
 
       inc.addEventListener('click', function () {
@@ -788,6 +854,7 @@
         if (isNaN(cur)) cur = 0;
         var next = cur + stepSize;
         fireField(input, String(next));
+        bumpInput();
       });
     }
 
@@ -967,6 +1034,20 @@
       requestAnimationFrame(tick);
     }
 
+    var lastPulseKey = '';
+    var pulseTimer = 0;
+
+    function triggerOffersPulse() {
+      if (!countEl || reduceMotion) return;
+      countEl.classList.remove('is-pulsed');
+      void countEl.offsetWidth;
+      countEl.classList.add('is-pulsed');
+      if (pulseTimer) clearTimeout(pulseTimer);
+      pulseTimer = setTimeout(function () {
+        countEl.classList.remove('is-pulsed');
+      }, 420);
+    }
+
     function syncOffersPolish() {
       var articles = cardsHost.querySelectorAll('.provider');
       if (countEl) {
@@ -975,6 +1056,8 @@
 
       var bestEl = null;
       var bestVal = Infinity;
+      var quotedCount = 0;
+      var eurChanged = false;
 
       for (var i = 0; i < articles.length; i++) {
         var art = articles[i];
@@ -984,6 +1067,7 @@
         if (!strong) continue;
         var eurVal = Number(strong.getAttribute('data-eur'));
         if (!isFinite(eurVal) || eurVal <= 0) continue;
+        quotedCount++;
 
         if (eurVal < bestVal) {
           bestVal = eurVal;
@@ -993,6 +1077,7 @@
         var key = art.getAttribute('data-provider') || String(i);
         var prev = prevEurMap[key];
         if (prev !== eurVal) {
+          eurChanged = true;
           prevEurMap[key] = eurVal;
           if (!reduceMotion && fmt) {
             var startVal = (typeof prev === 'number' && isFinite(prev) && prev > 0) ? prev : eurVal * 0.72;
@@ -1004,6 +1089,12 @@
       if (bestEl) {
         bestEl.classList.add('is-best-value');
       }
+
+      var nextPulseKey = articles.length + ':' + quotedCount;
+      if (lastPulseKey && (nextPulseKey !== lastPulseKey || eurChanged)) {
+        triggerOffersPulse();
+      }
+      lastPulseKey = nextPulseKey;
     }
 
     syncOffersPolish();
