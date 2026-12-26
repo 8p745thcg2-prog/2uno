@@ -15,7 +15,7 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* BRANDI, NORMALAUS DYDŽIO TIPOGRAFIJOS SKALĖ */
-  --text-h1-hero: clamp(1.9rem, 2.45vw, 2.42rem);
+  --text-h1-hero: clamp(2.25rem, 3.85vw, 3.25rem);
   --text-h1: clamp(1.75rem, 2.25vw, 2.22rem);
   --text-h2: clamp(1.28rem, 1.6vw, 1.54rem);
   --text-h3: 1.0625rem;
@@ -187,8 +187,8 @@ body {
 .ambient-soft-top {
   position: absolute;
   inset: -2% -4% auto -4%;
-  height: 520px;
-  background: radial-gradient(62% 82% at 54% 0%, rgba(110, 214, 218, 0.14) 0%, rgba(178, 238, 240, 0.05) 54%, transparent 80%);
+  height: 640px;
+  background: radial-gradient(68% 72% at 50% 6%, rgba(72, 193, 197, 0.16) 0%, rgba(132, 224, 228, 0.07) 46%, transparent 78%);
   pointer-events: none;
 }
 
@@ -898,31 +898,38 @@ header .who {
 
 .intro-stage {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  padding: 18px 0 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid rgba(15, 25, 38, 0.075);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto 18px;
+  gap: 12px;
+  padding: 22px 0 0;
+  border-bottom: 0;
 }
 
 .intro-copy {
-  max-width: 720px;
+  max-width: 780px;
 }
 
 .intro-copy h1 {
-  margin-bottom: 6px;
+  margin-bottom: 12px;
+  line-height: 1.09;
+  letter-spacing: -0.038em;
 }
 
 .intro-copy .lead {
-  max-width: 58ch;
+  max-width: 56ch;
+  margin: 0 auto;
+  font-size: 1.0625rem;
+  line-height: 1.56;
 }
 
 .intro-trust-inline {
   display: inline-flex;
   align-items: stretch;
-  padding: 0;
+  justify-content: center;
+  padding: 4px 0 0;
   border-radius: 0;
   background: transparent;
   border: 0;
@@ -932,8 +939,9 @@ header .who {
 .trust-kpi {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 2px 16px;
+  padding: 2px 18px;
   border-left: 1px solid rgba(15, 25, 38, 0.09);
 }
 
@@ -997,12 +1005,11 @@ header .who {
    ========================================================================== */
 
 .workspace {
-  display: grid;
-  grid-template-columns: 386px minmax(0, 1fr);
-  column-gap: 22px;
-  row-gap: 12px;
-  align-items: start;
-  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 1240px;
+  margin: 0 auto 44px;
   scroll-margin-top: calc(var(--header-height) + 18px);
 }
 
@@ -1039,15 +1046,20 @@ header .who {
 }
 
 .heading-form {
-  grid-column: 1;
-  grid-row: 1;
+  display: none;
 }
 
 .heading-offers {
-  grid-column: 2;
-  grid-row: 1;
+  order: 2;
+  width: 100%;
+  margin-top: 26px;
+  margin-bottom: 12px;
   justify-content: space-between;
   flex-wrap: wrap;
+}
+
+.heading-offers > span:first-child {
+  display: none;
 }
 
 .offers-count {
@@ -1088,44 +1100,41 @@ header .who {
   height: 35px;
   padding: 0 14px;
   border-radius: var(--radius-pill);
-  border-top: 1px solid rgba(255, 255, 255, 0.95);
-  border-left: 1px solid rgba(255, 255, 255, 0.85);
-  border-right: 1px solid rgba(255, 255, 255, 0.55);
-  border-bottom: 1px solid rgba(50, 178, 182, 0.22);
-  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(15, 25, 38, 0.12);
+  background: #ffffff;
   color: var(--ink-900);
   font-size: 12.5px;
   font-weight: 600;
-  box-shadow: 0 4px 14px -6px rgba(15, 28, 45, 0.12);
+  box-shadow: 0 2px 6px rgba(15, 25, 38, 0.04);
   cursor: pointer;
 }
 
-/* Kairė klausimyno panelė – ŠVIESUS MATINIS STIKLAS (be vidinių dėžučių!) */
+/* Plati horizontali skaičiuoklės valdymo juosta (Executive Command Deck) */
 #formview {
+  order: 1;
   position: relative;
   overflow: hidden;
-  grid-column: 1;
-  grid-row: 2;
-  background: #f6f9fb;
-  border-radius: 24px;
-  border: 1px solid rgba(15, 25, 38, 0.07);
-  box-shadow: none;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 26px;
+  border: 1px solid rgba(15, 25, 38, 0.09);
+  box-shadow: 0 28px 64px -32px rgba(15, 34, 48, 0.15), 0 4px 16px -6px rgba(15, 25, 38, 0.05);
 }
 
 #formview::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 24px;
-  right: 24px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(72, 193, 197, 0.65), transparent);
+  left: 36px;
+  right: 36px;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, rgba(72, 193, 197, 0.75), transparent);
   pointer-events: none;
   z-index: 2;
 }
 
 .formbody {
-  padding: 18px 20px 22px;
+  padding: 20px 26px 18px;
 }
 
 .formbody > .eyebrow,
@@ -1134,8 +1143,21 @@ header .who {
   display: none;
 }
 
+.deck-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(15, 25, 38, 0.075);
+}
+
 .calc-progress {
-  margin-bottom: 15px;
+  margin: 0;
+  flex: 1 1 260px;
+  max-width: 420px;
 }
 
 .calc-progress-top {
@@ -1189,29 +1211,31 @@ header .who {
 
 .question-section {
   border: 0;
-  border-top: 1px solid rgba(17, 28, 45, 0.065);
+  border-top: 1px solid rgba(15, 25, 38, 0.065);
   margin: 0;
-  padding: 15px 0 17px;
+  padding: 12px 0;
   background: transparent;
   min-width: 0;
 }
 
 .question-section:first-of-type {
   border-top: 0;
-  padding-top: 2px;
+  padding-top: 0;
 }
 
 .question-section:last-of-type {
-  padding-bottom: 2px;
+  padding-bottom: 0;
 }
 
 .question-section legend {
   float: left;
   width: 100%;
   font-family: var(--font-heading);
-  font-size: var(--text-h4);
-  font-weight: 600;
-  color: var(--ink-900);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #55657a;
   padding: 0 0 10px;
   margin: 0;
 }
@@ -1220,10 +1244,132 @@ header .who {
   clear: both;
 }
 
+.sr-only-legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 #formview .fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+#formview fieldset:first-of-type > .fields:first-of-type {
+  grid-template-columns: 1.15fr 1.65fr 1.05fr 1fr;
+  gap: 12px 14px;
+  align-items: end;
+}
+
+#formview fieldset:first-of-type > .fields:not(:first-of-type) {
+  margin-top: 12px;
+}
+
+#formview fieldset:nth-of-type(2) > .fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.15fr 1.05fr;
+  gap: 12px;
+  align-items: end;
+}
+
+@media (min-width: 901px) {
+  #formview .field label {
+    font-size: 13px;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+}
+
+.question-section-extras {
+  padding: 12px 0 0;
+}
+
+.extra-drawer {
+  width: 100%;
+}
+
+.extra-drawer-toggle {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   gap: 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: #f6f9fb;
+  border: 1px solid rgba(15, 25, 38, 0.07);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.extra-drawer-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.extra-drawer-toggle:hover {
+  background: #eff6f8;
+  border-color: rgba(50, 178, 182, 0.28);
+}
+
+.extra-drawer-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f1926;
+}
+
+.extra-drawer-title small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #55657a;
+  margin-left: 6px;
+}
+
+.extra-drawer-meta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #55657a;
+  white-space: nowrap;
+}
+
+.extra-drawer-meta.has-active {
+  color: #146e73;
+}
+
+.extra-drawer-toggle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-right: 1.8px solid #3b4a5e;
+  border-bottom: 1.8px solid #3b4a5e;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.22s var(--ease-spring);
+  margin-left: 2px;
+}
+
+.extra-drawer[open] > .extra-drawer-toggle::after {
+  transform: rotate(-135deg) translateY(-1px);
+}
+
+.extra-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 24px;
+  padding: 14px 4px 4px;
+}
+
+.extra-drawer-grid .branch {
+  border-bottom: 1px solid rgba(15, 25, 38, 0.06);
 }
 
 .sr-select-hidden {
@@ -1245,28 +1391,27 @@ header .who {
 #formview .field:has(#situation),
 #formview .field:has(#industry) {
   position: relative;
-  grid-column: 1 / -1;
 }
 
 .quick-presets {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px;
-  margin: 0 0 14px;
-  padding: 0 0 12px;
+  margin: 0;
+  padding: 0;
   border-radius: 0;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(15, 25, 38, 0.07);
 }
 
 .quick-presets-label {
-  flex: 0 0 100%;
+  flex: 0 0 auto;
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 1px;
+  margin: 0 4px 0 0;
+  white-space: nowrap;
 }
 
 .preset-chip {
@@ -1377,7 +1522,7 @@ header .who {
 .seg-group.seg-track-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 .seg-group.seg-track .seg-pill {
-  min-height: 32px;
+  min-height: 36px;
   padding: 4px 6px;
   border: 0;
   border-radius: 8px;
@@ -1409,7 +1554,7 @@ header .who {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) 32px;
   align-items: center;
-  height: 40px;
+  height: 42px;
   border-radius: var(--radius-xs);
   border: 1px solid rgba(15, 25, 38, 0.11);
   background: #ffffff;
@@ -1708,15 +1853,17 @@ header .who {
    ========================================================================== */
 
 #resultview {
-  grid-column: 2;
-  grid-row: 2;
-  position: sticky;
-  top: calc(var(--header-height) + 16px);
-  align-self: start;
+  order: 3;
+  position: static;
+  width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+#contractview {
+  order: 4;
 }
 
 #resultview > .eyebrow,
@@ -1758,12 +1905,12 @@ header .who {
 .cards {
   position: relative;
   display: flex;
-  gap: var(--cards-gap);
+  gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  padding: 12px 6px 20px;
+  padding: 8px 4px 20px;
   align-items: stretch;
 }
 
@@ -1784,16 +1931,16 @@ header .who {
 
 /* BUHALTERIO PARTNERIO KORTELĖ – 5 ZONŲ SWISS FINTECH KORTELĖ */
 .provider {
-  flex: 0 0 calc((100% - (var(--cards-gap) * 2)) / 3);
+  flex: 0 0 calc((100% - 40px) / 3);
   min-width: 0;
   scroll-snap-align: start;
   background: #ffffff;
   border: 1px solid rgba(15, 25, 38, 0.08);
-  border-radius: 22px;
-  padding: 18px 18px 16px;
+  border-radius: 24px;
+  padding: 22px 22px 20px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 13px;
   box-shadow: var(--shadow-glass);
   overflow: hidden;
   transform: perspective(1050px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
@@ -2009,8 +2156,8 @@ header .who {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 12.5px;
-  line-height: 1.46;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: #3b4a5e;
   margin: 0;
 }
@@ -2018,10 +2165,10 @@ header .who {
 /* 2x2 faktų lentelė (sistema, reakcija, veiklos formos, patirtis/padaliniai/bazė) */
 .p-specs {
   margin: 2px 0;
-  padding: 10px 0;
+  padding: 12px 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px 14px;
+  gap: 10px 18px;
   background: transparent;
   border: 0;
   border-top: 1px solid rgba(15, 25, 38, 0.075);
@@ -2046,7 +2193,7 @@ header .who {
 
 .p-specs dd {
   margin: 2px 0 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: #0f1926;
   line-height: 1.3;
@@ -2067,7 +2214,7 @@ header .who {
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #55657a;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .provider ul {
@@ -2076,10 +2223,10 @@ header .who {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 12.5px;
+  gap: 7px;
+  font-size: 13.5px;
   font-weight: 400;
-  line-height: 1.42;
+  line-height: 1.45;
   color: #243346;
 }
 
@@ -2237,7 +2384,7 @@ header .who {
 
 .provider:not(.has-quote) .provider-more-btn {
   width: 100%;
-  min-height: 41px;
+  min-height: 44px;
   padding: 0 16px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(15, 25, 38, 0.12);
@@ -2499,6 +2646,15 @@ header .who {
 
 .section {
   padding: 64px 0 16px;
+}
+
+#kaip.section {
+  background: #f6f9fb;
+  box-shadow: 0 0 0 100vmax #f6f9fb;
+  clip-path: inset(0 -100vmax);
+  border-top: 1px solid rgba(15, 25, 38, 0.06);
+  border-bottom: 1px solid rgba(15, 25, 38, 0.06);
+  padding: 64px 0;
 }
 
 .section-head {
@@ -2817,7 +2973,7 @@ header .who {
 
 /* Palyginimo matrica (.xcmp / .k-t) ant skaidrios stiklo plokštės */
 .xcmp {
-  padding: 68px 0 16px;
+  padding: 72px 0 24px;
 }
 
 .xcmp .xh {
@@ -3919,11 +4075,16 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
 
 @media (max-width: 1199px) {
   .workspace {
-    grid-template-columns: 354px minmax(0, 1fr);
-    column-gap: 18px;
+    max-width: 100%;
+  }
+  #formview fieldset:first-of-type > .fields:first-of-type {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #formview fieldset:nth-of-type(2) > .fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .provider {
-    flex: 0 0 calc((100% - var(--cards-gap)) / 2);
+    flex: 0 0 calc((100% - 20px) / 2);
   }
 }
 
@@ -3986,9 +4147,9 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   header.is-scrolled .brand-logo img { height: 32px; }
 
   .intro-stage {
-    padding: 18px 0 16px;
-    margin-bottom: 22px;
-    gap: 12px;
+    padding: 20px 0 0;
+    margin-bottom: 18px;
+    gap: 14px;
   }
 
   .eyebrow {
@@ -4015,14 +4176,15 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
-    padding: 8px 0 0;
+    padding: 10px 0 0;
     border-top: 1px solid rgba(15, 25, 38, 0.07);
     gap: 0;
   }
 
   .trust-kpi {
-    padding: 2px 8px;
-    align-items: flex-start;
+    padding: 2px 6px;
+    align-items: center;
+    text-align: center;
   }
 
   .trust-kpi strong {
@@ -4046,15 +4208,54 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   .workspace {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 0;
     margin-bottom: 40px;
   }
 
   .workspace > * { width: 100%; }
   .workspace-heading h2 { font-size: clamp(1.25rem, 5.2vw, 1.45rem); }
-  .heading-form { order: 1; }
-  #formview { order: 2; }
-  .heading-offers { order: 3; margin-top: 26px; gap: 12px; }
+  .heading-form { display: none; }
+  #formview { order: 2; border-radius: 22px; }
+  #formview::before { left: 20px; right: 20px; }
+  .deck-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+  }
+  .calc-progress {
+    flex: none;
+    max-width: none;
+  }
+  .quick-presets {
+    flex-wrap: wrap;
+  }
+  .quick-presets-label {
+    flex: 0 0 100%;
+    margin: 0 0 2px;
+  }
+  #formview fieldset:first-of-type > .fields:first-of-type {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #formview fieldset:nth-of-type(2) > .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #formview fieldset:nth-of-type(2) > .fields > .field:has(#bank-format),
+  #service-start-fields {
+    grid-column: 1 / -1;
+  }
+  .extra-drawer-grid {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 10px 2px 2px;
+  }
+  .extra-drawer-title small {
+    display: none;
+  }
+  .heading-offers { order: 3; margin-top: 28px; margin-bottom: 10px; gap: 12px; }
   #resultview { order: 4; position: static; }
   #contractview { order: 5; }
 

@@ -692,7 +692,7 @@
       var field = select.closest('.field');
       if (!field || field.classList.contains('field-has-pills')) return;
 
-      field.classList.add('field-has-pills', 'full');
+      field.classList.add('field-has-pills');
       select.classList.add('sr-select-hidden');
       select.setAttribute('tabindex', '-1');
 
@@ -893,7 +893,34 @@
     });
 
     bar.appendChild(resetBtn);
-    progress.insertAdjacentElement('afterend', bar);
+    if (progress.parentNode && !document.querySelector('#formview .deck-topbar')) {
+      var topbar = document.createElement('div');
+      topbar.className = 'deck-topbar';
+      progress.parentNode.insertBefore(topbar, progress);
+      topbar.appendChild(progress);
+      topbar.appendChild(bar);
+    } else {
+      progress.insertAdjacentElement('afterend', bar);
+    }
+
+    var drawerCount = document.getElementById('extra-drawer-count');
+    var extraIds = ['has-cash', 'has-assets', 'has-vehicles', 'has-trips', 'has-foreign', 'has-stock', 'has-extra'];
+    if (drawerCount) {
+      function syncExtraCount() {
+        var n = 0;
+        for (var i = 0; i < extraIds.length; i++) {
+          var cb = document.getElementById(extraIds[i]);
+          if (cb && cb.checked) n++;
+        }
+        drawerCount.textContent = n > 0 ? (n + ' pažymėta') : 'Pasirenkama';
+        drawerCount.classList.toggle('has-active', n > 0);
+      }
+      extraIds.forEach(function (id) {
+        var cb = document.getElementById(id);
+        if (cb) cb.addEventListener('change', syncExtraCount);
+      });
+      syncExtraCount();
+    }
   }
 
   /* 6. Gyvas įmonių skaičiukas, geriausios kainos akcentas ir sklandus sumos skaitiklis */
