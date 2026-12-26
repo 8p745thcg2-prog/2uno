@@ -3378,11 +3378,13 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     right: 18px;
     height: 2.5px;
   }
-  .brand-logo img, header.is-scrolled .brand-logo img { height: 32px; }
+  .brand-logo img { height: 36px; width: auto; }
+  header.is-scrolled .brand-logo img { height: 32px; }
 
   .intro-stage {
-    padding: 12px 0 10px;
-    gap: 10px;
+    padding: 18px 0 16px;
+    margin-bottom: 22px;
+    gap: 12px;
   }
 
   .eyebrow {
@@ -3421,17 +3423,41 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   .workspace {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 14px;
+    margin-bottom: 40px;
   }
 
   .workspace > * { width: 100%; }
   .workspace-heading h2 { font-size: clamp(1.25rem, 5.2vw, 1.45rem); }
   .heading-form { order: 1; }
   #formview { order: 2; }
-  .heading-offers { order: 3; margin-top: 8px; gap: 10px; }
+  .heading-offers { order: 3; margin-top: 26px; gap: 12px; }
   #resultview { order: 4; position: static; }
   #contractview { order: 5; }
+
+  .monogram {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+
+  .monogram.has-logo {
+    width: 82px;
+    min-width: 82px;
+    max-width: 88px;
+    height: 46px;
+    padding: 6px 10px;
+    background: #ffffff;
+    border: 1px solid rgba(17, 28, 45, 0.08);
+    box-shadow: 0 4px 12px -6px rgba(15, 28, 45, 0.12);
+    border-radius: 13px;
+  }
+
+  .monogram.has-logo img {
+    max-height: 28px;
+    width: auto;
+    max-width: 100%;
+  }
 
   .heading-offers .toolbar,
   .heading-offers .toolbar label {
@@ -3619,8 +3645,9 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   }
 
   .logo-marquee {
-    margin: 8px auto 4px;
-    padding: 16px 0;
+    margin: 0 auto 8px;
+    padding: 22px 0 20px;
+    border-radius: 22px;
   }
 
   .logo-marquee-label {
@@ -3628,10 +3655,25 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     letter-spacing: 0.1em;
     padding: 0 16px;
     line-height: 1.45;
+    margin-bottom: 14px;
+  }
+
+  .logo-marquee-vp {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 8%, #000000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 8%, #000000 92%, transparent 100%);
   }
 
   .steps {
+    gap: 14px;
     padding-left: 20px;
+  }
+
+  .step {
+    padding: 20px 18px;
+  }
+
+  .steps-actions {
+    margin-top: 18px;
   }
 
   .steps::before {
@@ -3652,14 +3694,43 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   }
 
   .logo-marquee-track {
-    gap: 38px;
+    gap: 30px;
     animation-duration: 24s;
+  }
+
+  .marquee-item {
+    gap: 8px;
+    padding: 5px 10px;
+    opacity: 0.92;
+  }
+
+  .marquee-item img {
+    height: 24px;
+    filter: grayscale(15%) contrast(1.04);
+    opacity: 0.94;
+  }
+
+  .marquee-item svg {
+    height: 21px;
+  }
+
+  .marquee-word {
+    font-size: 16px;
   }
 
   .section,
   .xcmp,
   #duk {
-    padding: 44px 0 12px;
+    padding: 52px 0 4px;
+  }
+
+  .section-head {
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+
+  .xcmp .xh {
+    margin-bottom: 24px;
   }
 
   .section-head p,
@@ -3667,6 +3738,14 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   .faq-aside > p {
     font-size: 15px;
     line-height: 1.56;
+  }
+
+  .faq-aside > p {
+    margin-bottom: 18px;
+  }
+
+  .faq-contact-card {
+    padding: 18px 18px;
   }
 
   .step h3 {
@@ -3678,8 +3757,36 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     line-height: 1.58;
   }
 
+  .k-tw {
+    padding: 8px 12px 12px;
+    border-radius: 20px;
+  }
+
+  .k-t {
+    min-width: 580px;
+  }
+
   .k-t th {
     font-size: 13px;
+    padding: 14px 10px;
+  }
+
+  .k-t td {
+    padding: 12px 10px;
+  }
+
+  .k-t th.k-top img {
+    height: 30px;
+  }
+
+  .k-ok {
+    width: 26px;
+    height: 26px;
+  }
+
+  .k-ok svg {
+    width: 15px;
+    height: 15px;
   }
 
   .k-t td:first-child b {
@@ -3727,6 +3834,37 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     grid-template-columns: 1fr;
   }
 
+  .faq-layout {
+    gap: 24px;
+  }
+
+  .ic-mono.has-logo {
+    min-width: 82px;
+    max-width: 118px;
+    height: 46px;
+    background: #ffffff;
+    border: 1px solid rgba(17, 28, 45, 0.08);
+  }
+
+  .ic-mono.has-logo img {
+    height: 26px;
+  }
+
+  .cp .brand-logo-img {
+    height: 36px;
+    max-width: 156px;
+  }
+
+  .pq-mono.has-logo {
+    min-width: 80px;
+    max-width: 120px;
+    height: 46px;
+  }
+
+  .pq-mono.has-logo img {
+    height: 26px;
+  }
+
   .faq { padding: 0; }
   .faq summary { font-size: 15.5px; line-height: 1.4; padding: 16px 0; }
   .faq details p { font-size: 14.5px; line-height: 1.62; padding: 0 4px 18px 0; }
@@ -3735,13 +3873,17 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   .faq-aside { position: static; }
   .menu { flex-direction: row; flex-wrap: wrap; }
   .page-hero, .closing, .cp .hero-shell, .cp .work-band, .cp .cta-banner, .authstory, .authform { padding: 24px 20px; border-radius: 22px; }
+  .closing { margin: 48px 0 40px; padding: 28px 22px; gap: 18px; }
   .closing h2 { font-size: clamp(1.3rem, 5.4vw, 1.55rem); }
   .cp .cta-banner { flex-direction: column; align-items: flex-start; }
   .row { flex-direction: column; align-items: stretch; }
   #grid.show-detail .list { display: none; }
   #grid:not(.show-detail) .detail-col { display: none; }
   #grid.show-detail .back-btn { display: inline-flex; }
-  .site-footer .footer-top { grid-template-columns: 1fr; padding: 34px var(--container-pad) 24px; gap: 24px; }
+  .site-footer { margin-top: 0; }
+  .site-footer .footer-top { grid-template-columns: 1fr; padding: 36px var(--container-pad) 26px; gap: 24px; }
+  .site-footer .footer-bottom { padding: 18px var(--container-pad) 28px; gap: 14px; }
+  .site-footer .footer-logo img { height: 34px; }
   .footer-brand p,
   .footer-col a { font-size: 14px; }
   .footer-bottom { font-size: 13px; }
