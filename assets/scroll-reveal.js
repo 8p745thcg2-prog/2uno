@@ -680,6 +680,14 @@
 
   /* 5. Taktiliniai fintech segmentiniai valdikliai ir 1 paspaudimo profiliai (be app.js pakeitimų) */
   function initFintechFormControls() {
+    var formViewEl = document.getElementById('formview');
+    if (formViewEl && !formViewEl.querySelector('.deck-beam-layer')) {
+      var beamLayer = document.createElement('div');
+      beamLayer.className = 'deck-beam-layer';
+      beamLayer.setAttribute('aria-hidden', 'true');
+      formViewEl.prepend(beamLayer);
+    }
+
     var form = document.getElementById('business');
     if (!form) return;
 
@@ -812,7 +820,134 @@
       }
     }
 
-    function enhanceNumberStepper(inputId, stepSize) {
+    var customSelectClosers = [];
+
+    function closeAllCustomSelects(except) {
+      for (var i = 0; i < customSelectClosers.length; i++) {
+        customSelectClosers[i](except);
+      }
+    }
+
+    function enhanceCustomSelect(selectId) {
+      var select = document.getElementById(selectId);
+      if (!select || select.classList.contains('sr-select-hidden')) return;
+      var parent = select.parentNode;
+      if (!parent || parent.querySelector('.fx-select')) return;
+
+      select.classList.add('sr-select-hidden');
+      select.setAttribute('tabindex', '-1');
+
+      var wrap = document.createElement('div');
+      wrap.className = 'fx-select';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fx-select-btn';
+      btn.setAttribute('aria-haspopup', 'listbox');
+      btn.setAttribute('aria-expanded', 'false');
+      var labelEl = document.querySelector('label[for="' + selectId + '"]');
+      if (labelEl) {
+        btn.setAttribute('aria-label', labelEl.textContent.trim());
+        labelEl.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          btn.focus();
+          toggleMenu();
+        });
+      }
+
+      var valSpan = document.createElement('span');
+      valSpan.className = 'fx-select-val';
+      var chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      chev.setAttribute('class', 'fx-chevron');
+      chev.setAttribute('viewBox', '0 0 16 16');
+      chev.setAttribute('fill', 'none');
+      chev.setAttribute('aria-hidden', 'true');
+      chev.innerHTML = '<path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+      btn.appendChild(valSpan);
+      btn.appendChild(chev);
+
+      var menu = document.createElement('div');
+      menu.className = 'fx-select-menu';
+      menu.setAttribute('role', 'listbox');
+
+      var optBtns = [];
+      for (var i = 0; i < select.options.length; i++) {
+        var opt = select.options[i];
+        if (opt.value === '' && selectId !== 'sort') continue;
+        (function (o) {
+          var ob = document.createElement('button');
+          ob.type = 'button';
+          ob.className = 'fx-select-opt';
+          ob.setAttribute('role', 'option');
+          ob.setAttribute('data-val', o.value);
+          ob.textContent = o.textContent;
+          ob.addEventListener('click', function () {
+            fireField(select, o.value);
+            syncCustom();
+            setOpen(false);
+            btn.focus();
+          });
+          menu.appendChild(ob);
+          optBtns.push(ob);
+        })(opt);
+      }
+
+      function syncCustom() {
+        var cur = select.value;
+        var labelText = 'Pasirinkti';
+        var selectedOpt = select.options[select.selectedIndex];
+        if (selectedOpt) {
+          labelText = selectedOpt.textContent;
+        }
+        valSpan.textContent = labelText;
+        valSpan.classList.toggle('is-placeholder', cur === '');
+        for (var j = 0; j < optBtns.length; j++) {
+          var match = optBtns[j].getAttribute('data-val') === cur;
+          optBtns[j].classList.toggle('is-selected', match);
+          optBtns[j].setAttribute('aria-selected', match ? 'true' : 'false');
+        }
+      }
+
+      function setOpen(open) {
+        if (open) closeAllCustomSelects(wrap);
+        wrap.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      function toggleMenu() {
+        setOpen(!wrap.classList.contains('is-open'));
+      }
+
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        toggleMenu();
+      });
+
+      customSelectClosers.push(function (except) {
+        if (except !== wrap) setOpen(false);
+      });
+
+      wrap.appendChild(btn);
+      wrap.appendChild(menu);
+      select.insertAdjacentElement('afterend', wrap);
+      select.addEventListener('change', syncCustom);
+      syncCustom();
+    }
+
+    enhanceCustomSelect('situation');
+    enhanceCustomSelect('industry');
+    enhanceCustomSelect('sort');
+
+    document.addEventListener('click', function (ev) {
+      if (!ev.target || !ev.target.closest || !ev.target.closest('.fx-select')) {
+        closeAllCustomSelects(null);
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeAllCustomSelects(null);
+    });
+
+    function enhanceNumberStepper(inputId, stepSize, maxSlider) {
       var input = document.getElementById(inputId);
       if (!input || !input.parentNode || input.parentNode.classList.contains('num-stepper')) return;
       var wrap = document.createElement('div');
@@ -834,6 +969,44 @@
       wrap.appendChild(dec);
       wrap.appendChild(input);
       wrap.appendChild(inc);
+
+      var slider = null;
+      if (typeof maxSlider === 'number' && maxSlider > 0) {
+        var sWrap = document.createElement('div');
+        sWrap.className = 'num-slider-wrap';
+        slider = document.createElement('input');
+        slider.type = 'range';
+        slider.className = 'num-slider';
+        slider.min = '0';
+        slider.max = String(maxSlider);
+        slider.step = String(stepSize);
+        slider.value = '0';
+        slider.setAttribute('aria-label', 'Greitas slankiklis');
+        sWrap.appendChild(slider);
+        wrap.insertAdjacentElement('afterend', sWrap);
+      }
+
+      function syncSliderFromInput() {
+        if (!slider) return;
+        var v = parseInt(input.value, 10);
+        if (isNaN(v) || v < 0) v = 0;
+        var clamped = Math.min(maxSlider, v);
+        slider.value = String(clamped);
+        var pct = (clamped / maxSlider) * 100;
+        slider.style.setProperty('--slider-pct', pct.toFixed(1) + '%');
+      }
+
+      if (slider) {
+        slider.addEventListener('input', function () {
+          var v = parseInt(slider.value, 10) || 0;
+          var pct = (v / maxSlider) * 100;
+          slider.style.setProperty('--slider-pct', pct.toFixed(1) + '%');
+          fireField(input, String(v));
+        });
+        input.addEventListener('input', syncSliderFromInput);
+        input.addEventListener('change', syncSliderFromInput);
+        syncSliderFromInput();
+      }
 
       function bumpInput() {
         if (reduceMotion) return;
@@ -859,10 +1032,10 @@
       });
     }
 
-    enhanceNumberStepper('purchases', 5);
-    enhanceNumberStepper('sales', 5);
-    enhanceNumberStepper('bank', 10);
-    enhanceNumberStepper('employees', 1);
+    enhanceNumberStepper('purchases', 5, 150);
+    enhanceNumberStepper('sales', 5, 150);
+    enhanceNumberStepper('bank', 10, 300);
+    enhanceNumberStepper('employees', 1, 30);
 
     var progress = document.querySelector('#formview .calc-progress');
     if (!progress || document.querySelector('#formview .quick-presets')) return;
@@ -1005,8 +1178,9 @@
       liveBar.setAttribute('aria-live', 'polite');
       liveBar.innerHTML =
         '<span class="deck-live-dot" aria-hidden="true"></span>' +
-        '<span class="deck-live-text" id="deck-live-text"></span>' +
-        '<a class="deck-live-jump" href="#resultview">Žiūrėti pasiūlymus ↓</a>';
+        '<span class="deck-live-head" id="deck-live-head"></span>' +
+        '<div class="deck-live-top3" id="deck-live-top3"></div>' +
+        '<a class="deck-live-jump" href="#resultview">Visi pasiūlymai ↓</a>';
       formBody.appendChild(liveBar);
     }
   }
@@ -1142,10 +1316,37 @@
       }
 
       var liveBarEl = document.getElementById('deck-live-bar');
-      var liveTextEl = document.getElementById('deck-live-text');
-      if (liveBarEl && liveTextEl) {
+      var liveHeadEl = document.getElementById('deck-live-head');
+      var liveTop3El = document.getElementById('deck-live-top3');
+      if (liveBarEl && liveHeadEl && liveTop3El) {
         if (quotedCount > 0 && isFinite(bestVal)) {
-          liveTextEl.textContent = formatLtCount(quotedCount) + ' · geriausia nuo ' + (fmt ? fmt.format(bestVal) : bestVal.toFixed(2).replace('.', ',') + ' €') + ' / mėn.';
+          liveHeadEl.textContent = formatLtCount(quotedCount) + ' gyvai:';
+          var sorted = quotedPairs.slice().sort(function (a, b) { return a.eur - b.eur; }).slice(0, 3);
+          liveTop3El.innerHTML = '';
+          sorted.forEach(function (item, idx) {
+            var h3 = item.art.querySelector('h3');
+            var name = h3 ? h3.textContent.trim() : ('#' + (idx + 1));
+            if (name.length > 18) name = name.slice(0, 17).trim() + '…';
+            var pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'deck-live-pill' + (idx === 0 ? ' is-best' : '');
+            var priceShort = Math.round(item.eur) + ' €';
+            pill.textContent = '#' + (idx + 1) + ' ' + name + ' · ' + priceShort;
+            pill.addEventListener('click', function () {
+              var res = document.getElementById('resultview');
+              if (res && res.scrollIntoView) {
+                res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+              if (item.art.scrollIntoView) {
+                item.art.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+              }
+              item.art.classList.remove('is-highlighted');
+              void item.art.offsetWidth;
+              item.art.classList.add('is-highlighted');
+              setTimeout(function () { item.art.classList.remove('is-highlighted'); }, 900);
+            });
+            liveTop3El.appendChild(pill);
+          });
           liveBarEl.classList.remove('hidden');
         } else {
           liveBarEl.classList.add('hidden');
@@ -1257,6 +1458,54 @@
     Array.prototype.forEach.call(nodes, function (el) { io.observe(el); });
   }
 
+  /* 9. 120 FPS slinkimu valdomos (scroll-scrubbed) transformacijos */
+  function initScrollScrub() {
+    if (reduceMotion) return;
+    var hero = document.querySelector('.intro-stage');
+    var stepsEl = document.querySelector('#kaip .steps');
+    var bentoEl = document.querySelector('.bento-band');
+    if (!hero && !stepsEl && !bentoEl) return;
+
+    var maxKaip = 0;
+    var raf = 0;
+
+    function updateScrub() {
+      raf = 0;
+      var sy = window.scrollY || window.pageYOffset || 0;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+
+      if (hero) {
+        var hp = Math.min(1, Math.max(0, sy / 340));
+        hero.style.setProperty('--hero-scrub', hp.toFixed(3));
+      }
+
+      if (stepsEl) {
+        var sr = stepsEl.getBoundingClientRect();
+        var startY = vh * 0.88;
+        var endY = vh * 0.34;
+        var kp = (startY - sr.top) / (startY - endY);
+        kp = Math.min(1, Math.max(0, kp));
+        if (kp > maxKaip) maxKaip = kp;
+        stepsEl.style.setProperty('--kaip-p', maxKaip.toFixed(3));
+      }
+
+      if (bentoEl) {
+        var br = bentoEl.getBoundingClientRect();
+        var norm = ((br.top + br.height * 0.5) - vh * 0.5) / vh;
+        norm = Math.max(-1, Math.min(1, norm));
+        bentoEl.style.setProperty('--bento-scrub', norm.toFixed(3));
+      }
+    }
+
+    function requestScrub() {
+      if (!raf) raf = requestAnimationFrame(updateScrub);
+    }
+
+    window.addEventListener('scroll', requestScrub, { passive: true });
+    window.addEventListener('resize', requestScrub, { passive: true });
+    updateScrub();
+  }
+
   function boot() {
     initCursorSkyHalo();
     initGlassHeaderAndScroll();
@@ -1266,6 +1515,7 @@
     initMagneticButtons();
     initChoreography();
     initMetricCountUps();
+    initScrollScrub();
   }
 
   if (document.readyState === 'loading') {
