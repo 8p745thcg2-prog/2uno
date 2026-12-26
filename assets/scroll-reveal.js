@@ -663,10 +663,208 @@
     }
   }
 
+  /* 5. Taktiliniai fintech segmentiniai valdikliai ir 1 paspaudimo profiliai (be app.js pakeitimų) */
+  function initFintechFormControls() {
+    var form = document.getElementById('business');
+    if (!form) return;
+
+    function fireField(el, val) {
+      if (!el) return;
+      el.value = val;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function nextMonthFirstISO() {
+      var d = new Date();
+      var y = d.getFullYear();
+      var m = d.getMonth() + 2;
+      if (m > 12) {
+        m = 1;
+        y += 1;
+      }
+      return y + '-' + (m < 10 ? '0' + m : '' + m) + '-01';
+    }
+
+    function enhanceSelectWithPills(selectId, optionsMap, gridClass) {
+      var select = document.getElementById(selectId);
+      if (!select) return;
+      var field = select.closest('.field');
+      if (!field || field.classList.contains('field-has-pills')) return;
+
+      field.classList.add('field-has-pills', 'full');
+      select.classList.add('sr-select-hidden');
+      select.setAttribute('tabindex', '-1');
+
+      var group = document.createElement('div');
+      group.className = 'seg-group ' + (gridClass || '');
+      group.setAttribute('role', 'radiogroup');
+      var labelEl = field.querySelector('label[for="' + selectId + '"]');
+      if (labelEl) {
+        group.setAttribute('aria-label', labelEl.textContent.trim());
+      }
+
+      var pills = [];
+      optionsMap.forEach(function (opt) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'seg-pill';
+        btn.setAttribute('data-val', opt.value);
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = opt.label;
+        btn.addEventListener('click', function () {
+          fireField(select, opt.value);
+          syncPills();
+        });
+        group.appendChild(btn);
+        pills.push(btn);
+      });
+
+      function syncPills() {
+        var cur = select.value;
+        for (var i = 0; i < pills.length; i++) {
+          var active = pills[i].getAttribute('data-val') === cur;
+          pills[i].classList.toggle('is-active', active);
+          pills[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+
+      select.addEventListener('change', syncPills);
+      select.insertAdjacentElement('afterend', group);
+      syncPills();
+    }
+
+    enhanceSelectWithPills('situation', [
+      { value: 'new', label: 'Nauja įmonė' },
+      { value: 'transfer', label: 'Keičiu · sutvarkyta' },
+      { value: 'backlog', label: 'Keičiu · nesutvarkyta' },
+      { value: 'self', label: 'Vedžiau pats' }
+    ], 'seg-grid-2');
+
+    enhanceSelectWithPills('type', [
+      { value: 'UAB', label: 'UAB' },
+      { value: 'MB', label: 'MB' },
+      { value: 'IĮ', label: 'IĮ' },
+      { value: 'Individuali veikla', label: 'Ind. veikla' },
+      { value: 'VšĮ', label: 'VšĮ' }
+    ], 'seg-row');
+
+    enhanceSelectWithPills('vat', [
+      { value: 'Taip', label: 'PVM mokėtojas' },
+      { value: 'SVS', label: 'SVS Lietuvoje' },
+      { value: 'Ne', label: 'Ne PVM' }
+    ], 'seg-grid-3');
+
+    enhanceSelectWithPills('bank-format', [
+      { value: 'import', label: 'XML importas' },
+      { value: 'pdf', label: 'PDF išrašas' }
+    ], 'seg-grid-2');
+
+    var progress = document.querySelector('#formview .calc-progress');
+    if (!progress || document.querySelector('#formview .quick-presets')) return;
+
+    var presetKeys = [
+      'situation', 'type', 'vat', 'industry', 'members', 'member-payments',
+      'purchases', 'sales', 'bank', 'employees', 'bank-format', 'service-start'
+    ];
+
+    var presets = [
+      {
+        label: 'Startuolis',
+        values: {
+          situation: 'new',
+          type: 'MB',
+          vat: 'Ne',
+          industry: 'Paslaugos',
+          members: '1',
+          'member-payments': 'no',
+          purchases: '10',
+          sales: '5',
+          bank: '20',
+          employees: '0',
+          'bank-format': 'import',
+          'service-start': nextMonthFirstISO()
+        }
+      },
+      {
+        label: 'Auganti UAB',
+        values: {
+          situation: 'transfer',
+          type: 'UAB',
+          vat: 'Taip',
+          industry: 'Paslaugos',
+          purchases: '35',
+          sales: '20',
+          bank: '60',
+          employees: '4',
+          'bank-format': 'import',
+          'service-start': nextMonthFirstISO()
+        }
+      },
+      {
+        label: 'E. prekyba',
+        values: {
+          situation: 'transfer',
+          type: 'UAB',
+          vat: 'Taip',
+          industry: 'Elektroninė prekyba',
+          purchases: '60',
+          sales: '120',
+          bank: '180',
+          employees: '3',
+          'bank-format': 'import',
+          'service-start': nextMonthFirstISO()
+        }
+      }
+    ];
+
+    var bar = document.createElement('div');
+    bar.className = 'quick-presets';
+    bar.setAttribute('aria-label', 'Greitas verslo profilio užpildymas');
+
+    var lbl = document.createElement('span');
+    lbl.className = 'quick-presets-label';
+    lbl.textContent = 'Greitas užpildymas:';
+    bar.appendChild(lbl);
+
+    var presetBtns = [];
+    var resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'preset-reset hidden';
+    resetBtn.textContent = 'Išvalyti';
+
+    presets.forEach(function (preset) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-chip';
+      btn.textContent = preset.label;
+      btn.addEventListener('click', function () {
+        presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        resetBtn.classList.remove('hidden');
+        presetKeys.forEach(function (key) {
+          if (Object.prototype.hasOwnProperty.call(preset.values, key)) {
+            fireField(document.getElementById(key), preset.values[key]);
+          }
+        });
+      });
+      bar.appendChild(btn);
+      presetBtns.push(btn);
+    });
+
+    resetBtn.addEventListener('click', function () {
+      window.location.reload();
+    });
+
+    bar.appendChild(resetBtn);
+    progress.insertAdjacentElement('afterend', bar);
+  }
+
   function boot() {
     initCursorSkyHalo();
     initGlassHeaderAndScroll();
     initProximityGlassAndTilt();
+    initFintechFormControls();
     initChoreography();
   }
 
