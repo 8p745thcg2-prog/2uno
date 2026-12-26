@@ -1,19 +1,17 @@
 /* ==========================================================================
-   2UNO.lt – Luminous Frosted Crystal interaktyvių efektų modulis
-   1. Dviejų sluoksnių melsvas pelės švytėjimas (.cursor-sky-halo + .cursor-sky-core)
-      su 3 kvėpuojančiomis fono šviesos sferomis ir švelniu slinkimo paralaksu
-   2. Stiklo kapsulės meniu + slenkant levituojanti kapsulė (.nav-glider) + progreso spindulys
-   3. Artumo prizminis stiklo briaunos švytėjimas (.glass-reactive, .is-near, .has-spotlight)
-      ir švelnus 3D kortelių pasvirimas (±3.8deg)
-   4. Subtilus magnetinis pagrindinių mygtukų traukos efektas
-   5. Pakopinė (staggered cascade) elementų atsiradimo animacija slenkant žemyn
+   2UNO.lt – Executive Crystal 120 FPS interaktyvių efektų modulis
+   1. Vienas lengvas GPU logotipo turkio švytėjimas aplink pelę (.cursor-sky-halo)
+   2. Plaukiojantis stiklo meniu + slankiojanti kapsulė (.nav-glider) su kešuotu Scroll-Spy
+   3. Artumo prizminis stiklo briaunos švytėjimas su kešuotomis koordinatėmis (be layout thrashing!)
+   4. Subtilus 3D kortelių pasvirimas (±2.2deg)
+   5. Sklandi GPU įėjimo, #kaip linijos ir slinkimo kaskada (be filter: blur)
    ========================================================================== */
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. Dviejų sluoksnių melsvas švytėjimas + fono šviesos sferos + paralaksas */
+  /* 1. Vienas lengvas GPU turkio švytėjimas aplink pelę (nulis filter: blur!) */
   function initCursorSkyHalo() {
     if (!document.body || document.querySelector('.cursor-sky-stage')) return;
     var stage = document.createElement('div');
@@ -21,21 +19,15 @@
     stage.setAttribute('aria-hidden', 'true');
     stage.innerHTML =
       '<div class="ambient-soft-top"></div>' +
-      '<div class="sky-pool pool-a"></div>' +
-      '<div class="sky-pool pool-b"></div>' +
-      '<div class="sky-pool pool-c"></div>' +
-      '<div class="cursor-sky-halo" id="cursor-sky-halo"></div>' +
-      '<div class="cursor-sky-core" id="cursor-sky-core"></div>';
+      '<div class="cursor-sky-halo" id="cursor-sky-halo"></div>';
     document.body.prepend(stage);
 
     var halo = document.getElementById('cursor-sky-halo');
-    var core = document.getElementById('cursor-sky-core');
-    if (!halo || !core) return;
+    if (!halo) return;
 
     var startX = Math.round(window.innerWidth * 0.64);
     var startY = Math.round(window.innerHeight * 0.34);
     halo.style.transform = 'translate3d(' + startX + 'px, ' + startY + 'px, 0)';
-    core.style.transform = 'translate3d(' + startX + 'px, ' + startY + 'px, 0)';
 
     if (reduceMotion) return;
 
@@ -43,26 +35,15 @@
     var targetY = startY;
     var haloX = startX;
     var haloY = startY;
-    var coreX = startX;
-    var coreY = startY;
     var rafId = 0;
 
-    function tickGlow() {
-      haloX += (targetX - haloX) * 0.11;
-      haloY += (targetY - haloY) * 0.11;
-      coreX += (targetX - coreX) * 0.24;
-      coreY += (targetY - coreY) * 0.24;
-
+    function tickHalo() {
+      haloX += (targetX - haloX) * 0.16;
+      haloY += (targetY - haloY) * 0.16;
       halo.style.transform = 'translate3d(' + Math.round(haloX) + 'px, ' + Math.round(haloY) + 'px, 0)';
-      core.style.transform = 'translate3d(' + Math.round(coreX) + 'px, ' + Math.round(coreY) + 'px, 0)';
 
-      if (
-        Math.abs(targetX - haloX) > 0.5 ||
-        Math.abs(targetY - haloY) > 0.5 ||
-        Math.abs(targetX - coreX) > 0.5 ||
-        Math.abs(targetY - coreY) > 0.5
-      ) {
-        rafId = requestAnimationFrame(tickGlow);
+      if (Math.abs(targetX - haloX) > 0.5 || Math.abs(targetY - haloY) > 0.5) {
+        rafId = requestAnimationFrame(tickHalo);
       } else {
         rafId = 0;
       }
@@ -73,28 +54,13 @@
       targetX = e.clientX;
       targetY = e.clientY;
       halo.classList.add('is-active');
-      core.classList.add('is-active');
       if (!rafId) {
-        rafId = requestAnimationFrame(tickGlow);
+        rafId = requestAnimationFrame(tickHalo);
       }
     }, { passive: true });
-
-    var parallaxTick = false;
-    function updateParallax() {
-      parallaxTick = false;
-      var sy = window.scrollY || window.pageYOffset || 0;
-      stage.style.setProperty('--parallax-y', Math.round(sy * -0.12) + 'px');
-    }
-    window.addEventListener('scroll', function () {
-      if (!parallaxTick) {
-        parallaxTick = true;
-        requestAnimationFrame(updateParallax);
-      }
-    }, { passive: true });
-    updateParallax();
   }
 
-  /* 2. Plaukiojantis transformuojamas stiklo meniu + slankiojanti kapsulė (.nav-glider) + Scroll-Spy */
+  /* 2. Plaukiojantis stiklo meniu + slankiojanti kapsulė (.nav-glider) + kešuotas Scroll-Spy */
   function initGlassHeaderAndScroll() {
     var header = document.querySelector('header');
     if (!header) return;
@@ -104,6 +70,7 @@
     var navLinks = [];
     var activeSpyLink = null;
     var hoveredLink = null;
+    var defaultActiveLink = null;
 
     if (nav) {
       navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
@@ -112,7 +79,8 @@
         glider.className = 'nav-glider';
         glider.setAttribute('aria-hidden', 'true');
         nav.prepend(glider);
-        activeSpyLink = nav.querySelector('a[aria-current="page"], a.current') || null;
+        defaultActiveLink = nav.querySelector('a[aria-current="page"], a.current') || null;
+        activeSpyLink = defaultActiveLink;
       }
     }
 
@@ -157,49 +125,61 @@
       if (hashIdx !== -1 && (hashIdx === 0 || href.indexOf('index.html#') === 0)) {
         var id = href.slice(hashIdx + 1);
         var sec = id ? document.getElementById(id) : null;
-        if (sec) spyPairs.push({ link: link, section: sec });
+        if (sec) spyPairs.push({ link: link, section: sec, docTop: 0, docBottom: 0 });
       }
     });
     var kaipSec = document.getElementById('kaip');
     if (kaipSec) {
       navLinks.forEach(function (link) {
         if ((link.getAttribute('href') || '').indexOf('kaip-tai-veikia') !== -1) {
-          spyPairs.push({ link: link, section: kaipSec });
+          spyPairs.push({ link: link, section: kaipSec, docTop: 0, docBottom: 0 });
         }
       });
     }
 
+    var maxScroll = 1;
+    var vh = window.innerHeight || 800;
+    function measureScrollMetrics() {
+      var docEl = document.documentElement;
+      vh = window.innerHeight || 800;
+      maxScroll = Math.max(1, (docEl.scrollHeight || 1) - vh);
+      var sy = window.scrollY || window.pageYOffset || 0;
+      for (var i = 0; i < spyPairs.length; i++) {
+        var r = spyPairs[i].section.getBoundingClientRect();
+        spyPairs[i].docTop = r.top + sy;
+        spyPairs[i].docBottom = r.bottom + sy;
+      }
+    }
+
+    var wasScrolled = null;
     var ticking = false;
     function onScrollFrame() {
       ticking = false;
       var sy = window.scrollY || window.pageYOffset || 0;
       var isScrolled = sy > 16;
-      header.classList.toggle('is-scrolled', isScrolled);
+      if (isScrolled !== wasScrolled) {
+        wasScrolled = isScrolled;
+        header.classList.toggle('is-scrolled', isScrolled);
+      }
 
-      var docEl = document.documentElement;
-      var maxScroll = Math.max(1, (docEl.scrollHeight || 1) - (window.innerHeight || 1));
       var progress = Math.min(1, Math.max(0, sy / maxScroll));
       header.style.setProperty('--scroll-progress', progress.toFixed(4));
 
       if (spyPairs.length) {
         var found = null;
-        var probeY = (window.innerHeight || 800) * 0.34;
+        var probeY = sy + vh * 0.34;
         for (var i = 0; i < spyPairs.length; i++) {
-          var r = spyPairs[i].section.getBoundingClientRect();
-          if (r.top <= probeY && r.bottom >= 120) {
+          if (spyPairs[i].docTop <= probeY && spyPairs[i].docBottom >= sy + 120) {
             found = spyPairs[i].link;
           }
         }
-        if (found !== activeSpyLink) {
+        var nextActive = found || defaultActiveLink;
+        if (nextActive !== activeSpyLink) {
           navLinks.forEach(function (l) { l.classList.remove('is-spy-active'); });
-          activeSpyLink = found || nav.querySelector('a[aria-current="page"], a.current') || null;
+          activeSpyLink = nextActive;
           if (activeSpyLink) activeSpyLink.classList.add('is-spy-active');
           if (!hoveredLink) positionGlider(activeSpyLink);
-        } else if (!hoveredLink) {
-          positionGlider(activeSpyLink);
         }
-      } else if (!hoveredLink) {
-        positionGlider(activeSpyLink);
       }
     }
 
@@ -210,11 +190,22 @@
       }
     }
 
+    var resizeTimer = 0;
     window.addEventListener('scroll', requestScrollTick, { passive: true });
     window.addEventListener('resize', function () {
-      requestScrollTick();
-      setTimeout(function () { positionGlider(); }, 180);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        measureScrollMetrics();
+        requestScrollTick();
+        positionGlider();
+      }, 150);
     }, { passive: true });
+
+    window.addEventListener('load', function () {
+      measureScrollMetrics();
+      onScrollFrame();
+      positionGlider(activeSpyLink);
+    }, { once: true });
 
     header.addEventListener('transitionend', function (e) {
       if (e.propertyName === 'width' || e.propertyName === 'padding-left') {
@@ -222,140 +213,170 @@
       }
     });
 
+    measureScrollMetrics();
     onScrollFrame();
+    positionGlider(activeSpyLink);
   }
 
-  /* 3. Artumo prizminis stiklo briaunos švytėjimas ir švelnus 3D pasvirimas */
-  var REACTIVE_SELECTOR =
-    '.provider, #formview, .step, .k-tw, .faq, .faq-contact-card, .closing, .company.ic, .page-hero, .cp .hero-shell, .cp .strengths li, .cp .work-band, .cp .tl-step, .cp .cta-banner, .xuc .c';
+  /* 3. Kešuotas artumo prizminis stiklo briaunos švytėjimas + subtilus 3D pasvirimas */
+  var REACTIVE_SELECTOR = '.provider, .company.ic, .step, .faq-contact-card, .closing, .xuc .c';
   var TILT_SELECTOR = '.provider, .company.ic, .step, .xuc .c';
 
   function initProximityGlassAndTilt() {
-    var reactiveNodes = [];
+    var items = [];
 
-    function refreshReactiveNodes() {
+    function measureCards() {
       var found = document.querySelectorAll(REACTIVE_SELECTOR);
-      reactiveNodes = Array.prototype.slice.call(found);
-      for (var i = 0; i < reactiveNodes.length; i++) {
-        reactiveNodes[i].classList.add('glass-reactive');
+      var sy = window.scrollY || window.pageYOffset || 0;
+      var sx = window.scrollX || window.pageXOffset || 0;
+      items = [];
+      for (var i = 0; i < found.length; i++) {
+        var el = found[i];
+        el.classList.add('glass-reactive');
+        var r = el.getBoundingClientRect();
+        items.push({
+          el: el,
+          isTilt: el.matches ? el.matches(TILT_SELECTOR) : false,
+          docLeft: r.left + sx,
+          docTop: r.top + sy,
+          width: r.width,
+          height: r.height,
+          near: false,
+          spot: false
+        });
       }
     }
 
-    refreshReactiveNodes();
+    measureCards();
+
+    var cardsTrack = document.getElementById('cards');
+    var trackScrollTimer = 0;
+    if (cardsTrack) {
+      cardsTrack.addEventListener('scroll', function () {
+        clearTimeout(trackScrollTimer);
+        trackScrollTimer = setTimeout(measureCards, 100);
+      }, { passive: true });
+    }
 
     if ('MutationObserver' in window) {
       ['cards', 'companies'].forEach(function (id) {
         var host = document.getElementById(id);
         if (!host) return;
-        new MutationObserver(refreshReactiveNodes).observe(host, { childList: true });
+        new MutationObserver(measureCards).observe(host, { childList: true });
       });
     }
+
+    var resizeTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(measureCards, 150);
+    }, { passive: true });
+    window.addEventListener('load', measureCards, { once: true });
 
     if (reduceMotion) return;
 
     var rafId = 0;
     var pointerX = 0;
     var pointerY = 0;
-    var activeTiltEl = null;
+    var activeTiltItem = null;
 
-    function resetTilt(el) {
-      if (!el) return;
-      el.style.setProperty('--rx', '0deg');
-      el.style.setProperty('--ry', '0deg');
+    function resetTilt(item) {
+      if (!item) return;
+      item.el.style.setProperty('--rx', '0deg');
+      item.el.style.setProperty('--ry', '0deg');
     }
 
     function updateProximity() {
       rafId = 0;
+      var sx = window.scrollX || window.pageXOffset || 0;
+      var sy = window.scrollY || window.pageYOffset || 0;
       var vh = window.innerHeight || 900;
-      var nearThreshold = 240;
+      var threshold = 200;
+      var nextTiltItem = null;
 
-      for (var i = 0; i < reactiveNodes.length; i++) {
-        var el = reactiveNodes[i];
-        var rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0 || rect.bottom < -nearThreshold || rect.top > vh + nearThreshold) {
-          el.classList.remove('is-near', 'has-spotlight');
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        if (item.width === 0 || item.height === 0) continue;
+
+        var left = item.docLeft - sx;
+        var top = item.docTop - sy;
+        var right = left + item.width;
+        var bottom = top + item.height;
+
+        if (bottom < -threshold || top > vh + threshold) {
+          if (item.near || item.spot) {
+            item.near = false;
+            item.spot = false;
+            item.el.classList.remove('is-near', 'has-spotlight');
+          }
           continue;
         }
 
-        var dx = pointerX < rect.left ? rect.left - pointerX : (pointerX > rect.right ? pointerX - rect.right : 0);
-        var dy = pointerY < rect.top ? rect.top - pointerY : (pointerY > rect.bottom ? pointerY - rect.bottom : 0);
-        var dist = Math.sqrt(dx * dx + dy * dy);
+        var dx = pointerX < left ? left - pointerX : (pointerX > right ? pointerX - right : 0);
+        var dy = pointerY < top ? top - pointerY : (pointerY > bottom ? pointerY - bottom : 0);
+        var distSq = dx * dx + dy * dy;
 
-        if (dist < nearThreshold) {
-          var mx = Math.round(pointerX - rect.left);
-          var my = Math.round(pointerY - rect.top);
-          el.style.setProperty('--mx', mx + 'px');
-          el.style.setProperty('--my', my + 'px');
-          el.classList.add('is-near');
-          if (dx === 0 && dy === 0) {
-            el.classList.add('has-spotlight');
-          } else {
-            el.classList.remove('has-spotlight');
+        if (distSq < threshold * threshold) {
+          var mx = Math.round(pointerX - left);
+          var my = Math.round(pointerY - top);
+          item.el.style.setProperty('--mx', mx + 'px');
+          item.el.style.setProperty('--my', my + 'px');
+          if (!item.near) {
+            item.near = true;
+            item.el.classList.add('is-near');
           }
-        } else {
-          el.classList.remove('is-near', 'has-spotlight');
+          var inside = dx === 0 && dy === 0;
+          if (inside !== item.spot) {
+            item.spot = inside;
+            item.el.classList.toggle('has-spotlight', inside);
+          }
+          if (inside && item.isTilt) {
+            nextTiltItem = item;
+            var nx = (pointerX - left) / item.width;
+            var ny = (pointerY - top) / item.height;
+            var ry = (nx - 0.5) * 4.4;
+            var rx = (0.5 - ny) * 3.8;
+            item.el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+            item.el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+          }
+        } else if (item.near || item.spot) {
+          item.near = false;
+          item.spot = false;
+          item.el.classList.remove('is-near', 'has-spotlight');
         }
       }
+
+      if (activeTiltItem && activeTiltItem !== nextTiltItem) {
+        resetTilt(activeTiltItem);
+      }
+      activeTiltItem = nextTiltItem;
     }
 
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
       pointerX = e.clientX;
       pointerY = e.clientY;
-
-      var tiltCard = e.target && e.target.closest ? e.target.closest(TILT_SELECTOR) : null;
-      if (activeTiltEl && activeTiltEl !== tiltCard) {
-        resetTilt(activeTiltEl);
-      }
-      activeTiltEl = tiltCard;
-      if (tiltCard) {
-        var r = tiltCard.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0) {
-          var nx = (pointerX - r.left) / r.width;
-          var ny = (pointerY - r.top) / r.height;
-          var ry = (nx - 0.5) * 7.6;
-          var rx = (0.5 - ny) * 6.4;
-          tiltCard.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-          tiltCard.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-        }
-      }
-
       if (!rafId) {
         rafId = requestAnimationFrame(updateProximity);
       }
     }, { passive: true });
 
     document.addEventListener('pointerleave', function () {
-      if (activeTiltEl) {
-        resetTilt(activeTiltEl);
-        activeTiltEl = null;
+      if (activeTiltItem) {
+        resetTilt(activeTiltItem);
+        activeTiltItem = null;
       }
-      for (var i = 0; i < reactiveNodes.length; i++) {
-        reactiveNodes[i].classList.remove('is-near', 'has-spotlight');
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].near || items[i].spot) {
+          items[i].near = false;
+          items[i].spot = false;
+          items[i].el.classList.remove('is-near', 'has-spotlight');
+        }
       }
     });
   }
 
-  /* 4. Subtilus magnetinis mygtukų traukos efektas */
-  function initMagneticButtons() {
-    if (reduceMotion) return;
-    var btns = document.querySelectorAll('header .navcta, .closing .btn, .page-hero .btn, .cp .btn-main');
-    Array.prototype.forEach.call(btns, function (btn) {
-      btn.addEventListener('mousemove', function (e) {
-        var r = btn.getBoundingClientRect();
-        var dx = ((e.clientX - r.left) / r.width - 0.5) * 7;
-        var dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
-        dx = Math.max(-3.5, Math.min(3.5, dx));
-        dy = Math.max(-3.5, Math.min(3.5, dy));
-        btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
-      });
-      btn.addEventListener('mouseleave', function () {
-        btn.style.transform = '';
-      });
-    });
-  }
-
-  /* 5. Pakopinė (staggered) įėjimo ir slinkimo choreografija */
+  /* 4. Pakopinė GPU įėjimo ir slinkimo choreografija + #kaip .steps šviesos linija */
   function initChoreography() {
     if (reduceMotion || !document.body) return;
 
@@ -363,7 +384,7 @@
       '.intro-stage .intro-copy, .intro-stage .intro-trust-inline, .page-hero, #skaiciuokle .workspace-heading, #formview, #cards .provider, .cp .hero-shell, .companies .company.ic, .authshell'
     );
     Array.prototype.forEach.call(heroTargets, function (el, idx) {
-      var delay = Math.min(idx, 6) * 55;
+      var delay = Math.min(idx, 6) * 50;
       el.style.setProperty('--enter-delay', delay + 'ms');
       el.classList.add('enter-rise');
     });
@@ -381,30 +402,44 @@
       belowFold.push(el);
     });
 
-    if (!belowFold.length) return;
-    var io = new IntersectionObserver(function (entries) {
-      var step = 0;
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        io.unobserve(entry.target);
-        var target = entry.target;
-        var delay = Math.min(step++, 4) * 75;
-        target.style.transitionDelay = delay ? delay + 'ms' : '';
-        target.classList.add('is-visible');
-        setTimeout(function () {
-          target.style.transitionDelay = '';
-        }, 980 + delay);
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px 32px 0px' });
+    if (belowFold.length) {
+      var io = new IntersectionObserver(function (entries) {
+        var step = 0;
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          var target = entry.target;
+          var delay = Math.min(step++, 4) * 70;
+          target.style.transitionDelay = delay ? delay + 'ms' : '';
+          target.classList.add('is-visible');
+          setTimeout(function () {
+            target.style.transitionDelay = '';
+          }, 920 + delay);
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px 32px 0px' });
 
-    belowFold.forEach(function (el) { io.observe(el); });
+      belowFold.forEach(function (el) { io.observe(el); });
+    }
+
+    var stepsWrap = document.querySelector('#kaip .steps');
+    if (stepsWrap) {
+      if (stepsWrap.getBoundingClientRect().top < vh * 0.92) {
+        stepsWrap.classList.add('is-inview');
+      } else {
+        var stepsIo = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          stepsWrap.classList.add('is-inview');
+          stepsIo.disconnect();
+        }, { threshold: 0.15 });
+        stepsIo.observe(stepsWrap);
+      }
+    }
   }
 
   function boot() {
     initCursorSkyHalo();
     initGlassHeaderAndScroll();
     initProximityGlassAndTilt();
-    initMagneticButtons();
     initChoreography();
   }
 
