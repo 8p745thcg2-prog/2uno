@@ -10,8 +10,15 @@
   'use strict';
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var updateMobileHaloFromScroll = null;
+  var updateMobileScrollSpotlight = null;
+  var lastTouchHaloTs = 0;
 
-  /* 1. Vienas lengvas GPU turkio švytėjimas aplink pelę (nulis filter: blur!) */
+  function isMobileEffectsMode() {
+    return (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) || window.innerWidth <= 900;
+  }
+
+  /* 1. Vienas lengvas GPU turkio švytėjimas aplink pelę ir lietimą (nulis filter: blur!) */
   function initCursorSkyHalo() {
     if (!document.body || document.querySelector('.cursor-sky-stage')) return;
     var stage = document.createElement('div');
@@ -25,9 +32,11 @@
     var halo = document.getElementById('cursor-sky-halo');
     if (!halo) return;
 
-    var startX = Math.round(window.innerWidth * 0.64);
-    var startY = Math.round(window.innerHeight * 0.34);
+    var mobileStart = isMobileEffectsMode();
+    var startX = Math.round(window.innerWidth * (mobileStart ? 0.72 : 0.64));
+    var startY = Math.round(window.innerHeight * (mobileStart ? 0.24 : 0.34));
     halo.style.transform = 'translate3d(' + startX + 'px, ' + startY + 'px, 0)';
+    if (mobileStart) halo.classList.add('is-active');
 
     if (reduceMotion) return;
 
@@ -49,15 +58,36 @@
       }
     }
 
-    document.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
-      targetX = e.clientX;
-      targetY = e.clientY;
+    function nudgeHalo(x, y) {
+      targetX = x;
+      targetY = y;
       halo.classList.add('is-active');
       if (!rafId) {
         rafId = requestAnimationFrame(tickHalo);
       }
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      nudgeHalo(e.clientX, e.clientY);
     }, { passive: true });
+
+    function onTouchHalo(e) {
+      if (!e.touches || !e.touches[0]) return;
+      lastTouchHaloTs = Date.now();
+      nudgeHalo(e.touches[0].clientX, e.touches[0].clientY);
+    }
+
+    document.addEventListener('touchstart', onTouchHalo, { passive: true });
+    document.addEventListener('touchmove', onTouchHalo, { passive: true });
+
+    updateMobileHaloFromScroll = function (progress) {
+      if (!isMobileEffectsMode()) return;
+      if (Date.now() - lastTouchHaloTs <= 650) return;
+      var x = Math.round(window.innerWidth * (0.5 + 0.34 * Math.sin(progress * Math.PI * 2.6)));
+      var y = Math.round(window.innerHeight * (0.26 + 0.30 * Math.cos(progress * Math.PI * 1.6)));
+      nudgeHalo(x, y);
+    };
   }
 
   /* 2. Plaukiojantis stiklo meniu + slankiojanti kapsulė (.nav-glider) + kešuotas Scroll-Spy */
@@ -164,6 +194,8 @@
 
       var progress = Math.min(1, Math.max(0, sy / maxScroll));
       header.style.setProperty('--scroll-progress', progress.toFixed(4));
+      if (updateMobileHaloFromScroll) updateMobileHaloFromScroll(progress);
+      if (updateMobileScrollSpotlight) updateMobileScrollSpotlight(sy, vh);
 
       if (spyPairs.length) {
         var found = null;
@@ -224,6 +256,155 @@
 
   function initProximityGlassAndTilt() {
     var items = [];
+    var cardSlots = [];
+    var dotButtons = [];
+    var cardsTrack = document.getElementById('cards');
+    var carouselRafId = 0;
+    var activeMobileCardIndex = -1;
+    var activeScrollSpotItem = null;
+
+    function syncCardsDots() {
+      if (!cardsTrack || !cardsTrack.parentNode) return;
+      var existing = document.getElementById('cards-dots');
+      if (cardSlots.length <= 1) {
+        if (existing) existing.remove();
+        dotButtons = [];
+        return;
+      }
+      var dotsHost = existing;
+      if (!dotsHost) {
+        dotsHost = document.createElement('div');
+        dotsHost.className = 'cards-dots';
+        dotsHost.id = 'cards-dots';
+        dotsHost.setAttribute('role', 'tablist');
+        dotsHost.setAttribute('aria-label', 'Įmonių kortelės');
+        cardsTrack.insertAdjacentElement('afterend', dotsHost);
+      }
+      if (dotButtons.length !== cardSlots.length || dotsHost.children.length !== cardSlots.length) {
+        dotsHost.innerHTML = '';
+        dotButtons = [];
+        cardSlots.forEach(function (slot, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cards-dot';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-label', 'Įmonė ' + (idx + 1));
+          btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            if (!cardsTrack || !cardSlots[idx]) return;
+            var targetLeft = Math.max(0, cardSlots[idx].center - cardsTrack.clientWidth / 2);
+            cardsTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
+          });
+          dotsHost.appendChild(btn);
+          dotButtons.push(btn);
+        });
+      }
+    }
+
+    function clearMobileCarouselState() {
+      for (var i = 0; i < cardSlots.length; i++) {
+        cardSlots[i].el.classList.remove('is-mobile-active');
+      }
+      activeMobileCardIndex = -1;
+    }
+
+    function updateMobileCarouselFocus() {
+      carouselRafId = 0;
+      if (!cardsTrack || !cardSlots.length) return;
+      if (!isMobileEffectsMode()) {
+        clearMobileCarouselState();
+        return;
+      }
+
+      var trackWidth = Math.max(1, cardsTrack.clientWidth);
+      var viewCenter = cardsTrack.scrollLeft + trackWidth / 2;
+      var bestIdx = 0;
+      var bestDist = Infinity;
+
+      for (var i = 0; i < cardSlots.length; i++) {
+        var dist = Math.abs(cardSlots[i].center - viewCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+
+      for (var j = 0; j < cardSlots.length; j++) {
+        var isActive = j === bestIdx;
+        var el = cardSlots[j].el;
+        el.classList.toggle('is-mobile-active', isActive);
+        if (!reduceMotion) {
+          el.classList.toggle('is-near', isActive);
+          el.classList.toggle('has-spotlight', isActive);
+          if (isActive) {
+            var offsetRatio = (viewCenter - cardSlots[j].center) / trackWidth;
+            var mxPct = Math.max(18, Math.min(82, 50 + offsetRatio * 56));
+            el.style.setProperty('--mx', mxPct.toFixed(1) + '%');
+            el.style.setProperty('--my', '24%');
+          }
+        }
+        if (dotButtons[j]) {
+          dotButtons[j].classList.toggle('is-active', isActive);
+          dotButtons[j].setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+      }
+
+      activeMobileCardIndex = bestIdx;
+    }
+
+    updateMobileScrollSpotlight = function (sy, vh) {
+      if (reduceMotion) return;
+      if (!isMobileEffectsMode()) {
+        if (activeScrollSpotItem) {
+          activeScrollSpotItem.near = false;
+          activeScrollSpotItem.spot = false;
+          activeScrollSpotItem.el.classList.remove('is-near', 'has-spotlight');
+          activeScrollSpotItem = null;
+        }
+        return;
+      }
+
+      var focusY = sy + vh * 0.46;
+      var maxDist = vh * 0.52;
+      var bestItem = null;
+      var bestDist = maxDist;
+
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        if (item.width === 0 || item.height === 0 || item.isProvider) continue;
+        var centerY = item.docTop + item.height * 0.5;
+        var dist = Math.abs(centerY - focusY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestItem = item;
+        }
+      }
+
+      if (activeScrollSpotItem && activeScrollSpotItem !== bestItem) {
+        activeScrollSpotItem.near = false;
+        activeScrollSpotItem.spot = false;
+        activeScrollSpotItem.el.classList.remove('is-near', 'has-spotlight');
+      }
+
+      if (bestItem) {
+        var relTop = bestItem.docTop - sy;
+        var travel = Math.max(0, Math.min(1, (vh - relTop) / Math.max(1, vh + bestItem.height)));
+        var mxPct = 20 + travel * 60;
+        var myPct = 18 + travel * 60;
+        bestItem.el.style.setProperty('--mx', mxPct.toFixed(1) + '%');
+        bestItem.el.style.setProperty('--my', myPct.toFixed(1) + '%');
+        if (!bestItem.near) {
+          bestItem.near = true;
+          bestItem.el.classList.add('is-near');
+        }
+        if (!bestItem.spot) {
+          bestItem.spot = true;
+          bestItem.el.classList.add('has-spotlight');
+        }
+      }
+
+      activeScrollSpotItem = bestItem;
+    };
 
     function measureCards() {
       var found = document.querySelectorAll(REACTIVE_SELECTOR);
@@ -236,25 +417,52 @@
         var r = el.getBoundingClientRect();
         items.push({
           el: el,
+          isProvider: el.classList.contains('provider'),
           isTilt: el.matches ? el.matches(TILT_SELECTOR) : false,
           docLeft: r.left + sx,
           docTop: r.top + sy,
           width: r.width,
           height: r.height,
-          near: false,
-          spot: false
+          near: el.classList.contains('is-near'),
+          spot: el.classList.contains('has-spotlight')
         });
+      }
+
+      cardSlots = [];
+      if (cardsTrack) {
+        var providers = cardsTrack.querySelectorAll('.provider');
+        var trackOffset = cardsTrack.offsetLeft;
+        for (var j = 0; j < providers.length; j++) {
+          var pEl = providers[j];
+          var relLeft = pEl.offsetParent === cardsTrack ? pEl.offsetLeft : (pEl.offsetLeft - trackOffset);
+          cardSlots.push({
+            el: pEl,
+            center: relLeft + pEl.offsetWidth / 2
+          });
+        }
+      }
+
+      if (isMobileEffectsMode() && activeScrollSpotItem && activeScrollSpotItem.el) {
+        activeScrollSpotItem.el.classList.remove('is-near', 'has-spotlight');
+      }
+      activeScrollSpotItem = null;
+      syncCardsDots();
+      updateMobileCarouselFocus();
+      if (updateMobileScrollSpotlight) {
+        updateMobileScrollSpotlight(sy, window.innerHeight || 800);
       }
     }
 
     measureCards();
 
-    var cardsTrack = document.getElementById('cards');
     var trackScrollTimer = 0;
     if (cardsTrack) {
       cardsTrack.addEventListener('scroll', function () {
+        if (!carouselRafId) {
+          carouselRafId = requestAnimationFrame(updateMobileCarouselFocus);
+        }
         clearTimeout(trackScrollTimer);
-        trackScrollTimer = setTimeout(measureCards, 100);
+        trackScrollTimer = setTimeout(measureCards, 120);
       }, { passive: true });
     }
 
@@ -358,6 +566,25 @@
       pointerY = e.clientY;
       if (!rafId) {
         rafId = requestAnimationFrame(updateProximity);
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch' || !e.target || !e.target.closest) return;
+      var hit = e.target.closest(REACTIVE_SELECTOR);
+      if (!hit) return;
+      var r = hit.getBoundingClientRect();
+      var mx = Math.round(e.clientX - r.left);
+      var my = Math.round(e.clientY - r.top);
+      hit.style.setProperty('--mx', mx + 'px');
+      hit.style.setProperty('--my', my + 'px');
+      hit.classList.add('is-near', 'has-spotlight');
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].el === hit) {
+          items[i].near = true;
+          items[i].spot = true;
+          break;
+        }
       }
     }, { passive: true });
 
