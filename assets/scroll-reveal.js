@@ -26,7 +26,6 @@
     stage.setAttribute('aria-hidden', 'true');
     stage.innerHTML =
       '<div class="ambient-soft-top"></div>' +
-      '<div class="ambient-orbital" aria-hidden="true"></div>' +
       '<div class="cursor-sky-halo" id="cursor-sky-halo"></div>';
     document.body.prepend(stage);
 
@@ -735,41 +734,24 @@
       syncPills();
     }
 
-    enhanceSelectWithPills('situation', [
-      { value: 'new', label: 'Nauja įmonė' },
-      { value: 'transfer', label: 'Keičiu · sutvarkyta' },
-      { value: 'backlog', label: 'Keičiu · nesutvarkyta' },
-      { value: 'self', label: 'Vedžiau pats' }
-    ], 'seg-grid-2');
-
     enhanceSelectWithPills('type', [
       { value: 'UAB', label: 'UAB' },
       { value: 'MB', label: 'MB' },
       { value: 'IĮ', label: 'IĮ' },
-      { value: 'Individuali veikla', label: 'Ind. veikla' },
+      { value: 'Individuali veikla', label: 'Ind. v.' },
       { value: 'VšĮ', label: 'VšĮ' }
-    ], 'seg-row');
+    ], 'seg-track seg-track-5');
 
     enhanceSelectWithPills('vat', [
-      { value: 'Taip', label: 'PVM mokėtojas' },
-      { value: 'SVS', label: 'SVS Lietuvoje' },
+      { value: 'Taip', label: 'PVM' },
+      { value: 'SVS', label: 'SVS' },
       { value: 'Ne', label: 'Ne PVM' }
-    ], 'seg-grid-3');
-
-    enhanceSelectWithPills('industry', [
-      { value: 'Paslaugos', label: 'Paslaugos' },
-      { value: 'Prekyba', label: 'Prekyba' },
-      { value: 'Elektroninė prekyba', label: 'E. prekyba' },
-      { value: 'Gamyba', label: 'Gamyba' },
-      { value: 'Statyba', label: 'Statyba' },
-      { value: 'Transportas', label: 'Transportas' },
-      { value: 'Kita', label: 'Kita' }
-    ], 'seg-row seg-compact');
+    ], 'seg-track seg-track-3');
 
     enhanceSelectWithPills('bank-format', [
       { value: 'import', label: 'XML importas' },
       { value: 'pdf', label: 'PDF išrašas' }
-    ], 'seg-grid-2');
+    ], 'seg-track seg-track-2');
 
     function enhanceNumberStepper(inputId, stepSize) {
       var input = document.getElementById(inputId);
