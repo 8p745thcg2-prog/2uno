@@ -3327,8 +3327,17 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   :root {
     --container-pad: 16px;
     --header-height: 56px;
-    --text-h1-hero: clamp(1.5rem, 6.2vw, 1.95rem);
-    --text-h2: clamp(1.22rem, 5vw, 1.5rem);
+    --text-h1-hero: clamp(1.75rem, 7.2vw, 2.15rem);
+    --text-h1: clamp(1.625rem, 6.6vw, 2rem);
+    --text-h2: clamp(1.375rem, 5.6vw, 1.625rem);
+    --text-h3: 1.125rem;
+    --text-h4: 1rem;
+    --text-lead: 0.96875rem;
+    --text-base: 0.9375rem;
+    --text-ui: 0.9375rem;
+    --text-xs: 0.8125rem;
+    --leading-h1: 1.16;
+    --leading-h2: 1.22;
   }
 
   .cursor-sky-halo {
@@ -3356,7 +3365,7 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.88);
   }
-  header .navcta { margin-left: auto; height: 34px; padding: 0 14px; font-size: 12.5px; }
+  header .navcta { margin-left: auto; height: 34px; padding: 0 14px; font-size: 13px; }
   header.is-scrolled {
     top: 10px;
     width: calc(100% - 32px);
@@ -3377,12 +3386,13 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   }
 
   .eyebrow {
-    font-size: 10.5px;
-    margin-bottom: 5px;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
   }
 
   .intro-copy h1 {
-    margin-bottom: 5px;
+    margin-bottom: 8px;
   }
 
   .intro-stage h1 em,
@@ -3391,8 +3401,8 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   }
 
   .intro-copy .lead {
-    font-size: 13.5px;
-    line-height: 1.48;
+    font-size: var(--text-lead);
+    line-height: 1.54;
   }
 
   .intro-trust-inline {
@@ -3401,7 +3411,8 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   }
 
   .trust-inline-item {
-    font-size: 12px;
+    font-size: 13px;
+    line-height: 1.35;
     padding: 2px 0;
     border-left: 0;
     gap: 5px;
@@ -3415,6 +3426,7 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   }
 
   .workspace > * { width: 100%; }
+  .workspace-heading h2 { font-size: clamp(1.25rem, 5.2vw, 1.45rem); }
   .heading-form { order: 1; }
   #formview { order: 2; }
   .heading-offers { order: 3; margin-top: 8px; gap: 10px; }
@@ -3425,6 +3437,15 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   .heading-offers .toolbar label {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .heading-offers .toolbar label,
+  .heading-offers .toolbar select {
+    font-size: 13.5px;
+  }
+
+  .heading-offers .toolbar select {
+    height: 38px;
   }
 
   .cards {
@@ -3442,6 +3463,70 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     gap: 10px;
     opacity: 0.84;
     transform: scale(0.968) translateZ(0);
+  }
+
+  .p-badge {
+    font-size: 12.5px;
+  }
+
+  .p-rate-pill {
+    font-size: 13.5px;
+  }
+
+  .p-rate-pill small,
+  .p-rate-pill.is-loc {
+    font-size: 12.5px;
+  }
+
+  .providerhead h3 {
+    font-size: 1.125rem;
+  }
+
+  .p-submeta {
+    font-size: 13px;
+  }
+
+  .provider > p.p-summary {
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+
+  .p-specs dt {
+    font-size: 11.5px;
+  }
+
+  .p-specs dd {
+    font-size: 13px;
+  }
+
+  .p-features-kicker {
+    font-size: 11.5px;
+  }
+
+  .provider ul {
+    font-size: 13.5px;
+    line-height: 1.45;
+    gap: 7px;
+  }
+
+  .provider .price,
+  .price-trust-line {
+    font-size: 12.5px;
+  }
+
+  .provider .price .price-label,
+  .provider .price .price-main span {
+    font-size: 12.5px;
+  }
+
+  .annual-price,
+  .quote-note {
+    font-size: 12px;
+  }
+
+  .provider:not(.has-quote) .provider-more-btn {
+    font-size: 14px;
+    min-height: 44px;
   }
 
   .provider.is-mobile-active {
@@ -3507,6 +3592,24 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     padding: 16px 16px 18px;
   }
 
+  .calc-progress-top {
+    font-size: 13.5px;
+  }
+
+  .field label {
+    font-size: 14px;
+    line-height: 1.38;
+  }
+
+  .toggle-field > label:first-child {
+    font-size: 14.5px;
+    line-height: 1.42;
+  }
+
+  .field-msg {
+    font-size: 12.5px;
+  }
+
   #formview .field input,
   #formview .field select,
   .card label input:not([type="checkbox"]),
@@ -3518,6 +3621,13 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   .logo-marquee {
     margin: 8px auto 4px;
     padding: 16px 0;
+  }
+
+  .logo-marquee-label {
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    padding: 0 16px;
+    line-height: 1.45;
   }
 
   .steps {
@@ -3550,6 +3660,38 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   .xcmp,
   #duk {
     padding: 44px 0 12px;
+  }
+
+  .section-head p,
+  .xcmp .xh p,
+  .faq-aside > p {
+    font-size: 15px;
+    line-height: 1.56;
+  }
+
+  .step h3 {
+    font-size: 1.0625rem;
+  }
+
+  .step p {
+    font-size: 14.5px;
+    line-height: 1.58;
+  }
+
+  .k-t th {
+    font-size: 13px;
+  }
+
+  .k-t td:first-child b {
+    font-size: 14.5px;
+  }
+
+  .k-t td:first-child span {
+    font-size: 13px;
+  }
+
+  .k-cap {
+    font-size: 12px;
   }
 
   .steps,
@@ -3585,16 +3727,24 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     grid-template-columns: 1fr;
   }
 
-  .faq { padding: 4px 16px; }
+  .faq { padding: 0; }
+  .faq summary { font-size: 15.5px; line-height: 1.4; padding: 16px 0; }
+  .faq details p { font-size: 14.5px; line-height: 1.62; padding: 0 4px 18px 0; }
+  .faq-contact-card p,
+  .faq-contact-links { font-size: 14px; }
   .faq-aside { position: static; }
   .menu { flex-direction: row; flex-wrap: wrap; }
   .page-hero, .closing, .cp .hero-shell, .cp .work-band, .cp .cta-banner, .authstory, .authform { padding: 24px 20px; border-radius: 22px; }
+  .closing h2 { font-size: clamp(1.3rem, 5.4vw, 1.55rem); }
   .cp .cta-banner { flex-direction: column; align-items: flex-start; }
   .row { flex-direction: column; align-items: stretch; }
   #grid.show-detail .list { display: none; }
   #grid:not(.show-detail) .detail-col { display: none; }
   #grid.show-detail .back-btn { display: inline-flex; }
   .site-footer .footer-top { grid-template-columns: 1fr; padding: 34px var(--container-pad) 24px; gap: 24px; }
+  .footer-brand p,
+  .footer-col a { font-size: 14px; }
+  .footer-bottom { font-size: 13px; }
 }
 
 @media (max-width: 420px) {
@@ -3602,6 +3752,16 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
   .branch-children,
   .conditional-group {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --text-h1-hero: 1.625rem;
+    --text-h2: 1.28rem;
+  }
+  .provider {
+    flex: 0 0 86vw;
   }
 }
 
