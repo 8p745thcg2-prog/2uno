@@ -26,6 +26,7 @@
     stage.setAttribute('aria-hidden', 'true');
     stage.innerHTML =
       '<div class="ambient-soft-top"></div>' +
+      '<div class="hero-arch-grid"></div>' +
       '<div class="cursor-sky-halo" id="cursor-sky-halo"></div>';
     document.body.prepend(stage);
 
@@ -251,7 +252,7 @@
   }
 
   /* 3. Kešuotas artumo prizminis stiklo briaunos švytėjimas + subtilus 3D pasvirimas */
-  var REACTIVE_SELECTOR = '.provider, .company.ic, .step, .faq-contact-card, .closing, .xuc .c';
+  var REACTIVE_SELECTOR = '#formview, .bento-card, .provider, .company.ic, .step, .faq-contact-card, .closing, .xuc .c';
   var TILT_SELECTOR = '.provider, .company.ic, .step, .xuc .c';
 
   function initProximityGlassAndTilt() {
@@ -618,7 +619,7 @@
 
     if (!('IntersectionObserver' in window)) return;
     var revealSelector =
-      '.logo-marquee, #kaip .section-head, #kaip .step, .xcmp .xh, .xcmp .k-tw, #duk .faq-aside, #duk .faq, .closing, .cp .strengths li, .cp .work-band, .cp .tl-step, .cp .cta-banner, .xuc .c, .pm-row, .pm-col, section.block';
+      '.logo-marquee, #kaip .section-head, #kaip .step, .bento-card, .xcmp .xh, .xcmp .k-tw, #duk .faq-aside, #duk .faq, .closing, .cp .strengths li, .cp .work-band, .cp .tl-step, .cp .cta-banner, .xuc .c, .pm-row, .pm-col, section.block';
     var candidates = Array.prototype.slice.call(document.querySelectorAll(revealSelector));
 
     var vh = window.innerHeight || document.documentElement.clientHeight;
@@ -936,11 +937,18 @@
     resetBtn.className = 'preset-reset hidden';
     resetBtn.textContent = 'Išvalyti';
 
+    var presetIcons = {
+      'Startuolis': '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.5 1.8L4 8.8h3.7L6.5 14.2 12 7.2H8.3l1.2-5.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+      'Auganti UAB': '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.2 12.2l4-4 2.6 2.4 5-5.8M10.8 4.8h3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      'E. prekyba': '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 3.5h1.8l1.2 6h6.4l1.2-4.5H5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.2" cy="12.5" r="1" fill="currentColor"/><circle cx="11.2" cy="12.5" r="1" fill="currentColor"/></svg>'
+    };
+
     presets.forEach(function (preset) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'preset-chip';
-      btn.textContent = preset.label;
+      btn.innerHTML = (presetIcons[preset.label] || '') + '<span></span>';
+      btn.querySelector('span').textContent = preset.label;
       btn.addEventListener('click', function () {
         presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
         btn.classList.add('is-active');
@@ -987,6 +995,19 @@
         if (cb) cb.addEventListener('change', syncExtraCount);
       });
       syncExtraCount();
+    }
+
+    var formBody = document.querySelector('#formview .formbody');
+    if (formBody && !document.getElementById('deck-live-bar')) {
+      var liveBar = document.createElement('div');
+      liveBar.className = 'deck-live-bar hidden';
+      liveBar.id = 'deck-live-bar';
+      liveBar.setAttribute('aria-live', 'polite');
+      liveBar.innerHTML =
+        '<span class="deck-live-dot" aria-hidden="true"></span>' +
+        '<span class="deck-live-text" id="deck-live-text"></span>' +
+        '<a class="deck-live-jump" href="#resultview">Žiūrėti pasiūlymus ↓</a>';
+      formBody.appendChild(liveBar);
     }
   }
 
@@ -1056,8 +1077,10 @@
 
       var bestEl = null;
       var bestVal = Infinity;
+      var maxVal = -Infinity;
       var quotedCount = 0;
       var eurChanged = false;
+      var quotedPairs = [];
 
       for (var i = 0; i < articles.length; i++) {
         var art = articles[i];
@@ -1068,10 +1091,14 @@
         var eurVal = Number(strong.getAttribute('data-eur'));
         if (!isFinite(eurVal) || eurVal <= 0) continue;
         quotedCount++;
+        quotedPairs.push({ art: art, eur: eurVal });
 
         if (eurVal < bestVal) {
           bestVal = eurVal;
           bestEl = art;
+        }
+        if (eurVal > maxVal) {
+          maxVal = eurVal;
         }
 
         var key = art.getAttribute('data-provider') || String(i);
@@ -1088,6 +1115,41 @@
 
       if (bestEl) {
         bestEl.classList.add('is-best-value');
+      }
+
+      for (var j = 0; j < quotedPairs.length; j++) {
+        var qp = quotedPairs[j];
+        var priceBox = qp.art.querySelector('.price');
+        if (!priceBox) continue;
+        var meter = priceBox.querySelector('.price-meter');
+        if (!meter) {
+          meter = document.createElement('div');
+          meter.className = 'price-meter';
+          meter.setAttribute('aria-hidden', 'true');
+          meter.innerHTML = '<span class="price-meter-fill"></span>';
+          var rowQ = priceBox.querySelector('.price-row-quoted');
+          if (rowQ) {
+            rowQ.insertAdjacentElement('afterend', meter);
+          } else {
+            priceBox.appendChild(meter);
+          }
+        }
+        var mFill = meter.querySelector('.price-meter-fill');
+        if (mFill) {
+          var ratio = maxVal > bestVal ? Math.max(28, Math.round(100 - ((qp.eur - bestVal) / (maxVal - bestVal)) * 66)) : 100;
+          mFill.style.transform = 'scaleX(' + (ratio / 100).toFixed(3) + ')';
+        }
+      }
+
+      var liveBarEl = document.getElementById('deck-live-bar');
+      var liveTextEl = document.getElementById('deck-live-text');
+      if (liveBarEl && liveTextEl) {
+        if (quotedCount > 0 && isFinite(bestVal)) {
+          liveTextEl.textContent = formatLtCount(quotedCount) + ' · geriausia nuo ' + (fmt ? fmt.format(bestVal) : bestVal.toFixed(2).replace('.', ',') + ' €') + ' / mėn.';
+          liveBarEl.classList.remove('hidden');
+        } else {
+          liveBarEl.classList.add('hidden');
+        }
       }
 
       var nextPulseKey = articles.length + ':' + quotedCount;
@@ -1147,6 +1209,54 @@
     }
   }
 
+  /* 8. Sklandus garantijų skaičių skaitiklis (.bento-metric) */
+  function initMetricCountUps() {
+    var nodes = document.querySelectorAll('[data-countup]');
+    if (!nodes.length) return;
+
+    function runCount(el) {
+      var target = Number(el.getAttribute('data-countup'));
+      var suffix = el.getAttribute('data-suffix') || '';
+      if (!isFinite(target) || reduceMotion) {
+        el.textContent = String(target) + suffix;
+        return;
+      }
+      if (target === 0) {
+        el.textContent = '0' + suffix;
+        el.classList.add('is-popped');
+        return;
+      }
+      var dur = 720;
+      var t0 = performance.now ? performance.now() : Date.now();
+      function frame(now) {
+        var p = Math.min(1, Math.max(0, (now - t0) / dur));
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          el.textContent = String(target) + suffix;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(nodes, runCount);
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        runCount(entry.target);
+      });
+    }, { threshold: 0.35 });
+
+    Array.prototype.forEach.call(nodes, function (el) { io.observe(el); });
+  }
+
   function boot() {
     initCursorSkyHalo();
     initGlassHeaderAndScroll();
@@ -1155,6 +1265,7 @@
     initLiveOffersPolish();
     initMagneticButtons();
     initChoreography();
+    initMetricCountUps();
   }
 
   if (document.readyState === 'loading') {
