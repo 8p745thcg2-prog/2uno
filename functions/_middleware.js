@@ -77,6 +77,15 @@ function checkTestAccess(request, env) {
   return safeEqual(password, env.TEST_ACCESS_PASSWORD) ? null : unauthorized();
 }
 
+const DESIGN_PREVIEW_PUBLIC_PATH = /^(\/|\/(index|kaip-tai-veikia|imones|buhalteriams|privatumo-politika|slapukai|teisiniai-dokumentai)(\.html)?|\/imone\/[^/]+|\/(app|imones)\.js|\/data\/providers\.json|\/assets\/(?!admin\.js$|partneris\.js$|demo-).+|\/robots\.txt|\/sitemap\.xml|\/favicon[^/]*)$/;
+
+function isPublicDesignPreview(request, url, env) {
+  if (env.APP_ENV !== 'test') return false;
+  if (request.method !== 'GET' && request.method !== 'HEAD') return false;
+  if (!url.hostname.endsWith('.2uno.pages.dev')) return false;
+  return DESIGN_PREVIEW_PUBLIC_PATH.test(url.pathname);
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
@@ -101,7 +110,9 @@ export async function onRequest(context) {
     url.pathname === '/api/sign/signa' ||
     url.pathname === '/api/payments/paysera-webhook'
   );
-  const denied = isSystemCallback ? null : checkTestAccess(request, env);
+  const denied = (isSystemCallback || isPublicDesignPreview(request, url, env))
+    ? null
+    : checkTestAccess(request, env);
   if (denied) return denied;
 
   let response;

@@ -22,4 +22,15 @@ assert.equal((await run('https://t/functions/_lib/crypto.js', { APP_ENV: 'produc
 const err = await onRequest({ request: new Request('https://t/api/x'), env: { APP_ENV: 'production' }, next: async () => { throw new Error('boom'); } });
 assert.equal(err.status, 500);
 assert.equal(err.headers.get('Cache-Control'), 'no-store');
+const previewEnv = { APP_ENV: 'test', TEST_ACCESS_PASSWORD: 'slapt' };
+const previewHome = await run('https://dev-design.2uno.pages.dev/', previewEnv);
+assert.equal(previewHome.status, 200);
+assert.equal(previewHome.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+assert.equal((await run('https://dev-design.2uno.pages.dev/data/providers.json', previewEnv)).status, 200);
+assert.equal((await run('https://dev-design.2uno.pages.dev/imones.html', previewEnv)).status, 200);
+assert.equal((await run('https://dev-design.2uno.pages.dev/imone/kvantas', previewEnv)).status, 200);
+assert.equal((await run('https://dev-design.2uno.pages.dev/admin.html', previewEnv)).status, 401);
+assert.equal((await run('https://dev-design.2uno.pages.dev/partneris.html', previewEnv)).status, 401);
+assert.equal((await run('https://dev-design.2uno.pages.dev/api/health', previewEnv)).status, 401);
+assert.equal((await onRequest({ request: new Request('https://dev-design.2uno.pages.dev/', { method: 'POST' }), env: previewEnv, next })).status, 401);
 console.log('Visi middleware testai praėjo');

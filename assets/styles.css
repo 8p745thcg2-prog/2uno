@@ -233,7 +233,10 @@ body {
   opacity: 1;
 }
 
-body > *:not(.cursor-sky-stage) {
+body > main,
+body > .wrap-1200,
+body > .wrap,
+body > footer {
   position: relative;
   z-index: 1;
 }
@@ -260,7 +263,8 @@ button {
   cursor: pointer;
 }
 
-.hidden {
+.hidden,
+[hidden] {
   display: none !important;
 }
 
@@ -4369,6 +4373,14 @@ input.num-slider:focus-visible::-moz-range-thumb {
   place-items: center;
   padding: 20px;
   animation: fadeIn 0.18s ease-out;
+}
+
+.provider-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 .provider-modal-card {
