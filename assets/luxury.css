@@ -23,9 +23,11 @@
   --lx-teal-100: rgba(39, 184, 182, 0.14);
   --lx-teal-50: rgba(39, 184, 182, 0.08);
 
-  --lx-amber-700: #b45309;
-  --lx-amber-500: #d97706;
-  --lx-amber-soft: #fff6e8;
+  --lx-iris-700: #4d5cb0;
+  --lx-iris-500: #7c8ae6;
+  --lx-iris-soft: #f2f4fc;
+  --lx-emerald-700: #0c6e58;
+  --lx-emerald-soft: #effaf6;
 
   --lx-white: #ffffff;
   --lx-canvas: #fcfcfb;
@@ -152,7 +154,7 @@ body {
   color: var(--lx-ink);
   background:
     radial-gradient(54% 38% at 10% 0%, rgba(39, 184, 182, 0.16) 0%, transparent 66%),
-    radial-gradient(50% 36% at 88% 2%, rgba(246, 188, 118, 0.20) 0%, transparent 64%),
+    radial-gradient(50% 36% at 88% 2%, rgba(124, 138, 230, 0.18) 0%, transparent 64%),
     radial-gradient(46% 36% at 52% 16%, rgba(142, 158, 232, 0.11) 0%, transparent 70%),
     linear-gradient(180deg, #ffffff 0%, #fcfcfb 52%, #f9fafb 100%);
 }
@@ -182,7 +184,7 @@ body::after {
   height: 680px;
   top: -120px;
   right: -180px;
-  background: radial-gradient(circle, rgba(245, 182, 108, 0.22) 0%, rgba(152, 162, 232, 0.11) 44%, transparent 70%);
+  background: radial-gradient(circle, rgba(124, 138, 230, 0.20) 0%, rgba(36, 190, 152, 0.11) 46%, transparent 70%);
   animation: lxAuroraB 17s ease-in-out infinite alternate;
 }
 
@@ -205,7 +207,7 @@ body::after {
   height: 540px;
   background:
     radial-gradient(48% 54% at 20% 10%, rgba(39, 184, 182, 0.16) 0%, transparent 68%),
-    radial-gradient(46% 52% at 80% 10%, rgba(246, 188, 118, 0.16) 0%, transparent 68%);
+    radial-gradient(46% 52% at 80% 10%, rgba(124, 138, 230, 0.15) 0%, transparent 68%);
 }
 
 /* Signature Glowing Cursor Halo across ALL 13 pages */
@@ -217,7 +219,7 @@ body::after {
   background: radial-gradient(
     circle,
     rgba(39, 196, 192, 0.24) 0%,
-    rgba(246, 188, 118, 0.10) 32%,
+    rgba(36, 190, 152, 0.11) 32%,
     rgba(130, 148, 224, 0.06) 56%,
     transparent 72%
   );
@@ -399,7 +401,7 @@ header .navcta:hover {
 
 .intro-copy h1 em {
   font-style: normal;
-  background: linear-gradient(108deg, #0d7478 0%, #22b2af 40%, #d47f2a 76%, #0d7478 100%);
+  background: linear-gradient(108deg, #0d7478 0%, #22b2af 42%, #5969c4 78%, #0d7478 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -526,7 +528,7 @@ header .navcta:hover {
   overflow: hidden;
   border-radius: 26px;
   background:
-    radial-gradient(65% 42% at 96% 2%, rgba(246, 188, 118, 0.14) 0%, transparent 66%),
+    radial-gradient(65% 42% at 96% 2%, rgba(124, 138, 230, 0.14) 0%, transparent 66%),
     radial-gradient(65% 48% at 4% 96%, rgba(39, 184, 182, 0.11) 0%, transparent 64%),
     linear-gradient(170deg, #f7f7f5 0%, #f2f4f5 100%);
   backdrop-filter: var(--lx-blur);
@@ -544,7 +546,7 @@ header .navcta:hover {
   display: block;
   height: 4px;
   width: 100%;
-  background: linear-gradient(90deg, #16989b 0%, #2fc4be 38%, #eab06a 72%, #8b99e6 100%);
+  background: linear-gradient(90deg, #138a8f 0%, #2bc2be 36%, #2ab592 66%, #7485e0 100%);
   background-size: 220% 100%;
   animation: lxBarSheen 7s ease-in-out infinite alternate;
 }
@@ -1001,9 +1003,9 @@ header .navcta:hover {
   padding: 72px clamp(20px, 3.5vw, 44px) 64px;
   border-radius: 34px;
   background:
-    radial-gradient(50% 60% at 10% 10%, rgba(246, 188, 118, 0.14) 0%, transparent 65%),
+    radial-gradient(50% 60% at 10% 10%, rgba(124, 138, 230, 0.14) 0%, transparent 65%),
     radial-gradient(48% 58% at 92% 88%, rgba(39, 184, 182, 0.12) 0%, transparent 65%),
-    #f6f5f1;
+    #f4f6f8;
   border: 1px solid rgba(18, 32, 41, 0.06);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   clip-path: none;
@@ -1312,20 +1314,20 @@ header .navcta:hover {
 
 .lx-step-card:nth-child(2) .lx-scene {
   background:
-    radial-gradient(80% 90% at 90% 10%, rgba(245, 178, 86, 0.22) 0%, transparent 65%),
-    radial-gradient(75% 85% at 10% 90%, rgba(217, 119, 6, 0.08) 0%, transparent 65%),
-    #fffaf2;
-  border-color: rgba(217, 119, 6, 0.16);
+    radial-gradient(80% 90% at 90% 10%, rgba(124, 138, 230, 0.22) 0%, transparent 65%),
+    radial-gradient(75% 85% at 10% 90%, rgba(89, 105, 196, 0.09) 0%, transparent 65%),
+    #f4f6fd;
+  border-color: rgba(89, 105, 196, 0.18);
 }
 
 .lx-step-card:nth-child(2) .lx-step-badge {
-  background: rgba(245, 178, 86, 0.22);
-  color: #9a4a07;
+  background: rgba(124, 138, 230, 0.18);
+  color: #3f4ea1;
 }
 
 .lx-step-card:nth-child(2) .lx-s2-badge {
-  background: rgba(245, 178, 86, 0.22);
-  color: #9a4a07;
+  background: rgba(124, 138, 230, 0.18);
+  color: #3f4ea1;
 }
 
 .lx-step-card:nth-child(3) .lx-scene {
@@ -1430,7 +1432,7 @@ header .navcta:hover {
   padding: 40px 38px;
   background:
     radial-gradient(64% 72% at 92% 8%, rgba(39, 196, 192, 0.34) 0%, transparent 62%),
-    radial-gradient(56% 64% at 6% 96%, rgba(240, 174, 92, 0.24) 0%, transparent 64%),
+    radial-gradient(56% 64% at 6% 96%, rgba(124, 138, 230, 0.28) 0%, transparent 64%),
     linear-gradient(148deg, #101c23 0%, #172731 58%, #102a2e 100%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
@@ -1441,20 +1443,24 @@ header .navcta:hover {
 
 .lx-bento-right .lx-bento-tile:first-child {
   background:
-    radial-gradient(75% 85% at 94% 6%, rgba(245, 178, 86, 0.28) 0%, transparent 65%),
-    linear-gradient(150deg, #fffaf2 0%, #fbf0dc 100%);
-  border: 1px solid rgba(217, 119, 6, 0.20);
+    radial-gradient(75% 85% at 94% 6%, rgba(36, 190, 152, 0.24) 0%, transparent 65%),
+    linear-gradient(150deg, #f2fbf7 0%, #dff3eb 100%);
+  border: 1px solid rgba(16, 150, 118, 0.22);
 }
 
 .lx-bento-right .lx-bento-tile:first-child .lx-bento-metric {
-  color: #b45309;
+  color: #0c6e58;
+}
+
+.lx-bento-right .lx-bento-tile:last-child .lx-bento-metric {
+  color: #3f4ea1;
 }
 
 .lx-bento-right .lx-bento-tile:last-child {
   background:
-    radial-gradient(75% 85% at 94% 6%, rgba(39, 190, 188, 0.24) 0%, transparent 65%),
-    linear-gradient(150deg, #f2fbfb 0%, #e1f3f4 100%);
-  border: 1px solid rgba(20, 127, 132, 0.20);
+    radial-gradient(75% 85% at 94% 6%, rgba(124, 138, 230, 0.24) 0%, transparent 65%),
+    linear-gradient(150deg, #f4f6fd 0%, #e5eafb 100%);
+  border: 1px solid rgba(95, 112, 196, 0.22);
 }
 
 .lx-bento-kicker {
@@ -1581,7 +1587,7 @@ header .navcta:hover {
   border-radius: 30px;
   background:
     radial-gradient(58% 88% at 92% 16%, rgba(39, 196, 192, 0.34) 0%, transparent 60%),
-    radial-gradient(48% 82% at 6% 92%, rgba(240, 174, 92, 0.24) 0%, transparent 64%),
+    radial-gradient(48% 82% at 6% 92%, rgba(124, 138, 230, 0.26) 0%, transparent 64%),
     linear-gradient(142deg, #101c23 0%, #172731 58%, #102a2e 100%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
@@ -1629,7 +1635,7 @@ header .navcta:hover {
   border-radius: 28px;
   padding: 42px 46px;
   background:
-    radial-gradient(48% 82% at 92% 16%, rgba(246, 188, 118, 0.18) 0%, transparent 66%),
+    radial-gradient(48% 82% at 92% 16%, rgba(124, 138, 230, 0.17) 0%, transparent 66%),
     radial-gradient(45% 80% at 12% 86%, rgba(39, 184, 182, 0.14) 0%, transparent 68%),
     var(--lx-glass);
   backdrop-filter: var(--lx-blur);
@@ -1664,7 +1670,7 @@ header .navcta:hover {
   border-radius: 28px;
   background:
     radial-gradient(58% 88% at 92% 16%, rgba(39, 196, 192, 0.32) 0%, transparent 60%),
-    radial-gradient(48% 82% at 6% 92%, rgba(240, 174, 92, 0.22) 0%, transparent 64%),
+    radial-gradient(48% 82% at 6% 92%, rgba(124, 138, 230, 0.24) 0%, transparent 64%),
     linear-gradient(142deg, #101c23 0%, #172731 58%, #102a2e 100%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
@@ -1812,7 +1818,7 @@ header .navcta:hover {
 .authstory {
   background:
     radial-gradient(64% 78% at 90% 12%, rgba(39, 196, 192, 0.30) 0%, transparent 62%),
-    radial-gradient(56% 68% at 8% 92%, rgba(240, 174, 92, 0.20) 0%, transparent 64%),
+    radial-gradient(56% 68% at 8% 92%, rgba(124, 138, 230, 0.22) 0%, transparent 64%),
     linear-gradient(148deg, #101c23 0%, #172731 58%, #102a2e 100%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #f4f8f9;

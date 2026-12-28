@@ -93,7 +93,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:url" content="${url}">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
-<link rel="stylesheet" href="/assets/luxury.css?v=8">
+<link rel="stylesheet" href="/assets/luxury.css?v=9">
 </head>
 <body>
 <header>
