@@ -80,7 +80,7 @@ function renderPage(p, baseUrl) {
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#1A0B2E">
+<meta name="theme-color" content="#0B1528">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} – ${esc(p.tag)} | 2UNO</title>
 <meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Susipažinkite su įmonės stipriosiomis pusėmis, darbo tvarka ir apskaitos programomis 2UNO platformoje.">
@@ -96,9 +96,9 @@ function renderPage(p, baseUrl) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
-<link rel="stylesheet" href="/assets/make-theme.css?v=5">
+<link rel="stylesheet" href="/assets/make-theme.css?v=7">
 </head>
-<body>
+<body class="has-cosmic-hero">
 <header>
   <a class="logo brand-logo" href="/index.html" aria-label="2UNO pradžia"><img src="/assets/2uno-logo.png" alt="2UNO.lt"></a>
   <nav>
@@ -120,6 +120,8 @@ function renderPage(p, baseUrl) {
 </header>
 
 <main class="cp">
+  <div class="mk-cp-hero">
+  <div class="mk-inner">
   <a class="back" href="/imones.html">← Visos buhalterinės įmonės</a>
 
   <section class="hero">
@@ -147,7 +149,11 @@ function renderPage(p, baseUrl) {
       </aside>
     </div>
   </section>
+  </div>
+  </div>
 
+  <div class="mk-band mk-band-white mk-cp-band">
+  <div class="mk-inner">
   <section class="strengths-sec">
     <div>
       <h2>Kuo išsiskiria ši įmonė</h2>
@@ -155,7 +161,11 @@ function renderPage(p, baseUrl) {
     </div>
     <ul class="strengths">${strengthsHtml}</ul>
   </section>
+  </div>
+  </div>
 
+  <div class="mk-band mk-band-soft mk-cp-band">
+  <div class="mk-inner">
   <section class="work-band">
     <div class="work-head">
       <h2>Kaip vyksta bendradarbiavimas</h2>
@@ -196,7 +206,11 @@ function renderPage(p, baseUrl) {
       </div>`}
     </div>
   </section>
+  </div>
+  </div>
 
+  <div class="mk-band mk-band-white mk-cp-band">
+  <div class="mk-inner">
   <section class="flow-sec">
     <div class="flow-head">
       <h2>Trys žingsniai iki sutarties</h2>
@@ -224,8 +238,11 @@ function renderPage(p, baseUrl) {
       <div><span class="ti" aria-hidden="true">${ICON.doc}</span><span>Sutartis pasirašoma kvalifikuotu el. parašu</span></div>
     </div>
   </section>
+  </div>
+  </div>
 
-  <section class="cta-banner">
+  <div class="mk-closing-band">
+  <section class="closing cta-banner">
     <div class="cta-copy">
       <h2>Sužinokite, ar ${esc(p.name)} tinka jūsų verslui</h2>
       <p>Užpildykite vieną trumpą klausimyną – iškart matysite šios ir kitų jūsų veiklai tinkamų buhalterinių įmonių pasiūlymus.</p>
@@ -236,6 +253,7 @@ function renderPage(p, baseUrl) {
       <a class="cta-secondary" href="/imones.html">Peržiūrėti kitas įmones →</a>
     </div>
   </section>
+  </div>
 </main>
 
 <footer class="site-footer">
