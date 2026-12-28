@@ -252,8 +252,8 @@
   }
 
   /* 3. Kešuotas artumo prizminis stiklo briaunos švytėjimas + subtilus 3D pasvirimas */
-  var REACTIVE_SELECTOR = '#formview, .bento-card, .provider, .company.ic, .step, .faq-contact-card, .closing, .xuc .c';
-  var TILT_SELECTOR = '.provider, .company.ic, .step, .xuc .c';
+  var REACTIVE_SELECTOR = '#formview, .provider, .company.ic, .faq-contact-card';
+  var TILT_SELECTOR = '.provider, .company.ic';
 
   function initProximityGlassAndTilt() {
     var items = [];
@@ -628,13 +628,13 @@
 
     if (!('IntersectionObserver' in window)) return;
     var revealSelector =
-      '.logo-marquee, #kaip .section-head, #kaip .step, .bento-card, .xcmp .xh, .xcmp .k-tw, #duk .faq-aside, #duk .faq, .closing, .cp .strengths li, .cp .work-band, .cp .tl-step, .cp .cta-banner, .xuc .c, .pm-row, .pm-col, section.block';
+      '.logo-marquee, #kaip .section-head, #kaip .step, .page-how .step, .page-how .steps-actions, .bento-card, .xcmp .xh, .xcmp .k-tw, #duk .faq-aside, #duk .faq, .closing, .companies .company.ic, .cp .strengths li, .cp .work-band, .cp .tl-step, .cp .cta-banner, .xuc .xh, .xuc .c, .pm-left, .pm-head, .pm-row, .pm-col, section.block, .authshell';
     var candidates = Array.prototype.slice.call(document.querySelectorAll(revealSelector));
 
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var belowFold = [];
     candidates.forEach(function (el) {
-      if (el.getBoundingClientRect().top < vh * 0.94) return;
+      if (el.getBoundingClientRect().top < vh * 0.96) return;
       el.classList.add('reveal');
       belowFold.push(el);
     });
@@ -646,19 +646,19 @@
           if (!entry.isIntersecting) return;
           io.unobserve(entry.target);
           var target = entry.target;
-          var delay = Math.min(step++, 4) * 70;
+          var delay = Math.min(step++, 4) * 65;
           target.style.transitionDelay = delay ? delay + 'ms' : '';
           target.classList.add('is-visible');
           setTimeout(function () {
             target.style.transitionDelay = '';
           }, 920 + delay);
         });
-      }, { threshold: 0.05, rootMargin: '0px 0px 32px 0px' });
+      }, { threshold: 0.04, rootMargin: '0px 0px -12px 0px' });
 
       belowFold.forEach(function (el) { io.observe(el); });
     }
 
-    var stepsWrap = document.querySelector('#kaip .steps');
+    var stepsWrap = document.querySelector('#kaip .steps, .page-how .steps');
     if (stepsWrap) {
       if (stepsWrap.getBoundingClientRect().top < vh * 0.92) {
         stepsWrap.classList.add('is-inview');
@@ -667,7 +667,7 @@
           if (!entries[0].isIntersecting) return;
           stepsWrap.classList.add('is-inview');
           stepsIo.disconnect();
-        }, { threshold: 0.15 });
+        }, { threshold: 0.12 });
         stepsIo.observe(stepsWrap);
       }
     }
@@ -1047,117 +1047,11 @@
     enhanceNumberStepper('employees', 1, 30);
 
     var progress = document.querySelector('#formview .calc-progress');
-    if (!progress || document.querySelector('#formview .quick-presets')) return;
-
-    var presetKeys = [
-      'situation', 'type', 'vat', 'industry', 'members', 'member-payments',
-      'purchases', 'sales', 'bank', 'employees', 'bank-format', 'service-start'
-    ];
-
-    var presets = [
-      {
-        label: 'Startuolis',
-        values: {
-          situation: 'new',
-          type: 'MB',
-          vat: 'Ne',
-          industry: 'Paslaugos',
-          members: '1',
-          'member-payments': 'no',
-          purchases: '10',
-          sales: '5',
-          bank: '20',
-          employees: '0',
-          'bank-format': 'import',
-          'service-start': nextMonthFirstISO()
-        }
-      },
-      {
-        label: 'Auganti UAB',
-        values: {
-          situation: 'transfer',
-          type: 'UAB',
-          vat: 'Taip',
-          industry: 'Paslaugos',
-          purchases: '35',
-          sales: '20',
-          bank: '60',
-          employees: '4',
-          'bank-format': 'import',
-          'service-start': nextMonthFirstISO()
-        }
-      },
-      {
-        label: 'E. prekyba',
-        values: {
-          situation: 'transfer',
-          type: 'UAB',
-          vat: 'Taip',
-          industry: 'Elektroninė prekyba',
-          purchases: '60',
-          sales: '120',
-          bank: '180',
-          employees: '3',
-          'bank-format': 'import',
-          'service-start': nextMonthFirstISO()
-        }
-      }
-    ];
-
-    var bar = document.createElement('div');
-    bar.className = 'quick-presets';
-    bar.setAttribute('aria-label', 'Greitas verslo profilio užpildymas');
-
-    var lbl = document.createElement('span');
-    lbl.className = 'quick-presets-label';
-    lbl.textContent = 'Greitas užpildymas:';
-    bar.appendChild(lbl);
-
-    var presetBtns = [];
-    var resetBtn = document.createElement('button');
-    resetBtn.type = 'button';
-    resetBtn.className = 'preset-reset hidden';
-    resetBtn.textContent = 'Išvalyti';
-
-    var presetIcons = {
-      'Startuolis': '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.5 1.8L4 8.8h3.7L6.5 14.2 12 7.2H8.3l1.2-5.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
-      'Auganti UAB': '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.2 12.2l4-4 2.6 2.4 5-5.8M10.8 4.8h3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      'E. prekyba': '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 3.5h1.8l1.2 6h6.4l1.2-4.5H5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.2" cy="12.5" r="1" fill="currentColor"/><circle cx="11.2" cy="12.5" r="1" fill="currentColor"/></svg>'
-    };
-
-    presets.forEach(function (preset) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'preset-chip';
-      btn.innerHTML = (presetIcons[preset.label] || '') + '<span></span>';
-      btn.querySelector('span').textContent = preset.label;
-      btn.addEventListener('click', function () {
-        presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        resetBtn.classList.remove('hidden');
-        presetKeys.forEach(function (key) {
-          if (Object.prototype.hasOwnProperty.call(preset.values, key)) {
-            fireField(document.getElementById(key), preset.values[key]);
-          }
-        });
-      });
-      bar.appendChild(btn);
-      presetBtns.push(btn);
-    });
-
-    resetBtn.addEventListener('click', function () {
-      window.location.reload();
-    });
-
-    bar.appendChild(resetBtn);
-    if (progress.parentNode && !document.querySelector('#formview .deck-topbar')) {
+    if (progress && progress.parentNode && !document.querySelector('#formview .deck-topbar')) {
       var topbar = document.createElement('div');
       topbar.className = 'deck-topbar';
       progress.parentNode.insertBefore(topbar, progress);
       topbar.appendChild(progress);
-      topbar.appendChild(bar);
-    } else {
-      progress.insertAdjacentElement('afterend', bar);
     }
 
     var drawerCount = document.getElementById('extra-drawer-count');
@@ -1470,8 +1364,8 @@
   /* 9. 120 FPS slinkimu valdomos (scroll-scrubbed) transformacijos */
   function initScrollScrub() {
     if (reduceMotion) return;
-    var hero = document.querySelector('.intro-stage');
-    var stepsEl = document.querySelector('#kaip .steps');
+    var hero = document.querySelector('.intro-stage, .page-hero');
+    var stepsEl = document.querySelector('#kaip .steps, .page-how .steps');
     var bentoEl = document.querySelector('.bento-band');
     if (!hero && !stepsEl && !bentoEl) return;
 
