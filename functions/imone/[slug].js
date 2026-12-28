@@ -96,7 +96,7 @@ function renderPage(p, baseUrl) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
-<link rel="stylesheet" href="/assets/make-theme.css?v=13">
+<link rel="stylesheet" href="/assets/make-theme.css?v=15">
 </head>
 <body class="has-cosmic-hero">
 <header>

@@ -9,7 +9,7 @@
    ========================================================================== */
 
 :root {
-  /* Core Deep Blue Palette */
+  /* Core Deep Logo Petrol Palette (B) */
   --mk-white: #ffffff;
   --mk-soft: #f2f7f7;
   --mk-soft-2: #e5eff0;
@@ -39,13 +39,11 @@
   --mk-grad-primary-hover: linear-gradient(135deg, #0e6c75 0%, #188e99 100%);
   --mk-grad-flow: linear-gradient(90deg, rgba(255, 255, 255, 0.16), #5ac2c4, #0b5b63, rgba(255, 255, 255, 0.16));
   --mk-grad-cosmic:
-    radial-gradient(56% 78% at 86% 18%, rgba(90, 194, 196, 0.24) 0%, transparent 62%),
-    radial-gradient(48% 66% at 14% 92%, rgba(11, 91, 99, 0.36) 0%, transparent 64%),
+    radial-gradient(50% 90% at 88% 20%, rgba(90, 194, 196, 0.16) 0%, transparent 65%),
     linear-gradient(135deg, #051b20 0%, #092c33 100%);
   --mk-grad-cosmic-deep:
-    radial-gradient(62% 84% at 92% 10%, rgba(90, 194, 196, 0.22) 0%, transparent 60%),
-    radial-gradient(46% 64% at 8% 90%, rgba(19, 121, 130, 0.18) 0%, transparent 64%),
-    linear-gradient(148deg, #051b20 0%, #08272e 55%, #0d3a43 100%);
+    radial-gradient(54% 80% at 90% 14%, rgba(90, 194, 196, 0.14) 0%, transparent 62%),
+    linear-gradient(148deg, #051b20 0%, #072228 58%, #092c33 100%);
 
   /* Elevation */
   --mk-shadow-xs: 0 2px 10px -4px rgba(11, 30, 34, 0.08);
@@ -179,16 +177,15 @@ body::before,
   position: absolute;
   top: 0;
   left: 0;
-  width: 520px;
-  height: 520px;
-  margin-left: -260px;
-  margin-top: -260px;
+  width: 440px;
+  height: 440px;
+  margin-left: -220px;
+  margin-top: -220px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(90, 194, 196, 0.17) 0%,
-    rgba(19, 121, 130, 0.09) 38%,
-    rgba(11, 91, 99, 0.03) 56%,
+    rgba(90, 194, 196, 0.11) 0%,
+    rgba(19, 121, 130, 0.05) 42%,
     transparent 70%
   );
   opacity: 0;
@@ -209,14 +206,14 @@ footer,
   z-index: 1;
 }
 
-/* Full-bleed bands spanning edge to edge — gently translucent so scroll aurora breathes through */
+/* Full-bleed bands spanning edge to edge — crisp white/mineral pearl with subtle aurora breathing through */
 .mk-band {
   width: 100%;
   position: relative;
 }
 
-.mk-band-white { background: rgba(255, 255, 255, 0.72); }
-.mk-band-soft { background: rgba(242, 247, 247, 0.66); }
+.mk-band-white { background: rgba(255, 255, 255, 0.90); }
+.mk-band-soft { background: rgba(242, 247, 247, 0.88); }
 .mk-band-cosmic {
   background: var(--mk-grad-cosmic-deep);
   color: #f1f7f7;
@@ -529,7 +526,7 @@ header.is-scrolled {
 
 .mk-hero-copy h1 em {
   font-style: normal;
-  background: linear-gradient(110deg, #dff2f2 0%, #76d0d2 48%, #5ac2c4 100%);
+  background: linear-gradient(110deg, #dcf4f5 0%, #6bc8cb 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2347,7 +2344,7 @@ dialog {
   height: 58vw;
   max-width: 780px;
   max-height: 780px;
-  background: radial-gradient(circle, rgba(11, 91, 99, 0.19) 0%, rgba(11, 91, 99, 0.06) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(11, 91, 99, 0.09) 0%, rgba(11, 91, 99, 0.03) 45%, transparent 72%);
 }
 
 .mk-orb.is-orchid {
@@ -2355,7 +2352,7 @@ dialog {
   height: 52vw;
   max-width: 680px;
   max-height: 680px;
-  background: radial-gradient(circle, rgba(19, 121, 130, 0.16) 0%, rgba(19, 121, 130, 0.05) 48%, transparent 72%);
+  background: radial-gradient(circle, rgba(19, 121, 130, 0.07) 0%, rgba(19, 121, 130, 0.02) 48%, transparent 72%);
 }
 
 .mk-orb.is-glow {
@@ -2363,10 +2360,10 @@ dialog {
   height: 44vw;
   max-width: 560px;
   max-height: 560px;
-  background: radial-gradient(circle, rgba(90, 194, 196, 0.15) 0%, rgba(90, 194, 196, 0.04) 48%, transparent 72%);
+  background: radial-gradient(circle, rgba(90, 194, 196, 0.08) 0%, rgba(90, 194, 196, 0.02) 48%, transparent 72%);
 }
 
-/* Make cosmic bands slightly transparent over the gliding scroll aurora */
+/* Subtle scroll-reactive sheen over dark hero without washing out #051B20 → #092C33 */
 .mk-hero-band::after {
   content: "";
   position: absolute;
@@ -2374,7 +2371,7 @@ dialog {
   pointer-events: none;
   background: radial-gradient(
     45% 65% at calc(18% + var(--scroll-progress, 0) * 140%) calc(30% + var(--scroll-progress, 0) * 80%),
-    rgba(90, 194, 196, 0.22) 0%,
+    rgba(90, 194, 196, 0.08) 0%,
     transparent 65%
   );
   transition: background 0.12s linear;
@@ -4305,15 +4302,17 @@ button.light:hover:not(:disabled),
 }
 .provider:not(.has-quote) .provider-more-btn:hover,
 .provider:not(.has-quote) .provider-more-btn:focus-visible {
-  background-color: #0b5b63 !important;
-  background-image: linear-gradient(135deg, #0b5b63 0%, #137982 100%) !important;
+  background: #0b5b63 !important;
   color: #ffffff !important;
   border-color: #0b5b63 !important;
   box-shadow: var(--mk-shadow-btn) !important;
   opacity: 1 !important;
+  transition: none !important;
 }
-.provider:not(.has-quote) .provider-more-btn:hover .provider-more-plus {
+.provider:not(.has-quote) .provider-more-btn:hover .provider-more-plus,
+.provider:not(.has-quote) .provider-more-btn:focus-visible .provider-more-plus {
   color: #ffffff !important;
+  transition: none !important;
 }
 .provider.has-quote .provider-more-btn {
   background: transparent !important;
