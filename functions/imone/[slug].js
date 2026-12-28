@@ -93,7 +93,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:url" content="${url}">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
-<link rel="stylesheet" href="/assets/luxury.css?v=6">
+<link rel="stylesheet" href="/assets/luxury.css?v=7">
 </head>
 <body>
 <header>
@@ -126,7 +126,6 @@ function renderPage(p, baseUrl) {
           ${p.logo ? `<img class="brand-logo-img" src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<div class="mono" aria-hidden="true">${esc(p.mark)}</div>`}
           <span class="verified-mark">${ICON.shield} Patikrintas 2UNO partneris</span>
         </div>
-        <div class="hero-kicker">${esc(p.tag)}</div>
         <h1>${esc(p.name)}</h1>
         <p class="lead">${esc(p.summary || p.desc)}</p>
         <div class="proof-bar" aria-label="Patikimumo rodikliai">
@@ -149,7 +148,6 @@ function renderPage(p, baseUrl) {
 
   <section class="strengths-sec">
     <div>
-      <div class="eyebrow">Stipriosios pusės</div>
       <h2>Kuo išsiskiria ši įmonė</h2>
       <p class="sec-sub">Pagrindinės priežastys, kodėl verslai renkasi šią apskaitos komandą kasdieniam darbui ir augimui.</p>
     </div>
@@ -158,7 +156,6 @@ function renderPage(p, baseUrl) {
 
   <section class="work-band">
     <div class="work-head">
-      <div class="eyebrow">Darbo tvarka</div>
       <h2>Kaip vyksta bendradarbiavimas</h2>
     </div>
     <div class="how">
@@ -200,7 +197,6 @@ function renderPage(p, baseUrl) {
 
   <section class="flow-sec">
     <div class="flow-head">
-      <div class="eyebrow">Kaip pradėti</div>
       <h2>Trys žingsniai iki sutarties</h2>
     </div>
     <div class="timeline">
@@ -229,7 +225,6 @@ function renderPage(p, baseUrl) {
 
   <section class="cta-banner">
     <div class="cta-copy">
-      <div class="eyebrow">Klausimynas verslui</div>
       <h2>Sužinokite, ar ${esc(p.name)} tinka jūsų verslui</h2>
       <p>Užpildykite vieną trumpą klausimyną – iškart matysite šios ir kitų jūsų veiklai tinkamų buhalterinių įmonių pasiūlymus.</p>
       <p class="fine">Galutines bendradarbiavimo sąlygas patvirtina pati įmonė sutarties peržiūros etape.</p>
