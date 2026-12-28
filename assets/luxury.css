@@ -323,7 +323,7 @@ header .navcta:hover {
 }
 
 /* --------------------------------------------------------------------------
-   4. Compact 2-Column Live Calculator + 3 Full Crisp Glass Cards
+   4. Standout Deep-Blue Calculator Panel + 3 Airy White Glass Cards
    -------------------------------------------------------------------------- */
 .workspace {
   gap: 18px 24px;
@@ -332,22 +332,30 @@ header .navcta:hover {
 
 @media (min-width: 1120px) {
   .workspace {
-    grid-template-columns: 420px minmax(0, 1fr);
+    grid-template-columns: 432px minmax(0, 1fr);
+    align-items: start;
   }
 
   #formview fieldset:first-of-type > .fields:first-of-type {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 12px;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 12px 14px;
+    align-items: end;
+  }
+
+  #formview fieldset:first-of-type > .fields:first-of-type > .field:has(#vat),
+  #formview fieldset:first-of-type > .fields:first-of-type > .field:has(#industry) {
+    grid-column: span 1 !important;
   }
 
   #formview fieldset:nth-of-type(2) > .fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 12px 14px;
+    align-items: end;
   }
 
-  #formview .field:has(#bank-format),
-  #formview .field:has(#service-start) {
-    grid-column: span 1;
+  #formview fieldset:nth-of-type(2) > .fields > .field:has(#bank-format),
+  #service-start-fields {
+    grid-column: span 1 !important;
   }
 }
 
@@ -369,18 +377,22 @@ header .navcta:hover {
   box-shadow: 0 4px 12px -6px rgba(8, 31, 92, 0.12);
 }
 
-/* Form panel: crisp luminous white glass + compact height */
+/* STANDOUT FORM PANEL — Deep Royal Blue Executive Anchor on White Canvas */
 #formview {
-  border-radius: 24px;
-  background: var(--lx-glass);
-  backdrop-filter: var(--lx-blur);
-  -webkit-backdrop-filter: var(--lx-blur);
-  border: 1px solid rgba(8, 31, 92, 0.10);
-  box-shadow: var(--lx-shadow);
+  border-radius: 26px;
+  background:
+    radial-gradient(68% 48% at 92% 4%, rgba(48, 176, 176, 0.28) 0%, transparent 66%),
+    linear-gradient(160deg, #07194b 0%, #0b2569 58%, #0d3a7a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 28px 56px -22px rgba(6, 22, 66, 0.44),
+    0 8px 20px -10px rgba(6, 22, 66, 0.20);
+  color: #f2f7ff;
 }
 
 #formview .formbody {
-  padding: 18px 18px 16px;
+  padding: 20px 20px 18px;
 }
 
 #formview .deck-beam-layer::before,
@@ -388,50 +400,177 @@ header .navcta:hover {
   display: none !important;
 }
 
+#formview .calc-progress-top,
+#formview #calc-progress-label {
+  color: rgba(232, 242, 255, 0.90);
+}
+
+#formview .calc-progress-pct {
+  color: #7ee3df;
+  font-weight: 700;
+}
+
+#formview .calc-progress-bar {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+#formview .calc-progress-fill {
+  background: linear-gradient(90deg, #30b0b0 0%, #86efec 100%);
+}
+
+#formview fieldset.question-section {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+#formview legend {
+  color: #7ee3df;
+  letter-spacing: 0.08em;
+}
+
+#formview .field label,
+#formview .toggle-field > label:first-child {
+  color: rgba(240, 246, 255, 0.94) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+#formview fieldset:nth-of-type(2) > .fields .field label {
+  min-height: 2.6em;
+  display: flex;
+  align-items: flex-end;
+  padding-right: 2px;
+}
+
 #formview .field input,
 #formview .field select,
-.num-stepper {
+#formview .fx-select-trigger,
+#formview .num-stepper {
   background: #ffffff;
-  border: 1px solid rgba(8, 31, 92, 0.13);
+  color: #0a1938;
+  border: 1px solid rgba(255, 255, 255, 0.92);
   border-radius: 12px;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 4px 12px -6px rgba(2, 10, 34, 0.35);
+}
+
+#formview .field input::placeholder {
+  color: #6f809b;
 }
 
 #formview .field input:focus,
-#formview .field select:focus {
-  border-color: var(--lx-teal-700);
-  box-shadow: 0 0 0 3.5px rgba(48, 176, 176, 0.18);
+#formview .field select:focus,
+#formview .fx-select-trigger:focus {
+  border-color: #66d9d6;
+  box-shadow: 0 0 0 3.5px rgba(48, 176, 176, 0.34);
 }
 
-.num-stepper {
-  height: 38px;
+#formview .num-stepper {
+  height: 40px;
 }
 
-.calc-progress-bar {
-  background: rgba(8, 31, 92, 0.08);
+#formview .num-stepper button {
+  color: #0b2569;
+  background: transparent;
 }
 
-.calc-progress-fill {
-  background: linear-gradient(90deg, #0b2569 0%, #0d8c90 55%, #30b0b0 100%);
+#formview .num-stepper button:hover {
+  background: rgba(11, 37, 105, 0.08);
 }
 
-.seg-pill.is-active,
-.seg-group .seg-pill[aria-pressed="true"] {
-  background: var(--lx-navy-900);
-  color: #ffffff;
-  border-color: var(--lx-navy-900);
+#formview .seg-group,
+#formview .seg-group.seg-track {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 3px;
+  border-radius: 12px;
 }
 
-.extra-drawer {
-  background: rgba(243, 248, 251, 0.80);
-  border: 1px solid rgba(8, 31, 92, 0.08);
+#formview .seg-pill,
+#formview .seg-group .seg-pill,
+#formview .seg-group.seg-track .seg-pill {
+  color: rgba(235, 244, 255, 0.90) !important;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+}
+
+#formview .seg-pill:hover,
+#formview .seg-group .seg-pill:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#formview .seg-pill.is-active,
+#formview .seg-group .seg-pill[aria-pressed="true"],
+#formview .seg-group.seg-track .seg-pill.is-active {
+  background: #30b0b0 !important;
+  color: #041c24 !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px -4px rgba(48, 176, 176, 0.55);
+}
+
+#formview .extra-drawer,
+#formview .extra-drawer[open] {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 14px;
 }
 
-/* 3 Full Partner Cards — crisp glass, ZERO thick colored top stripes */
+#formview .extra-drawer-toggle,
+#formview .extra-drawer[open] > .extra-drawer-toggle,
+#formview .extra-drawer-toggle:hover {
+  background: transparent !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+#formview .extra-drawer-title {
+  color: #ffffff !important;
+}
+
+#formview .extra-drawer-title small,
+#formview .extra-drawer-meta {
+  color: rgba(214, 230, 255, 0.84) !important;
+}
+
+#formview .extra-drawer-toggle::after {
+  color: #7ee3df !important;
+}
+
+#formview .extra-drawer-grid {
+  background: transparent !important;
+}
+
+#formview .date-toggle {
+  color: #0b2569;
+}
+
+#formview .fields-note.quote-note {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(126, 227, 223, 0.30);
+  color: rgba(232, 242, 255, 0.90);
+}
+
+.provider .price-row-quoted {
+  gap: 8px;
+}
+
+.provider .annual-price {
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.provider .annual-price strong {
+  text-align: right;
+}
+
+/* 3 Full Partner Cards — Crisp Airy White Glass, Zero Text Walls */
 .provider {
   border-radius: 24px;
   padding: 20px 20px 18px;
+  gap: 12px;
   background: var(--lx-glass);
   backdrop-filter: var(--lx-blur);
   -webkit-backdrop-filter: var(--lx-blur);
@@ -452,11 +591,7 @@ header .navcta:hover {
 }
 
 .provider.is-best-value {
-  background: linear-gradient(
-    155deg,
-    #ffffff 0%,
-    rgba(239, 249, 250, 0.92) 100%
-  );
+  background: linear-gradient(155deg, #ffffff 0%, rgba(239, 249, 250, 0.94) 100%);
   border-color: rgba(13, 140, 144, 0.44);
   box-shadow:
     inset 0 1px 0 #ffffff,
@@ -468,18 +603,55 @@ header .navcta:hover {
   color: var(--lx-teal-800);
 }
 
-.provider li::before {
-  color: var(--lx-teal-700);
-}
-
-.provider ul li {
-  white-space: normal;
-  overflow: visible;
-  text-overflow: unset;
+.provider > p.p-summary {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--lx-text);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  margin: 0;
+}
+
+.provider .p-submeta {
+  font-size: 12px;
+  color: var(--lx-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.provider ul.p-clean-list {
+  list-style: none;
+  padding: 12px 0 0;
+  margin: 0;
+  border-top: 1px solid rgba(8, 31, 92, 0.07);
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.provider ul.p-clean-list li {
+  position: relative;
+  padding-left: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.provider ul.p-clean-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--lx-teal-700);
+  font-weight: 700;
+}
+
+.provider li::before {
+  color: var(--lx-teal-700);
 }
 
 .btn,
@@ -1174,13 +1346,125 @@ header .navcta:hover {
 .waitlist-card,
 .data-table,
 .cookie-table,
-.authshell {
+.authshell,
+.cp .hero-shell,
+.cp .work-band,
+.cp .strengths li,
+.cp .tl-step {
   border-radius: 24px;
   background: var(--lx-glass);
   backdrop-filter: var(--lx-blur);
   -webkit-backdrop-filter: var(--lx-blur);
   border: 1px solid rgba(8, 31, 92, 0.09);
   box-shadow: var(--lx-shadow);
+}
+
+.cp .cta-banner {
+  border-radius: 28px;
+  background:
+    radial-gradient(50% 80% at 90% 15%, rgba(48, 176, 176, 0.26) 0%, transparent 66%),
+    linear-gradient(135deg, #07194b 0%, #0b2569 65%, #0d4b7a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 60px -26px rgba(6, 22, 66, 0.44);
+  color: #eef4ff;
+}
+
+.cp .cta-banner h2,
+.cp .cta-banner h3 {
+  color: #ffffff;
+}
+
+.cp .cta-banner p {
+  color: rgba(220, 232, 255, 0.84);
+}
+
+.companies {
+  gap: 22px;
+}
+
+@media (min-width: 1041px) {
+  .companies {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .companies > .company.ic:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+.company.ic.lx-ic {
+  padding: 24px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.company.ic.lx-ic .p-topline {
+  margin-bottom: 2px;
+}
+
+.company.ic.lx-ic .ic-head {
+  margin: 0;
+}
+
+.lx-ic-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--lx-muted);
+}
+
+.lx-ic-meta b {
+  color: var(--lx-navy-900);
+}
+
+.lx-ic-meta span {
+  opacity: 0.6;
+}
+
+.company.ic.lx-ic .ic-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--lx-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lx-ic-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(8, 31, 92, 0.08);
+  display: grid;
+  gap: 7px;
+  font-size: 13.5px;
+  color: var(--lx-ink);
+}
+
+.lx-ic-list li {
+  position: relative;
+  padding-left: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lx-ic-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--lx-teal-700);
+  font-weight: 700;
+}
+
+.company.ic.lx-ic .company-actions {
+  margin-top: auto;
+  padding-top: 10px;
 }
 
 .companies .company.ic:hover,
