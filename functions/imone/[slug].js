@@ -91,7 +91,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
 <link rel="stylesheet" href="/assets/typography.css?v=85">
-<link rel="stylesheet" href="/assets/scroll-reveal.css?v=74">
+<link rel="stylesheet" href="/assets/scroll-reveal.css?v=75">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{background-color:#f6f9fc !important;background-image:radial-gradient(ellipse 75% 55% at 12% 6%, rgba(11,37,105,0.05) 0%, transparent 64%), radial-gradient(ellipse 70% 55% at 88% 18%, rgba(56,179,179,0.085) 0%, transparent 66%), radial-gradient(ellipse 65% 50% at 16% 74%, rgba(56,179,179,0.055) 0%, transparent 66%), linear-gradient(135deg,#ffffff 0%,#f7fafd 52%,#eef7f8 100%) !important;background-repeat:no-repeat !important}
@@ -421,7 +421,7 @@ ${JSON.stringify({
 })}
 </script>
 <link rel="stylesheet" href="/assets/cookie-consent.css">
-<script src="/assets/scroll-reveal.js?v=74" defer></script>
+<script src="/assets/scroll-reveal.js?v=75" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>

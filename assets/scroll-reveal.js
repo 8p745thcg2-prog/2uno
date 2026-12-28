@@ -223,9 +223,71 @@
     hidden.forEach(function (el) { io.observe(el); });
   }
 
+  /* 5. Kompaktiškas suskleidžiamas „3. Papildomi poreikiai“ stalčius (neliečiant app.js) */
+  function initCompactExtrasDrawer() {
+    var form = document.getElementById('business');
+    if (!form || form.querySelector('.extras-collapse')) return;
+    var sections = form.querySelectorAll('fieldset.question-section');
+    var extrasFieldset = null;
+    for (var i = 0; i < sections.length; i++) {
+      var leg = sections[i].querySelector('legend');
+      if (leg && leg.textContent.indexOf('3.') === 0) {
+        extrasFieldset = sections[i];
+        break;
+      }
+    }
+    if (!extrasFieldset) return;
+    var branches = Array.prototype.slice.call(extrasFieldset.querySelectorAll(':scope > .branch'));
+    if (!branches.length) return;
+
+    var legend = extrasFieldset.querySelector('legend');
+    var details = document.createElement('details');
+    details.className = 'extras-collapse';
+
+    var summary = document.createElement('summary');
+    var title = document.createElement('span');
+    title.textContent = '3. Papildomi poreikiai';
+
+    var meta = document.createElement('span');
+    meta.className = 'extras-meta';
+    var countText = document.createElement('span');
+    countText.textContent = 'Neprivaloma';
+    var chev = document.createElement('span');
+    chev.className = 'extras-chevron';
+    chev.setAttribute('aria-hidden', 'true');
+    meta.appendChild(countText);
+    meta.appendChild(chev);
+
+    summary.appendChild(title);
+    summary.appendChild(meta);
+
+    var body = document.createElement('div');
+    body.className = 'extras-body';
+    branches.forEach(function (b) { body.appendChild(b); });
+
+    details.appendChild(summary);
+    details.appendChild(body);
+    if (legend) legend.style.display = 'none';
+    extrasFieldset.appendChild(details);
+
+    function syncCount() {
+      var active = body.querySelectorAll('input[type="checkbox"]:checked').length;
+      if (active > 0) {
+        countText.textContent = active + ' pažymėti';
+        meta.classList.add('has-active');
+      } else {
+        countText.textContent = 'Neprivaloma';
+        meta.classList.remove('has-active');
+      }
+    }
+    body.addEventListener('change', syncCount);
+    syncCount();
+  }
+
   function boot() {
     initCursorHalo();
     initGlassHeader();
+    initCompactExtrasDrawer();
     initGlassSheen();
     initScrollReveal();
   }

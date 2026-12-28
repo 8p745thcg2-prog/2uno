@@ -1,12 +1,8 @@
 /* ==========================================================================
-   2UNO.lt – Švarus stiklo efektas ir pelytės švytėjimas virš dev dizaino
-   - Išlaikoma 100 % dev harmonija, spalvos (#0b2569 / #142e52 mėlyna + #38b3b3 turkis),
-     tipografija, tarpai ir tekstai
-   - Pridedama tik tai, ko reikia: minkštas pelytės švytėjimas, stiklo efektas
-     meniu bei kortelėse ir švelnus turinio įplaukimas slenkant žemyn
+   2UNO.lt – Harmoningas stiklo efektas, pelytės švytėjimas ir erdvi skaičiuoklė
+   virš švaraus dev dizaino pagrindo (#0b2569 / #142e52 mėlyna + #38b3b3 turkis)
    ========================================================================== */
 
-/* Teksto spalva (T2) ir apsauga nuo horizontalaus slinkimo */
 html:root {
   --ink: #0f172a !important;
   --text-primary: #0f172a !important;
@@ -31,10 +27,10 @@ body {
   position: absolute;
   left: 0;
   top: 0;
-  width: 880px;
-  height: 880px;
-  margin-left: -440px;
-  margin-top: -440px;
+  width: 900px;
+  height: 900px;
+  margin-left: -450px;
+  margin-top: -450px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -64,7 +60,7 @@ body > footer {
 
 /* 2. Stiklinis meniu viršuje + švelnus suspaudimas slenkant */
 header:has(.brand-logo) {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.74);
   backdrop-filter: blur(18px) saturate(165%);
   -webkit-backdrop-filter: blur(18px) saturate(165%);
   border-bottom: 1px solid rgba(15, 32, 66, 0.07);
@@ -93,7 +89,7 @@ header:has(.brand-logo)::after {
 header:has(.brand-logo).is-scrolled {
   height: 66px;
   min-height: 66px;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.86);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 32px -18px rgba(15, 32, 66, 0.22);
 }
 
@@ -126,28 +122,214 @@ header:has(.brand-logo) nav .nav-glider.is-ready {
   opacity: 1;
 }
 
-/* 3. Kairė klausimyno panelė (#formview): originali 2UNO mėlyna su stiklo gyliu */
+/* 3. Erdvesnė viršutinė dalis ir švari skaičiuoklė be perteklinių rėmų */
+.calculator-intro {
+  padding: 52px 0 38px !important;
+}
+
+.calculator-intro h1 {
+  margin: 14px auto 16px !important;
+  line-height: 1.12 !important;
+}
+
+.calculator-intro p {
+  max-width: 72ch !important;
+  line-height: 1.66 !important;
+}
+
+@media (min-width: 1260px) {
+  main.wrap:has(#skaiciuokle) {
+    max-width: 1380px !important;
+  }
+
+  #skaiciuokle {
+    grid-template-columns: 408px minmax(0, 1fr) !important;
+    column-gap: 28px !important;
+    row-gap: 14px !important;
+  }
+}
+
+/* Nuimame bendrą baltą dėžutę aplink #formview ir #resultview – daugiau oro ir erdvės! */
+#skaiciuokle {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 44px !important;
+}
+
+#skaiciuokle .workspace-heading {
+  padding-inline: 2px;
+}
+
+/* 4. Kairė klausimyno panelė (#formview): kompaktiška, tvarkinga, patogi pildyti */
 #formview {
-  background: linear-gradient(150deg, rgba(20, 46, 82, 0.95) 0%, rgba(27, 70, 97, 0.93) 100%) !important;
+  background: linear-gradient(155deg, rgba(19, 44, 79, 0.96) 0%, rgba(25, 65, 92, 0.94) 100%) !important;
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 20px !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 20px 46px -24px rgba(11, 37, 105, 0.36) !important;
+    0 24px 50px -28px rgba(11, 37, 105, 0.36) !important;
   color: #ffffff;
+}
+
+#formview .formbody {
+  padding: 22px 22px 20px !important;
+}
+
+#formview .question-section {
+  padding: 16px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+#formview .question-section:first-child {
+  padding-top: 0 !important;
+}
+
+#formview .question-section:last-child {
+  padding-bottom: 0 !important;
+  border-bottom: 0 !important;
+}
+
+#formview .question-section legend {
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  padding: 0 0 12px !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Aiškus 2 stulpelių išdėstymas be susigrūdusių 130px laukų ir tuščių skylių */
+#formview .question-section:first-of-type > .fields:first-of-type,
+#formview .question-section:nth-of-type(2) > .fields {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: end !important;
+}
+
+#formview .field:has(#situation),
+#formview .field:has(#industry),
+#formview .field:has(#bank-format) {
+  grid-column: 1 / -1 !important;
+}
+
+#formview #service-start-fields {
+  margin-top: 12px !important;
+  grid-template-columns: 1fr !important;
+}
+
+#formview #transfer-fields,
+#formview #members-field,
+#formview #backlog-fields {
+  margin-top: 12px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: end !important;
 }
 
 #formview .field label,
 #formview .branch > .field label {
-  color: #e1ecf4 !important;
+  color: #e4eff7 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  margin-bottom: 6px !important;
 }
 
-#formview .field select {
-  padding-inline: 8px 6px !important;
+#formview .field input,
+#formview .field select,
+#formview .branch > .field select {
+  width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 8px 11px !important;
+  font-size: 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
 }
 
-/* Dešinė pasiūlymų zona (#resultview): švari, atvira, be tamsaus rėmo */
+#formview .field input:focus,
+#formview .field select:focus {
+  border-color: #38b3b3 !important;
+  outline: 2px solid rgba(56, 179, 179, 0.48) !important;
+  outline-offset: 0 !important;
+}
+
+/* Kompaktiškas suskleidžiamas „3. Papildomi poreikiai“ blokas */
+#formview .extras-collapse {
+  margin: 0;
+}
+
+#formview .extras-collapse > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#formview .extras-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+
+#formview .extras-collapse > summary:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(56, 179, 179, 0.45);
+}
+
+#formview .extras-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #b9dce0;
+  white-space: nowrap;
+}
+
+#formview .extras-meta.has-active {
+  color: #7ee5e5;
+  font-weight: 600;
+}
+
+#formview .extras-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid #d5e6ee;
+  border-bottom: 1.8px solid #d5e6ee;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+#formview .extras-collapse[open] .extras-chevron {
+  transform: rotate(-135deg) translateY(-1px);
+}
+
+#formview .extras-body {
+  padding-top: 8px;
+}
+
+#formview .extras-body .branch {
+  padding: 10px 0 !important;
+}
+
+/* 5. Dešinė pasiūlymų zona (#resultview): švari, atvira, erdvios stiklo kortelės */
 #resultview {
   background: transparent !important;
   border: 0 !important;
@@ -157,7 +339,44 @@ header:has(.brand-logo) nav .nav-glider.is-ready {
   -webkit-backdrop-filter: none !important;
 }
 
-/* Subtilus stiklo efektas baltoms kortelėms */
+#resultview .cards {
+  --cards-gap: 16px !important;
+  gap: var(--cards-gap) !important;
+  padding: 4px 2px 16px !important;
+}
+
+#resultview .provider {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  border-radius: 20px !important;
+  padding: 20px 18px 18px !important;
+  gap: 12px !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 8px rgba(15, 32, 66, 0.04),
+    0 18px 40px -24px rgba(15, 32, 66, 0.18) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+#resultview .provider:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 179, 179, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 22px 42px -20px rgba(11, 37, 105, 0.22) !important;
+}
+
+#resultview .carousel-prev {
+  left: -18px !important;
+}
+
+#resultview .carousel-next {
+  right: -18px !important;
+}
+
+/* Subtilus stiklo efektas kitų puslapių kortelėms */
 .hero-art,
 .companies .company,
 .xuc .c,
@@ -168,34 +387,14 @@ header:has(.brand-logo) nav .nav-glider.is-ready {
 main.authshell .authstory,
 main.authshell .authform,
 .panel {
-  background: rgba(255, 255, 255, 0.78) !important;
+  background: rgba(255, 255, 255, 0.80) !important;
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.96),
     0 2px 6px rgba(15, 32, 66, 0.03),
     0 18px 42px -26px rgba(15, 32, 66, 0.16) !important;
-}
-
-#resultview .provider {
-  background: rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(12px) saturate(135%);
-  -webkit-backdrop-filter: blur(12px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.95) !important;
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 2px 8px rgba(15, 32, 66, 0.04),
-    0 16px 36px -22px rgba(15, 32, 66, 0.18) !important;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
-}
-
-#resultview .provider:hover {
-  transform: translateY(-3px);
-  border-color: rgba(56, 179, 179, 0.42) !important;
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 20px 40px -20px rgba(11, 37, 105, 0.24) !important;
 }
 
 /* Švelnus šviesos atspindys ant kortelės sekant pelytę */
@@ -211,7 +410,7 @@ main.authshell .authform,
   border-radius: inherit;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, -200px),
-    rgba(255, 255, 255, 0.20) 0%,
+    rgba(255, 255, 255, 0.16) 0%,
     rgba(56, 179, 179, 0.08) 38%,
     transparent 70%
   );
@@ -228,7 +427,7 @@ main.authshell .authform,
 .cp .hero-shell.glass-sheen::after {
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, -200px),
-    rgba(56, 179, 179, 0.14) 0%,
+    rgba(56, 179, 179, 0.13) 0%,
     rgba(20, 75, 150, 0.04) 42%,
     transparent 72%
   );
@@ -243,7 +442,7 @@ main.authshell .authform,
   z-index: 1;
 }
 
-/* 4. Švelnus turinio įplaukimas slenkant žemyn */
+/* 6. Švelnus turinio įplaukimas slenkant žemyn */
 .reveal {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
@@ -258,6 +457,10 @@ main.authshell .authform,
 }
 
 @media (max-width: 900px) {
+  .calculator-intro {
+    padding: 32px 0 24px !important;
+  }
+
   .cursor-sky-halo {
     width: 560px;
     height: 560px;
@@ -268,6 +471,23 @@ main.authshell .authform,
   header:has(.brand-logo).is-scrolled {
     height: 60px;
     min-height: 60px;
+  }
+
+  #formview .formbody {
+    padding: 18px 16px 16px !important;
+  }
+
+  #formview .field input,
+  #formview .field select {
+    font-size: 16px !important;
+  }
+
+  #resultview .carousel-prev {
+    left: -8px !important;
+  }
+
+  #resultview .carousel-next {
+    right: -8px !important;
   }
 }
 
