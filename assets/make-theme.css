@@ -85,6 +85,12 @@
   --text-main: var(--mk-ink);
   --text-muted: var(--mk-muted);
   --border: var(--mk-hairline);
+  --shadow-glass: var(--mk-shadow-xs);
+  --shadow-glass-hover: var(--mk-shadow-hover);
+  --shadow-teal-btn: var(--mk-shadow-btn);
+  --glass-surface: #ffffff;
+  --glass-surface-hover: #ffffff;
+  --glass-panel: #ffffff;
 }
 
 /* --------------------------------------------------------------------------
@@ -3919,6 +3925,13 @@ main.cp {
   margin-left: auto;
   margin-right: auto;
 }
+body.has-cosmic-hero .app-main,
+body.has-cosmic-hero .app-main-wide,
+body.has-cosmic-hero .account,
+body.has-cosmic-hero .app-main > #form-area {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
 .app-main h1,
 .app-main-wide h1,
 .account h1 {
@@ -4165,7 +4178,7 @@ button.light,
   white-space: nowrap !important;
   cursor: pointer !important;
   box-shadow: none !important;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.18s ease, box-shadow 0.2s ease !important;
 }
 
 .provider:not(.has-quote) .provider-more-btn,
@@ -4179,7 +4192,8 @@ button.light,
 .btn.light:hover:not(:disabled),
 button.light:hover:not(:disabled),
 .provider:not(.has-quote) .provider-more-btn:hover {
-  background: var(--mk-grad-primary) !important;
+  background-color: var(--mk-violet) !important;
+  background-image: var(--mk-grad-primary) !important;
   color: #ffffff !important;
   border-color: transparent !important;
   transform: translateY(-1px) !important;
@@ -4274,12 +4288,19 @@ button.light:hover:not(:disabled),
 }
 
 /* Guarantee clean Deep Blue hover across both quoted & unquoted card buttons */
+.provider:not(.has-quote) .provider-more-btn::before,
+.provider:not(.has-quote) .provider-more-btn::after {
+  display: none !important;
+  content: none !important;
+}
 .provider:not(.has-quote) .provider-more-btn:hover,
 .provider:not(.has-quote) .provider-more-btn:focus-visible {
-  background: var(--mk-grad-primary) !important;
+  background-color: #1e3a6e !important;
+  background-image: linear-gradient(135deg, #1e3a6e 0%, #2e5fa8 100%) !important;
   color: #ffffff !important;
-  border-color: transparent !important;
+  border-color: #1e3a6e !important;
   box-shadow: var(--mk-shadow-btn) !important;
+  opacity: 1 !important;
 }
 .provider:not(.has-quote) .provider-more-btn:hover .provider-more-plus {
   color: #ffffff !important;
