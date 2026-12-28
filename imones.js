@@ -48,8 +48,7 @@
       : `<div class="ic-mono">${esc(p.mark)}</div>`;
     const bullets = p.features.slice(0, 3).map((f) => `<li>${esc(f)}</li>`).join('');
     return `<article class="company ic lx-ic" id="imone-${esc(p.slug)}">
-<div class="p-topline">${badgeHtml}${ratePill}</div>
-<div class="ic-head">${markHtml}<div class="ic-ht"><h2>${esc(p.name)}</h2><span class="ic-tag">${esc(p.tag)}</span></div></div>
+<div class="ic-head">${markHtml}<div class="ic-ht"><h2>${esc(p.name)}</h2><span class="ic-tag">${esc(p.tag)}</span></div>${ratePill}</div>
 <div class="lx-ic-meta">${metaItems.join(' <span>·</span> ')}</div>
 <p class="ic-desc">${esc(p.cardSummary || p.desc)}</p>
 <ul class="lx-ic-list">${bullets}</ul>
