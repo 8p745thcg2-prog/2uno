@@ -4061,3 +4061,238 @@ main.cp {
     padding: 36px 18px 32px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   14. Unified Button System (Zero Hover Contrast Bugs) & Light Airy Footer
+   -------------------------------------------------------------------------- */
+
+/* Kill legacy ::before white shimmer sweeps across all buttons */
+.btn::before,
+.btn.light::before,
+.btn.aqua::before,
+button.primary::before,
+button.light::before,
+header .navcta::before,
+.closing .btn::before,
+.cp .btn-main::before,
+.mk-btn-primary::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Primary Action Button — Unified Shape, Height, Font & High-Contrast Hover */
+.btn,
+.btn.aqua,
+button.primary,
+.provider .btn,
+.mk-btn-primary,
+.cp .btn-main,
+.closing .btn,
+header .navcta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 46px !important;
+  height: auto !important;
+  padding: 0 24px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--mk-grad-primary) !important;
+  color: #ffffff !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.90625rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.01em !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: var(--mk-shadow-btn) !important;
+  transform: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease !important;
+}
+
+/* Compact header CTA keeps exact visual weight inside 74px nav */
+header .navcta {
+  min-height: 42px !important;
+  padding: 0 22px !important;
+  font-size: 0.875rem !important;
+}
+
+/* Compact card primary buttons fit nicely side-by-side */
+.provider .btn {
+  min-height: 42px !important;
+  padding: 0 20px !important;
+  font-size: 0.875rem !important;
+}
+
+.btn:hover:not(:disabled),
+.btn.aqua:hover:not(:disabled),
+button.primary:hover:not(:disabled),
+.provider .btn:hover:not(:disabled),
+.mk-btn-primary:hover,
+.cp .btn-main:hover,
+.closing .btn:hover:not(:disabled),
+header .navcta:hover {
+  background: var(--mk-grad-primary-hover) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  filter: none !important;
+  box-shadow: 0 14px 28px -10px rgba(46, 95, 168, 0.56) !important;
+}
+
+/* Secondary / Light Button — Unified Shape, Soft Surface & High-Contrast Hover */
+.btn.light,
+button.light,
+.provider:not(.has-quote) .provider-more-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 46px !important;
+  height: auto !important;
+  padding: 0 22px !important;
+  border: 1px solid var(--mk-hairline-strong) !important;
+  border-radius: 999px !important;
+  background: var(--mk-soft) !important;
+  color: var(--mk-violet-dark) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.90625rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease !important;
+}
+
+.provider:not(.has-quote) .provider-more-btn,
+.company.ic .company-actions .btn,
+.company.ic .company-actions .btn.light {
+  min-height: 42px !important;
+  padding: 0 18px !important;
+  font-size: 0.875rem !important;
+}
+
+.btn.light:hover:not(:disabled),
+button.light:hover:not(:disabled),
+.provider:not(.has-quote) .provider-more-btn:hover {
+  background: var(--mk-grad-primary) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--mk-shadow-btn) !important;
+}
+
+/* Keep arrows & inline icons strictly inheriting button text color */
+.btn svg,
+.btn .btn-arrow,
+.btn.light svg,
+.mk-btn-primary svg,
+.cp .btn-main svg,
+.cp .btn-main .ar {
+  color: currentColor !important;
+  stroke: currentColor;
+}
+
+/* Ensure close × button in modal stays crisp & compact */
+#close-next.btn.light {
+  min-height: 36px !important;
+  width: 36px !important;
+  padding: 0 !important;
+  font-size: 18px !important;
+}
+
+/* Ensure cookie, tab & menu buttons always maintain clear hover contrast */
+.cc-btn-primary:hover {
+  background: var(--mk-grad-primary-hover) !important;
+  color: #ffffff !important;
+}
+.cc-btn-outline:hover {
+  background: var(--mk-violet) !important;
+  color: #ffffff !important;
+}
+.tabs button:hover:not(.on),
+.menu button:hover:not(.active) {
+  background: var(--mk-soft-2) !important;
+  color: var(--mk-ink) !important;
+}
+.tabs button.on:hover,
+.menu button.active:hover {
+  background: var(--mk-grad-primary-hover) !important;
+  color: #ffffff !important;
+}
+
+/* Light, Airy, Luxury Footer (replaces heavy dark #070E1B slab) */
+.site-footer {
+  background: var(--mk-soft) !important;
+  color: var(--mk-text) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--mk-hairline) !important;
+}
+
+.site-footer .footer-col h4,
+.site-footer h4 {
+  color: var(--mk-ink) !important;
+  font-family: var(--font-heading) !important;
+}
+
+.site-footer p,
+.site-footer li,
+.site-footer span {
+  color: var(--mk-text) !important;
+}
+
+.site-footer a {
+  color: var(--mk-violet-dark) !important;
+}
+
+.site-footer a:hover {
+  color: var(--mk-orchid) !important;
+}
+
+.site-footer .footer-bottom {
+  border-top: 1px solid var(--mk-hairline) !important;
+}
+
+.site-footer .footer-logo img {
+  filter: none !important;
+}
+
+/* Remove legacy turquoise proximity rim/reflection glow on cards */
+.glass-reactive::before,
+.glass-reactive::after,
+.provider::before,
+.provider::after,
+.company.ic::before,
+.company.ic::after {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+}
+
+/* Guarantee clean Deep Blue hover across both quoted & unquoted card buttons */
+.provider:not(.has-quote) .provider-more-btn:hover,
+.provider:not(.has-quote) .provider-more-btn:focus-visible {
+  background: var(--mk-grad-primary) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: var(--mk-shadow-btn) !important;
+}
+.provider:not(.has-quote) .provider-more-btn:hover .provider-more-plus {
+  color: #ffffff !important;
+}
+.provider.has-quote .provider-more-btn {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--mk-violet) !important;
+  box-shadow: none !important;
+}
+.provider.has-quote .provider-more-btn:hover {
+  color: var(--mk-violet-dark) !important;
+  text-decoration: underline !important;
+}
+
+
