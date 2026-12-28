@@ -16,11 +16,11 @@
 <meta property="og:description" content="Partnerių paskyra buhalterinėms įmonėms: klientų poreikių peržiūra ir sutarčių derinimas pagal partnerystės sutartį.">
 <meta property="og:url" content="https://2uno.lt/buhalteriams.html">
 <link rel="stylesheet" href="assets/styles.css?v=78">
-<link rel="stylesheet" href="assets/glass-theme.css?v=3">
 <link rel="stylesheet" href="assets/cookie-consent.css">
+<link rel="stylesheet" href="assets/glass-v2.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Buhalteriams – prisijungimas | 2UNO","url":"https://2uno.lt/buhalteriams.html","inLanguage":"lt","isPartOf":{"@type":"WebSite","name":"2UNO","url":"https://2uno.lt/"}}</script>
 </head>
-<body>
+<body class="gx-page gx-partner-page">
 <header>
   <a class="logo brand-logo" href="index.html" aria-label="2UNO pradžia"><img src="assets/2uno-logo.png" alt="2UNO.lt"></a>
   <nav>
@@ -41,48 +41,61 @@
   </details>
 </header>
 
-<div class="wrap">
-  <main class="authshell">
-    <section class="authstory">
-      <div class="eyebrow">2UNO partneriams</div>
-      <h1>Jūsų paslaugos.<br>Aiškus pasiūlymas.</h1>
-      <p>Viena vieta klientų užklausoms ir sutartims pagal partnerystės sutartį.</p>
-      <div class="step">
-        <h3>Aiškios kainos pagal sutartį</h3>
-        <p>Jūsų įkainiai nustatomi partnerystės sutartyje ir jos prieduose.</p>
-      </div>
-      <div class="step">
-        <h3>Peržiūrėkite klientų poreikius</h3>
-        <p>Dokumentų apimtys ir verslo duomenys vienoje užklausoje.</p>
-      </div>
-      <div class="step">
-        <h3>Suderinkite sutartis</h3>
-        <p>Patvirtinti šablonai ir abiejų šalių pasirašymo būsena.</p>
-      </div>
-    </section>
+<section class="gx-partner-dark-shell">
+  <div class="gx-hero-inner">
+    <main class="authshell gx-authshell">
+      <section class="authstory">
+        <div class="gx-kicker">2UNO partneriams</div>
+        <h1>Jūsų paslaugos.<br>Aiškus pasiūlymas.</h1>
+        <p>Viena vieta klientų užklausoms ir sutartims pagal partnerystės sutartį.</p>
+        <div class="gx-partner-points">
+          <div class="gx-partner-point">
+            <b>01</b>
+            <div>
+              <h3>Aiškios kainos pagal sutartį</h3>
+              <p>Jūsų įkainiai nustatomi partnerystės sutartyje ir jos prieduose.</p>
+            </div>
+          </div>
+          <div class="gx-partner-point">
+            <b>02</b>
+            <div>
+              <h3>Peržiūrėkite klientų poreikius</h3>
+              <p>Dokumentų apimtys ir verslo duomenys vienoje struktūruotoje užklausoje.</p>
+            </div>
+          </div>
+          <div class="gx-partner-point">
+            <b>03</b>
+            <div>
+              <h3>Suderinkite sutartis</h3>
+              <p>Patvirtinti šablonai ir abiejų šalių el. pasirašymo būsena.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <section class="authform">
-      <div class="eyebrow">Buhalterinių įmonių paskyra</div>
-      <h2>Prisijunkite prie 2UNO</h2>
-      <p>Paskyra jūsų įmonės pasiūlymams valdyti.</p>
-      <form id="login">
-        <div class="field">
-          <label for="email">Darbo el. paštas</label>
-          <input id="email" type="email" autocomplete="username" placeholder="vardas@imone.lt" required>
-        </div>
-        <div class="field">
-          <label for="password">Slaptažodis</label>
-          <input id="password" type="password" autocomplete="current-password" required placeholder="Jūsų slaptažodis">
-        </div>
-        <button class="btn" type="submit">Prisijungti</button>
-      </form>
-      <p id="message" class="alert" role="status"></p>
-      <p style="font-size:13px;color:var(--text-muted);margin:22px 0 10px">Dar neturite paskyros?</p>
-      <button id="join" class="btn light" type="button">Kaip tapti partneriu</button>
-      <div id="joininfo" class="notice hidden">Partnerių registracija dar nepaleista. Prieš aktyvuojant paskyrą bus patikrintas įmonės atstovas ir pasirašyta partnerystės sutartis su kainų priedu.</div>
-    </section>
-  </main>
-</div>
+      <section class="authform">
+        <div class="eyebrow">Buhalterinių įmonių paskyra</div>
+        <h2>Prisijunkite prie 2UNO</h2>
+        <p>Paskyra jūsų įmonės pasiūlymams valdyti.</p>
+        <form id="login">
+          <div class="field">
+            <label for="email">Darbo el. paštas</label>
+            <input id="email" type="email" autocomplete="username" placeholder="vardas@imone.lt" required>
+          </div>
+          <div class="field">
+            <label for="password">Slaptažodis</label>
+            <input id="password" type="password" autocomplete="current-password" required placeholder="Jūsų slaptažodis">
+          </div>
+          <button class="btn" type="submit">Prisijungti</button>
+        </form>
+        <p id="message" class="alert" role="status"></p>
+        <p class="gx-auth-foot">Dar neturite paskyros?</p>
+        <button id="join" class="btn light" type="button">Kaip tapti partneriu</button>
+        <div id="joininfo" class="notice hidden">Partnerių registracija dar nepaleista. Prieš aktyvuojant paskyrą bus patikrintas įmonės atstovas ir pasirašyta partnerystės sutartis su kainų priedu.</div>
+      </section>
+    </main>
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="footer-top">

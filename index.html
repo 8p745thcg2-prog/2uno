@@ -18,10 +18,10 @@
 <meta property="og:url" content="https://2uno.lt/">
 <link rel="stylesheet" href="assets/styles.css?v=78">
 <link rel="stylesheet" href="assets/cookie-consent.css?v=51">
-<link rel="stylesheet" href="assets/glass-theme.css?v=3">
+<link rel="stylesheet" href="assets/glass-v2.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://2uno.lt/#organization","name":"2UNO","legalName":"MB „Duvienas“","url":"https://2uno.lt/","taxID":"308188308","areaServed":"LT","description":"Buhalterinių paslaugų palyginimo ir apskaitos sutarties pasirašymo platforma Lietuvos verslui."},{"@type":"WebSite","@id":"https://2uno.lt/#website","url":"https://2uno.lt/","name":"2UNO","inLanguage":"lt","publisher":{"@id":"https://2uno.lt/#organization"}},{"@type":"FAQPage","@id":"https://2uno.lt/#faq","mainEntity":[{"@type": "Question", "name": "Ar naudojimasis 2UNO nemokamas?", "acceptedAnswer": {"@type": "Answer", "text": "Taip, 2UNO platforma klientams yra visiškai nemokama. Galite peržiūrėti visų partnerių pasiūlymus, palyginti sąlygas ir pasirašyti sutartį nemokėdami jokio papildomo mokesčio platformai."}},{"@type": "Question", "name": "Kam mokėsiu už buhalterines paslaugas?", "acceptedAnswer": {"@type": "Answer", "text": "Mokėsite tiesiogiai pasirinktai buhalterinei įmonei – pagal kainą ir sąlygas, nurodytas pasirašytoje sutartyje. 2UNO tik padeda rasti tinkamą partnerį ir sutvarkyti sutarties pasirašymą; pati apskaita ir atsiskaitymas vyksta jau tiesiogiai su buhalterine įmone."}},{"@type": "Question", "name": "Kiek laiko trunka, kol buhalterinė įmonė susisieks?", "acceptedAnswer": {"@type": "Answer", "text": "Pasirašę sutartį, gausite patvirtinimą iš karto, o pasirinkta buhalterinė įmonė privalo su jumis susisiekti ne vėliau kaip per 1 darbo dieną ir pateikti tolesnius žingsnius dėl dokumentų perdavimo."}},{"@type": "Question", "name": "Ar galiu atsisakyti, jei bendradarbiavimas netinka?", "acceptedAnswer": {"@type": "Answer", "text": "Taip – sutarties nutraukimo tvarka (pvz., įspėjimo terminas) nurodoma pačioje sutartyje su pasirinkta buhalterine įmone. Prieš pasirašydami visada galėsite peržiūrėti šias sąlygas sutarties tekste."}},{"@type": "Question", "name": "Ar galutinė kaina gali skirtis nuo skaičiuoklėje matomos?", "acceptedAnswer": {"@type": "Answer", "text": "Skaičiuoklėje rodoma kaina yra orientacinė – ji paskaičiuojama pagal jūsų nurodytas veiklos apimtis (sąskaitų, banko operacijų, darbuotojų skaičių ir pan.). Faktinė mėnesio kaina gali kisti priklausomai nuo realaus dokumentų ir darbų kiekio tą mėnesį, o galutinės sąlygos visada nurodomos sutartyje, kurią matysite prieš pasirašydami."}},{"@type": "Question", "name": "Kokius dokumentus reikės pateikti buhalterinei įmonei?", "acceptedAnswer": {"@type": "Answer", "text": "Dažniausiai prireiks elektroninio sertifikuoto išrašo (ESI), įstatų ar nuostatų, atstovo tapatybės ir įgaliojimų patvirtinimo, o jei turite ankstesnės apskaitos ar kitų veiklos dokumentų – jų taip pat. Tikslų sąrašą pagal jūsų situaciją nurodys pasirinkta buhalterinė įmonė po sutarties pasirašymo."}},{"@type":"Question","name":"Kaip sužinosiu paslaugų kainą?","acceptedAnswer":{"@type":"Answer","text":"Pagal jūsų nurodytas apimtis matysite orientacinę mėnesio kainą. Visi įkainiai ir įskaičiuotos paslaugos nurodomi sutartyje, o mokėtina suma priklauso nuo faktinio darbų kiekio."}},{"@type":"Question","name":"Kaip veiks sutarties pasirašymas?","acceptedAnswer":{"@type":"Answer","text":"Pasirinkę įmonę peržiūrėsite jos patvirtintą sutartį su galutine kaina. Pasirašymo integracija leis klientui ir įgaliotam tiekėjo atstovui pasirašyti kvalifikuotu elektroniniu parašu. Abiem šalims bus prieinamas pasirašytas dokumentas."}},{"@type":"Question","name":"Ar mano duomenys siunčiami įmonėms?","acceptedAnswer":{"@type":"Answer","text":"Taip, bet tik pasirinktai įmonei ir tik po pasirašymo. Duomenys saugomi šifruotai. Pasirašius sutartį, pasirinkta buhalterinė įmonė iš karto gauna pranešimą apie naują klientą, o pilną sutarties turinį ir jūsų duomenis pamato, kai patvirtina bendradarbiavimą."}}]}]}</script>
 </head>
-<body>
+<body class="gx-page">
 <header>
   <a class="logo brand-logo" href="index.html" aria-label="2UNO pradžia"><img src="assets/2uno-logo.png" alt="2UNO.lt"></a>
   <nav>
@@ -42,33 +42,46 @@
   </details>
 </header>
 
-<main class="wrap">
-  <!-- 1. Kompaktiška viršutinė dalis: H1 + trumpas aprašymas kairėje, 3 pasitikėjimo rodikliai dešinėje -->
-  <section class="intro-stage">
-    <div class="intro-copy">
-      <div class="eyebrow">Atrinkti buhalteriai jūsų verslui</div>
-      <h1 class="hero-display">Raskite buhalterį, kuris tinka <em>jūsų verslui</em></h1>
-      <p class="lead">Aprašykite savo veiklą ir susipažinkite su atrinktomis buhalterinėmis įmonėmis: jų specializacija, stiprybėmis ir sąlygomis. Pasirinkę įmonę, sutartį pasirašysite čia pat.</p>
+<section class="gx-hero-shell" aria-label="Pagrindinė skaičiuoklė ir pasiūlymai">
+  <div class="gx-hero-inner">
+    <div class="gx-hero-grid">
+      <div class="gx-hero-copy">
+        <div class="gx-hero-eyebrow">Atrinkti buhalteriai jūsų verslui</div>
+        <h1 class="gx-hero-title">Raskite buhalterį, kuris tinka <em>jūsų verslui</em></h1>
+        <p class="gx-hero-lead">Aprašykite savo veiklą ir susipažinkite su atrinktomis buhalterinėmis įmonėmis: jų specializacija, stiprybėmis ir sąlygomis. Pasirinkę įmonę, sutartį pasirašysite čia pat.</p>
+        <div class="gx-hero-actions">
+          <a class="gx-btn-primary" href="#skaiciuokle">Skaičiuoti kainą ↓</a>
+          <a class="gx-btn-glass" href="imones.html">Peržiūrėti įmones →</a>
+        </div>
+      </div>
+
+      <aside class="gx-hero-glass-stack" aria-label="Platformos privalumai">
+        <div class="gx-stat-pill">
+          <span class="gx-stat-num">1</span>
+          <div class="gx-stat-copy">
+            <strong>Klausimynas visiems</strong>
+            <span>Be pasikartojančių užklausų įvairioms įmonėms</span>
+          </div>
+        </div>
+        <div class="gx-stat-pill is-aqua">
+          <span class="gx-stat-num">100%</span>
+          <div class="gx-stat-copy">
+            <strong>Patikrinti partneriai</strong>
+            <span>Partnerystės sutartis ir aiški kainodaros formulė</span>
+          </div>
+        </div>
+        <div class="gx-stat-pill">
+          <span class="gx-stat-num">≤ 1 d.</span>
+          <div class="gx-stat-copy">
+            <strong>Partnerio atsakymas</strong>
+            <span>Aiškus susisiekimo terminas po sutarties pasirašymo</span>
+          </div>
+        </div>
+      </aside>
     </div>
 
-    <div class="intro-trust-inline" aria-label="Platformos privalumai">
-      <div class="trust-kpi">
-        <strong>1</strong>
-        <span>klausimynas visiems</span>
-      </div>
-      <div class="trust-kpi">
-        <strong>100%</strong>
-        <span>patikrinti partneriai</span>
-      </div>
-      <div class="trust-kpi">
-        <strong>≤ 1 d. d.</strong>
-        <span>partnerio atsakymas</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Skaičiuoklė: Kairėje švarus klausimynas, Dešinėje sticky 3 kortelės -->
-  <section class="workspace" id="skaiciuokle">
+    <div class="gx-calc-stage">
+      <section class="workspace" id="skaiciuokle">
     <div class="workspace-heading heading-form">
       <span>01</span>
       <h2>Aprašykite savo verslą</h2>
@@ -424,107 +437,166 @@
         <button type="button" class="btn light" id="back-bottom">← Grįžti prie įmonių</button>
       </div>
     </div>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <!-- 3. Sklandžiai judanti partnerių ir apskaitos programų logotipų juosta -->
-  <div class="logo-marquee" aria-label="Partneriai, apskaitos sistemos ir el. parašas">
-    <small class="logo-marquee-label">Partneriai, apskaitos sistemos ir el. parašas</small>
-    <div class="logo-marquee-vp">
-      <div class="logo-marquee-track">
-        <span class="marquee-item"><img src="assets/kvantas-logo.png" alt="Kvantas"></span>
-        <span class="marquee-item"><img src="assets/robolabs-logo.png" alt="RoboLabs"></span>
-        <span class="marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="9.5" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="13" r="3.6" fill="currentColor"/></svg><span class="marquee-word">Monet.lt</span></span>
-        <span class="marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2.2"/><path d="M9 17V9h4.6a2.7 2.7 0 0 1 0 5.4H9m4.2 0L16.8 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="marquee-word">Rivilė</span></span>
-        <span class="marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 3.2l8.5 4.9v9.8L13 22.8l-8.5-4.9V8.1L13 3.2z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="13" r="2.8" fill="currentColor"/></svg><span class="marquee-word">B1.lt</span></span>
-        <span class="marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="8" height="8" rx="2" fill="currentColor"/><rect x="14.5" y="5" width="8" height="8" rx="2" fill="currentColor" fill-opacity="0.45"/><rect x="3.5" y="15" width="8" height="6.5" rx="2" fill="currentColor" fill-opacity="0.45"/><rect x="14.5" y="15" width="8" height="6.5" rx="2" fill="currentColor"/></svg><span class="marquee-word">Site.pro</span></span>
-        <span class="marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M4.5 18.5L10.5 8l4.5 6.5 3.5-4.5 3 8.5H4.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><span class="marquee-word">Finvalda</span></span>
-        <span class="marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 3.5l7.2 3v5.8c0 4.6-3.1 8.2-7.2 9.8-4.1-1.6-7.2-5.2-7.2-9.8V6.5l7.2-3z" stroke="currentColor" stroke-width="2.1"/><path d="M9.6 13.1l2.3 2.3 4.6-4.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="marquee-word">Smart-ID</span></span>
-        <span class="marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="9.5" cy="13" r="6" fill="currentColor"/><circle cx="16.5" cy="13" r="6" fill="currentColor" fill-opacity="0.45"/></svg><span class="marquee-word">M. parašas</span></span>
-        <!-- Antroji seka vientisam begaliniam judėjimui -->
-        <span class="marquee-item" aria-hidden="true"><img src="assets/kvantas-logo.png" alt=""></span>
-        <span class="marquee-item" aria-hidden="true"><img src="assets/robolabs-logo.png" alt=""></span>
-        <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9.5" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="13" r="3.6" fill="currentColor"/></svg><span class="marquee-word">Monet.lt</span></span>
-        <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><rect x="3.5" y="3.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2.2"/><path d="M9 17V9h4.6a2.7 2.7 0 0 1 0 5.4H9m4.2 0L16.8 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="marquee-word">Rivilė</span></span>
-        <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><path d="M13 3.2l8.5 4.9v9.8L13 22.8l-8.5-4.9V8.1L13 3.2z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="13" r="2.8" fill="currentColor"/></svg><span class="marquee-word">B1.lt</span></span>
-        <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><rect x="3.5" y="5" width="8" height="8" rx="2" fill="currentColor"/><rect x="14.5" y="5" width="8" height="8" rx="2" fill="currentColor" fill-opacity="0.45"/><rect x="3.5" y="15" width="8" height="6.5" rx="2" fill="currentColor" fill-opacity="0.45"/><rect x="14.5" y="15" width="8" height="6.5" rx="2" fill="currentColor"/></svg><span class="marquee-word">Site.pro</span></span>
-        <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><path d="M4.5 18.5L10.5 8l4.5 6.5 3.5-4.5 3 8.5H4.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><span class="marquee-word">Finvalda</span></span>
-        <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><path d="M13 3.5l7.2 3v5.8c0 4.6-3.1 8.2-7.2 9.8-4.1-1.6-7.2-5.2-7.2-9.8V6.5l7.2-3z" stroke="currentColor" stroke-width="2.1"/><path d="M9.6 13.1l2.3 2.3 4.6-4.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="marquee-word">Smart-ID</span></span>
-        <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><circle cx="9.5" cy="13" r="6" fill="currentColor"/><circle cx="16.5" cy="13" r="6" fill="currentColor" fill-opacity="0.45"/></svg><span class="marquee-word">M. parašas</span></span>
+<!-- Always-Visible Seamless Partner & System Marquee -->
+<div class="gx-marquee-band" aria-label="Partneriai, apskaitos sistemos ir el. parašas">
+  <small class="gx-marquee-label">Partneriai, apskaitos sistemos ir el. parašas</small>
+  <div class="gx-marquee-vp">
+    <div class="gx-marquee-track">
+      <span class="gx-marquee-item"><img src="assets/kvantas-logo.png" alt="Kvantas"></span>
+      <span class="gx-marquee-item"><img src="assets/robolabs-logo.png" alt="RoboLabs"></span>
+      <span class="gx-marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="9.5" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="13" r="3.6" fill="currentColor"/></svg><span>Monet.lt</span></span>
+      <span class="gx-marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2.2"/><path d="M9 17V9h4.6a2.7 2.7 0 0 1 0 5.4H9m4.2 0L16.8 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rivilė</span></span>
+      <span class="gx-marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 3.2l8.5 4.9v9.8L13 22.8l-8.5-4.9V8.1L13 3.2z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="13" r="2.8" fill="currentColor"/></svg><span>B1.lt</span></span>
+      <span class="gx-marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="8" height="8" rx="2" fill="currentColor"/><rect x="14.5" y="5" width="8" height="8" rx="2" fill="currentColor" fill-opacity="0.45"/><rect x="3.5" y="15" width="8" height="6.5" rx="2" fill="currentColor" fill-opacity="0.45"/><rect x="14.5" y="15" width="8" height="6.5" rx="2" fill="currentColor"/></svg><span>Site.pro</span></span>
+      <span class="gx-marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M4.5 18.5L10.5 8l4.5 6.5 3.5-4.5 3 8.5H4.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><span>Finvalda</span></span>
+      <span class="gx-marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 3.5l7.2 3v5.8c0 4.6-3.1 8.2-7.2 9.8-4.1-1.6-7.2-5.2-7.2-9.8V6.5l7.2-3z" stroke="currentColor" stroke-width="2.1"/><path d="M9.6 13.1l2.3 2.3 4.6-4.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Smart-ID</span></span>
+      <span class="gx-marquee-item"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="9.5" cy="13" r="6" fill="currentColor"/><circle cx="16.5" cy="13" r="6" fill="currentColor" fill-opacity="0.45"/></svg><span>M. parašas</span></span>
+      <!-- Duplicate sequence for continuous glide -->
+      <span class="gx-marquee-item" aria-hidden="true"><img src="assets/kvantas-logo.png" alt=""></span>
+      <span class="gx-marquee-item" aria-hidden="true"><img src="assets/robolabs-logo.png" alt=""></span>
+      <span class="gx-marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9.5" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="13" r="3.6" fill="currentColor"/></svg><span>Monet.lt</span></span>
+      <span class="gx-marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><rect x="3.5" y="3.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2.2"/><path d="M9 17V9h4.6a2.7 2.7 0 0 1 0 5.4H9m4.2 0L16.8 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rivilė</span></span>
+      <span class="gx-marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><path d="M13 3.2l8.5 4.9v9.8L13 22.8l-8.5-4.9V8.1L13 3.2z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="13" r="2.8" fill="currentColor"/></svg><span>B1.lt</span></span>
+      <span class="gx-marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><rect x="3.5" y="5" width="8" height="8" rx="2" fill="currentColor"/><rect x="14.5" y="5" width="8" height="8" rx="2" fill="currentColor" fill-opacity="0.45"/><rect x="3.5" y="15" width="8" height="6.5" rx="2" fill="currentColor" fill-opacity="0.45"/><rect x="14.5" y="15" width="8" height="6.5" rx="2" fill="currentColor"/></svg><span>Site.pro</span></span>
+      <span class="gx-marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><path d="M4.5 18.5L10.5 8l4.5 6.5 3.5-4.5 3 8.5H4.5z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><span>Finvalda</span></span>
+      <span class="gx-marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><path d="M13 3.5l7.2 3v5.8c0 4.6-3.1 8.2-7.2 9.8-4.1-1.6-7.2-5.2-7.2-9.8V6.5l7.2-3z" stroke="currentColor" stroke-width="2.1"/><path d="M9.6 13.1l2.3 2.3 4.6-4.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Smart-ID</span></span>
+      <span class="gx-marquee-item" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><circle cx="9.5" cy="13" r="6" fill="currentColor"/><circle cx="16.5" cy="13" r="6" fill="currentColor" fill-opacity="0.45"/></svg><span>M. parašas</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- FULL-BLEED Stripe-Style Dark Royal Navy Showcase with Bespoke 3D Liquid Glass Renders -->
+<section class="gx-dark-showcase" id="kaip" aria-label="Kaip tai veikia ir 2UNO garantijos">
+  <div class="gx-dark-inner">
+    <div class="gx-dark-head">
+      <div>
+        <div class="gx-kicker">Nuo paieškos iki pasirinkimo</div>
+        <h2>Aiškus kelias į tvarkingą apskaitą</h2>
+      </div>
+      <p>Susipažinkite su skirtingais paslaugų teikėjais ir iš anksto žinokite tikslias sąlygas be skambučių ir ilgo laukimo.</p>
+    </div>
+
+    <div class="gx-story-grid">
+      <article class="gx-story-card">
+        <div class="gx-story-media">
+          <img src="assets/img/step-profile-glass.webp" alt="Vienas klausimynas verslo profiliui" loading="lazy">
+          <span class="gx-story-num">01</span>
+        </div>
+        <div class="gx-story-body">
+          <h3>Vienas klausimynas</h3>
+          <p>Kartą pateikiate verslo duomenis ir mėnesio apimtis, užuot pildę atskiras užklausas skirtingoms buhalterinėms įmonėms.</p>
+        </div>
+      </article>
+
+      <article class="gx-story-card">
+        <div class="gx-story-media">
+          <img src="assets/img/step-partners-glass.webp" alt="Patikrinti buhalterijos partneriai" loading="lazy">
+          <span class="gx-story-num">02</span>
+        </div>
+        <div class="gx-story-body">
+          <h3>Patikrinti partneriai</h3>
+          <p>Matote tik partnerystės sutartį su 2UNO turinčias buhalterines įmones, jų specializaciją, įtrauktas paslaugas ir aiškius įkainius.</p>
+        </div>
+      </article>
+
+      <article class="gx-story-card">
+        <div class="gx-story-media">
+          <img src="assets/img/step-sign-glass.webp" alt="Sutarties pasirašymas el. parašu" loading="lazy">
+          <span class="gx-story-num">03</span>
+        </div>
+        <div class="gx-story-body">
+          <h3>Sutartis ir atsakymas per 1 d. d.</h3>
+          <p>Pasirašote pasirinktos įmonės sutarties šabloną kvalifikuotu el. parašu čia pat, o partneris susisiekia per 1 darbo dieną.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="gx-dark-action-row">
+      <a class="gx-dark-link" href="kaip-tai-veikia.html">Visas procesas žingsnis po žingsnio →</a>
+    </div>
+
+    <!-- Asymmetric Dark Liquid Glass Bento Grid -->
+    <div class="gx-bento" aria-label="Pagrindiniai 2UNO privalumai">
+      <article class="gx-bento-tile is-hero">
+        <div>
+          <span class="gx-bento-kicker">Kokybės standartas</span>
+          <div class="gx-bento-big">100%</div>
+          <h3>Tik patikrinti partneriai</h3>
+          <p>Kiekviena įmonė turi galiojančią partnerystės sutartį su 2UNO, aiškią įkainių formulę ir atsakymo SLA garantiją. Duomenys perduodami tik jūsų pasirinktam partneriui ir saugomi šifruotai.</p>
+        </div>
+        <div class="gx-bento-tags">
+          <span>Partnerystės sutartis</span>
+          <span>Atsakymas ≤ 1 d. d.</span>
+          <span>Šifruoti duomenys</span>
+        </div>
+      </article>
+
+      <div class="gx-bento-right">
+        <article class="gx-bento-tile">
+          <span class="gx-bento-kicker">Skaidri kainodara</span>
+          <div class="gx-bento-big">0 €</div>
+          <h3>Nemokama verslui</h3>
+          <p>Mokate tik pasirinktai buhalterinei įmonei pagal sutartį – jokių tarpininkavimo ar paslėptų platformos mokesčių.</p>
+        </article>
+
+        <article class="gx-bento-tile">
+          <span class="gx-bento-kicker">Greitas startas</span>
+          <div class="gx-bento-big">3 min.</div>
+          <h3>Nuo anketos iki el. parašo</h3>
+          <p>Viena užklausa visiems partneriams, skaidrus sąlygų palyginimas ir sutarties pasirašymas Smart-ID arba M. parašu.</p>
+        </article>
       </div>
     </div>
   </div>
-</main>
+</section>
 
-<section class="dg-dark-band" aria-label="Kaip tai veikia ir 2UNO garantijos">
-  <div class="dg-dark-inner">
-  <!-- 4. Kaip tai veikia -->
-  <section class="section" id="kaip">
-    <div class="section-head">
-      <div class="section-head-copy">
-        <div class="eyebrow">Nuo paieškos iki pasirinkimo</div>
-        <h2>Aiškus kelias į tvarkingą apskaitą</h2>
-      </div>
-      <p>Susipažinkite su skirtingais paslaugų teikėjais ir iš anksto žinokite tikslias sąlygas.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-visual" aria-hidden="true">
-          <div class="sv-head"><span class="sv-dot"></span><span>Verslo profilis</span><b class="sv-pct">100%</b></div>
-          <div class="sv-pills"><span class="sv-pill is-dark">UAB</span><span class="sv-pill is-teal">PVM</span><span class="sv-pill">40 sąsk.</span><span class="sv-pill">3 darb.</span></div>
-          <div class="sv-bar"><span></span></div>
-        </div>
-        <b class="step-badge">01</b>
-        <h3>Vienas klausimynas</h3>
-        <p>Kartą pateikiate verslo duomenis ir mėnesio apimtis, užuot pildę atskiras užklausas skirtingoms buhalterinėms įmonėms.</p>
-      </div>
-      <div class="step">
-        <div class="step-visual" aria-hidden="true">
-          <div class="sv-row is-active"><span class="sv-mark">K</span><div class="sv-txt"><b>Kvantas</b><small>Monet.lt · Iki 3 val.</small></div><span class="sv-star">★ 5,0</span></div>
-          <div class="sv-row"><span class="sv-mark is-alt">R</span><div class="sv-txt"><b>RoboLabs</b><small>API · 3 miestai</small></div><span class="sv-tag">Patikrintas</span></div>
-        </div>
-        <b class="step-badge">02</b>
-        <h3>Patikrinti partneriai</h3>
-        <p>Matote tik partnerystės sutartį su 2UNO turinčias buhalterines įmones, jų specializaciją, įtrauktas paslaugas ir aiškius įkainius.</p>
-      </div>
-      <div class="step">
-        <div class="step-visual" aria-hidden="true">
-          <div class="sv-sign-top"><span class="sv-check">✓</span><div><b>Sutartis paruošta</b><small>Kvalifikuotas el. parašas</small></div></div>
-          <div class="sv-sig-pad"><svg class="sv-sig-svg" viewBox="0 0 180 34" fill="none" aria-hidden="true"><path class="sv-sig-path" d="M10 25 C 22 6, 32 6, 30 22 C 29 29, 39 14, 48 15 C 54 16, 51 25, 58 24 C 66 23, 74 9, 82 11 C 88 13, 80 25, 92 23 C 102 21, 112 13, 122 17 C 131 20, 146 17, 168 15" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sv-sig-label">El. parašas</span></div>
-          <div class="sv-sign-foot"><span class="sv-pill is-teal">Smart-ID · M. parašas</span><span class="sv-sla">≤ 1 d. d.</span></div>
-        </div>
-        <b class="step-badge">03</b>
-        <h3>Sutartis ir atsakymas per 1 d. d.</h3>
-        <p>Pasirašote pasirinktos įmonės sutarties šabloną kvalifikuotu el. parašu čia pat, o partneris susisiekia per 1 darbo dieną.</p>
+<!-- Editorial Human Warmth & Scandinavian Architecture Trust Split -->
+<section class="gx-editorial-band" aria-label="Kodėl verslai renkasi 2UNO">
+  <div class="gx-editorial-grid">
+    <div class="gx-editorial-photo">
+      <img src="assets/img/editorial-office.webp" alt="Moderni šviesi finansų konsultacijų erdvė" loading="lazy">
+      <div class="gx-photo-glass-card">
+        <b>Patikimas perdavimas be skubėjimo</b>
+        <span>Pasirinkta buhalterinė įmonė susisiekia per 1 darbo dieną ir pateikia aiškius žingsnius dokumentų perdavimui.</span>
       </div>
     </div>
-    <div class="steps-actions">
-      <a class="steps-link" href="kaip-tai-veikia.html">Visas procesas žingsnis po žingsnio →</a>
-    </div>
-  </section>
 
-  <!-- 4b. Pagrindiniai 2UNO garantijų skaičiai -->
-  <section class="bento-band" aria-label="Pagrindiniai 2UNO privalumai">
-    <div class="bento-grid">
-      <article class="bento-card glass-reactive">
-        <span class="bento-kicker">Skaidri kainodara</span>
-        <strong class="bento-metric" data-countup="0" data-suffix=" €">0 €</strong>
-        <h3>Nemokama verslui</h3>
-        <p>Mokate tik pasirinktai buhalterinei įmonei pagal sutartį – jokių tarpininkavimo ar paslėptų platformos mokesčių.</p>
-      </article>
-      <article class="bento-card glass-reactive is-featured">
-        <span class="bento-kicker">Kokybės standartas</span>
-        <strong class="bento-metric" data-countup="100" data-suffix="%">100%</strong>
-        <h3>Tik patikrinti partneriai</h3>
-        <p>Kiekviena įmonė turi galiojančią partnerystės sutartį su 2UNO, aiškią įkainių formulę ir atsakymo SLA garantiją.</p>
-      </article>
-      <article class="bento-card glass-reactive">
-        <span class="bento-kicker">Greitas startas</span>
-        <strong class="bento-metric" data-countup="3" data-suffix=" min.">3 min.</strong>
-        <h3>Nuo anketos iki el. parašo</h3>
-        <p>Viena užklausa visiems partneriams, skaidrus sąlygų palyginimas ir sutarties pasirašymas Smart-ID arba M. parašu.</p>
-      </article>
+    <div class="gx-editorial-copy">
+      <div class="gx-eyebrow">Pasitikėjimas ir aiškumas</div>
+      <h2>Ne vien kaina, o partneris, kuriuo galite pasikliauti</h2>
+      <p>Kiekviena įmonė turi savo ritmą, apskaitos programas ir specifiką. 2UNO leidžia ramiai palyginti realias partnerių sąlygas dar prieš pasirašant sutartį.</p>
+      <ul class="gx-editorial-list">
+        <li>
+          <i>✓</i>
+          <div>
+            <strong>Matote, kas įskaičiuota į kainą</strong>
+            <span>Aiškios mėnesio apimtys, papildomų darbų įkainiai ir metinių deklaracijų sąlygos.</span>
+          </div>
+        </li>
+        <li>
+          <i>✓</i>
+          <div>
+            <strong>Duomenys tik pasirinktam partneriui</strong>
+            <span>Jokių masinių laiškų ar nepageidaujamų skambučių iš dešimčių įmonių.</span>
+          </div>
+        </li>
+        <li>
+          <i>✓</i>
+          <div>
+            <strong>Kvalifikuotas el. parašas internetu</strong>
+            <span>Patvirtintą sutarties šabloną pasirašote Smart-ID arba M. parašu per kelias minutes.</span>
+          </div>
+        </li>
+      </ul>
+      <div class="gx-hero-actions">
+        <a class="gx-btn-primary" href="#skaiciuokle">Palyginti dabar →</a>
+        <a class="gx-btn-glass" href="imones.html">Visi partneriai</a>
+      </div>
     </div>
-  </section>
   </div>
 </section>
 
