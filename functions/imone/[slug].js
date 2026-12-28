@@ -80,7 +80,7 @@ function renderPage(p, baseUrl) {
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#0B1528">
+<meta name="theme-color" content="#051B20">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} – ${esc(p.tag)} | 2UNO</title>
 <meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Susipažinkite su įmonės stipriosiomis pusėmis, darbo tvarka ir apskaitos programomis 2UNO platformoje.">
@@ -96,7 +96,7 @@ function renderPage(p, baseUrl) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
-<link rel="stylesheet" href="/assets/make-theme.css?v=11">
+<link rel="stylesheet" href="/assets/make-theme.css?v=13">
 </head>
 <body class="has-cosmic-hero">
 <header>
@@ -305,7 +305,7 @@ ${JSON.stringify({
   ...(hasRating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: String(p.rating), reviewCount: String(p.reviews) } } : {}),
 })}
 </script>
-<script src="/assets/scroll-reveal.js?v=74" defer></script>
+<script src="/assets/scroll-reveal.js?v=75" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
