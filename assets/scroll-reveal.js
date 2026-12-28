@@ -27,17 +27,49 @@
     stage.innerHTML =
       '<div class="ambient-soft-top"></div>' +
       '<div class="hero-arch-grid"></div>' +
+      '<div class="mk-scroll-aurora" id="mk-scroll-aurora">' +
+        '<span class="mk-orb is-violet"></span>' +
+        '<span class="mk-orb is-orchid"></span>' +
+        '<span class="mk-orb is-glow"></span>' +
+      '</div>' +
       '<div class="cursor-sky-halo" id="cursor-sky-halo"></div>';
     document.body.prepend(stage);
 
     var halo = document.getElementById('cursor-sky-halo');
     if (!halo) return;
 
+    var orbV = stage.querySelector('.mk-orb.is-violet');
+    var orbO = stage.querySelector('.mk-orb.is-orchid');
+    var orbG = stage.querySelector('.mk-orb.is-glow');
+
     var mobileStart = isMobileEffectsMode();
     var startX = Math.round(window.innerWidth * (mobileStart ? 0.72 : 0.64));
     var startY = Math.round(window.innerHeight * (mobileStart ? 0.24 : 0.34));
     halo.style.transform = 'translate3d(' + startX + 'px, ' + startY + 'px, 0)';
     if (mobileStart) halo.classList.add('is-active');
+
+    window.__mkUpdateScrollAurora = function (p) {
+      if (reduceMotion) return;
+      if (orbV) {
+        var vx = (-14 + Math.sin(p * Math.PI * 1.8) * 32).toFixed(2);
+        var vy = (-10 + p * 62).toFixed(2);
+        var vs = (1 + Math.sin(p * Math.PI * 2) * 0.16).toFixed(3);
+        orbV.style.transform = 'translate3d(' + vx + 'vw, ' + vy + 'vh, 0) scale(' + vs + ')';
+      }
+      if (orbO) {
+        var ox = (54 - Math.sin(p * Math.PI * 1.6) * 36).toFixed(2);
+        var oy = (18 + Math.cos(p * Math.PI * 2.2) * 28 + p * 26).toFixed(2);
+        var os = (0.94 + Math.cos(p * Math.PI * 1.5) * 0.18).toFixed(3);
+        orbO.style.transform = 'translate3d(' + ox + 'vw, ' + oy + 'vh, 0) scale(' + os + ')';
+      }
+      if (orbG) {
+        var gx = (22 + Math.cos(p * Math.PI * 2.4) * 30).toFixed(2);
+        var gy = (68 - p * 54 + Math.sin(p * Math.PI * 2) * 10).toFixed(2);
+        var gs = (0.9 + Math.sin(p * Math.PI * 2.6) * 0.2).toFixed(3);
+        orbG.style.transform = 'translate3d(' + gx + 'vw, ' + gy + 'vh, 0) scale(' + gs + ')';
+      }
+    };
+    window.__mkUpdateScrollAurora(0);
 
     if (reduceMotion) return;
 
@@ -195,6 +227,8 @@
 
       var progress = Math.min(1, Math.max(0, sy / maxScroll));
       header.style.setProperty('--scroll-progress', progress.toFixed(4));
+      document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+      if (window.__mkUpdateScrollAurora) window.__mkUpdateScrollAurora(progress);
       if (updateMobileHaloFromScroll) updateMobileHaloFromScroll(progress);
       if (updateMobileScrollSpotlight) updateMobileScrollSpotlight(sy, vh);
 

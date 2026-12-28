@@ -80,7 +80,7 @@ function renderPage(p, baseUrl) {
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#081a48">
+<meta name="theme-color" content="#1A0B2E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} – ${esc(p.tag)} | 2UNO</title>
 <meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Susipažinkite su įmonės stipriosiomis pusėmis, darbo tvarka ir apskaitos programomis 2UNO platformoje.">
@@ -91,9 +91,12 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
-<link rel="stylesheet" href="/assets/luxury.css?v=20">
+<link rel="stylesheet" href="/assets/make-theme.css?v=3">
 </head>
 <body>
 <header>
@@ -124,7 +127,6 @@ function renderPage(p, baseUrl) {
       <div class="hero-main">
         <div class="hero-top">
           ${p.logo ? `<img class="brand-logo-img" src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<div class="mono" aria-hidden="true">${esc(p.mark)}</div>`}
-          <span class="verified-mark">${ICON.shield} Patikrintas 2UNO partneris</span>
         </div>
         <h1>${esc(p.name)}</h1>
         <p class="lead">${esc(p.summary || p.desc)}</p>
@@ -285,7 +287,7 @@ ${JSON.stringify({
   ...(hasRating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: String(p.rating), reviewCount: String(p.reviews) } } : {}),
 })}
 </script>
-<script src="/assets/scroll-reveal.js" defer></script>
+<script src="/assets/scroll-reveal.js?v=74" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
