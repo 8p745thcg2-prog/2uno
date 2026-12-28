@@ -923,9 +923,9 @@ header .who {
   align-items: center;
   text-align: center;
   max-width: 860px;
-  margin: 0 auto 10px;
-  gap: 7px;
-  padding: 8px 0 0;
+  margin: 0 auto 6px;
+  gap: 5px;
+  padding: 2px 0 0;
   border-bottom: 0;
   transform: translate3d(0, calc(var(--hero-scrub, 0) * -14px), 0);
   opacity: calc(1 - var(--hero-scrub, 0) * 0.22);
@@ -933,12 +933,12 @@ header .who {
 }
 
 .intro-stage .eyebrow {
-  padding: 5px 12px 5px 10px;
+  padding: 3px 11px 3px 9px;
   border-radius: 999px;
   background: #FFFFFF;
   border: 1px solid rgba(14, 124, 130, 0.24);
   box-shadow: 0 6px 18px -6px rgba(14, 124, 130, 0.18);
-  margin-bottom: 6px;
+  margin-bottom: 3px;
 }
 
 .intro-stage .eyebrow::before {
@@ -950,24 +950,24 @@ header .who {
 }
 
 .intro-copy h1 {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: -0.042em;
 }
 
 .intro-copy .lead {
-  max-width: 56ch;
+  max-width: 58ch;
   margin: 0 auto;
-  font-size: 1.0625rem;
-  line-height: 1.52;
+  font-size: 0.985rem;
+  line-height: 1.44;
 }
 
 .intro-trust-inline {
   display: inline-flex;
   align-items: stretch;
   justify-content: center;
-  padding: 5px 18px;
+  padding: 3px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(17, 24, 39, 0.10);
@@ -1039,15 +1039,17 @@ header .who {
 }
 
 /* ==========================================================================
-   6. SKAIČIUOKLĖ (#skaiciuokle / .workspace) – ŠVIESUS STIKLAS IR 3 PARTNERIAI
+   6. SKAIČIUOKLĖ (#skaiciuokle / .workspace) – 2 KOLONŲ GYVO PALYGINIMO ERDVĖ
    ========================================================================== */
 
 .workspace {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  max-width: 1240px;
-  margin: 0 auto 44px;
+  display: grid;
+  grid-template-columns: 456px minmax(0, 1fr);
+  column-gap: 24px;
+  row-gap: 6px;
+  align-items: start;
+  max-width: 1340px;
+  margin: 0 auto 48px;
   scroll-margin-top: calc(var(--header-height) + 18px);
 }
 
@@ -1084,22 +1086,21 @@ header .who {
 }
 
 .heading-form {
-  display: none;
+  display: flex;
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
 }
 
 .heading-offers {
-  order: 2;
+  grid-column: 2;
+  grid-row: 1;
   position: relative;
   z-index: 15;
   width: 100%;
-  margin-top: 16px;
-  margin-bottom: 8px;
-  justify-content: space-between;
+  margin: 0;
+  justify-content: flex-start;
   flex-wrap: wrap;
-}
-
-.heading-offers > span:first-child {
-  display: none;
 }
 
 .offers-count {
@@ -1154,16 +1155,17 @@ header .who {
   cursor: pointer;
 }
 
-/* Plati horizontali skaičiuoklės valdymo juosta (Executive Command Deck) */
+/* Kairės kolonos šviesi skaičiuoklė (Double-Bezel Sapphire–Turquoise Console) */
 #formview {
-  order: 1;
+  grid-column: 1;
+  grid-row: 2;
   position: relative;
   overflow: visible;
   z-index: 20;
   width: 100%;
-  padding: 6px;
+  padding: 5px;
   background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(232, 241, 250, 0.62) 48%, rgba(224, 244, 245, 0.78) 100%);
-  border-radius: 30px;
+  border-radius: 26px;
   border: 1px solid rgba(22, 59, 122, 0.16);
   box-shadow: 0 34px 74px -30px rgba(15, 33, 66, 0.20), 0 8px 24px -8px rgba(15, 33, 66, 0.08);
 }
@@ -1181,8 +1183,8 @@ header .who {
   content: "";
   position: absolute;
   top: 0;
-  left: 36px;
-  right: 36px;
+  left: 28px;
+  right: 28px;
   height: 3px;
   background: linear-gradient(90deg, rgba(22, 59, 122, 0.16) 0%, #1E4B94 26%, #0E7C82 68%, rgba(14, 124, 130, 0.16) 100%);
 }
@@ -1192,7 +1194,7 @@ header .who {
   position: absolute;
   top: 0;
   left: 0;
-  width: 180px;
+  width: 140px;
   height: 3px;
   background: linear-gradient(90deg, transparent, rgba(180, 245, 247, 0.92), transparent);
   animation: deckBeamSlide 5.5s ease-in-out infinite;
@@ -1202,9 +1204,9 @@ header .who {
   position: relative;
   z-index: 3;
   background: #FFFFFF;
-  border-radius: 24px;
+  border-radius: 21px;
   border: 1px solid rgba(17, 24, 39, 0.07);
-  padding: 14px 20px 13px;
+  padding: 15px 18px 14px;
 }
 
 .deck-live-bar {
@@ -1218,6 +1220,12 @@ header .who {
   gap: 10px;
   flex-wrap: wrap;
   animation: slideDownFade 0.28s var(--ease-spring);
+}
+
+@media (min-width: 1200px) {
+  .deck-live-bar {
+    display: none;
+  }
 }
 
 .deck-live-dot {
@@ -1305,19 +1313,18 @@ header .who {
 
 .deck-topbar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-bottom: 11px;
-  margin-bottom: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 11px;
   border-bottom: 1px solid rgba(17, 24, 39, 0.08);
 }
 
 .calc-progress {
   margin: 0;
-  flex: 1 1 260px;
-  max-width: 420px;
+  flex: none;
+  max-width: none;
 }
 
 .calc-progress-top {
@@ -1423,18 +1430,24 @@ header .who {
 }
 
 #formview fieldset:first-of-type > .fields:first-of-type {
-  grid-template-columns: 1.15fr 1.65fr 1.05fr 1fr;
-  gap: 12px 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 12px;
   align-items: end;
+}
+
+#formview fieldset:first-of-type > .fields:first-of-type > .field:has(#situation),
+#formview fieldset:first-of-type > .fields:first-of-type > .field:has(#type) {
+  grid-column: 1 / -1;
 }
 
 #formview fieldset:first-of-type > .fields:not(:first-of-type) {
   margin-top: 12px;
+  align-items: end;
 }
 
 #formview fieldset:nth-of-type(2) > .fields {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.15fr 1.05fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 12px;
   align-items: start;
 }
 
@@ -1694,10 +1707,7 @@ input.num-slider:focus-visible::-moz-range-thumb {
 }
 
 .extra-drawer-title small {
-  font-size: 12.5px;
-  font-weight: 400;
-  color: #6B7280;
-  margin-left: 6px;
+  display: none;
 }
 
 .extra-drawer-meta {
@@ -1733,9 +1743,9 @@ input.num-slider:focus-visible::-moz-range-thumb {
 
 .extra-drawer-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 24px;
-  padding: 14px 4px 4px;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 10px 2px 2px;
 }
 
 .extra-drawer[open] .extra-drawer-grid {
@@ -1769,7 +1779,7 @@ input.num-slider:focus-visible::-moz-range-thumb {
 
 .quick-presets {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   margin: 0;
@@ -1780,11 +1790,11 @@ input.num-slider:focus-visible::-moz-range-thumb {
 }
 
 .quick-presets-label {
-  flex: 0 0 auto;
+  flex: 0 0 100%;
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
-  margin: 0 4px 0 0;
+  margin: 0 0 2px;
   white-space: nowrap;
 }
 
@@ -1938,6 +1948,11 @@ input.num-slider:focus-visible::-moz-range-thumb {
   font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
+}
+
+.seg-group.seg-track-2 .seg-pill {
+  font-size: 12px;
+  padding: 4px 4px;
 }
 
 .seg-group.seg-track .seg-pill:hover {
@@ -2273,18 +2288,22 @@ input.num-slider:focus-visible::-moz-range-thumb {
    ========================================================================== */
 
 #resultview {
-  order: 3;
-  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+  align-self: start;
   z-index: 5;
   width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 #contractview {
-  order: 4;
+  grid-column: 1 / -1;
+  grid-row: 3;
 }
 
 #resultview > .eyebrow,
@@ -2294,15 +2313,15 @@ input.num-slider:focus-visible::-moz-range-thumb {
 }
 
 #profile {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--teal-800);
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(14, 124, 130, 0.16);
   border-radius: var(--radius-pill);
-  padding: 6px 14px;
+  padding: 3px 12px;
   align-self: flex-start;
-  box-shadow: 0 4px 14px -6px rgba(15, 28, 45, 0.12);
+  box-shadow: 0 3px 10px -6px rgba(15, 28, 45, 0.12);
 }
 
 #profile:empty {
@@ -2326,12 +2345,12 @@ input.num-slider:focus-visible::-moz-range-thumb {
 .cards {
   position: relative;
   display: flex;
-  gap: 20px;
+  gap: 18px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  padding: 8px 4px 20px;
+  padding: 4px 4px 10px;
   align-items: stretch;
 }
 
@@ -2347,21 +2366,46 @@ input.num-slider:focus-visible::-moz-range-thumb {
 }
 
 .cards-dots {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 2px 0 6px;
 }
 
-/* BUHALTERIO PARTNERIO KORTELĖ – 5 ZONŲ SWISS FINTECH KORTELĖ */
+.cards-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 33, 66, 0.18);
+  cursor: pointer;
+  transition: width 0.28s var(--ease-spring), background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.cards-dot:hover {
+  background: rgba(14, 124, 130, 0.48);
+}
+
+.cards-dot.is-active {
+  width: 24px;
+  background: linear-gradient(90deg, #163B7A 0%, #0E7C82 100%);
+  box-shadow: 0 2px 10px rgba(14, 124, 130, 0.34);
+}
+
+/* BUHALTERIO PARTNERIO KORTELĖ – 5 ZONŲ SWISS FINTECH KORTELĖ (2 pilnos + 3-osios kraštas) */
 .provider {
-  flex: 0 0 calc((100% - 40px) / 3);
+  flex: 0 0 calc((100% - 18px) / 2.15);
   min-width: 0;
   scroll-snap-align: start;
   background: #FFFFFF;
   border: 1px solid rgba(17, 24, 39, 0.11);
   border-radius: 24px;
-  padding: 22px 22px 20px;
+  padding: 20px 20px 18px;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 11px;
   box-shadow: var(--shadow-glass);
   overflow: hidden;
   transform: perspective(1050px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
@@ -2900,17 +2944,17 @@ input.num-slider:focus-visible::-moz-range-thumb {
 .carousel-prev,
 .carousel-next {
   position: absolute;
-  top: 50%;
+  top: 48%;
   transform: translateY(-50%);
   z-index: 6;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 1px solid rgba(15, 25, 38, 0.14);
   background: #ffffff;
   color: #141B21;
   box-shadow: 0 8px 20px -6px rgba(15, 25, 38, 0.18);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   display: grid;
   place-items: center;
@@ -2918,8 +2962,8 @@ input.num-slider:focus-visible::-moz-range-thumb {
   transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
 }
 
-.carousel-prev { left: -14px; }
-.carousel-next { right: -14px; }
+.carousel-prev { left: -19px; }
+.carousel-next { right: -19px; }
 
 .carousel-prev:hover:not(:disabled),
 .carousel-next:hover:not(:disabled) {
@@ -2933,6 +2977,51 @@ input.num-slider:focus-visible::-moz-range-thumb {
 .carousel-next:disabled {
   opacity: 0;
   pointer-events: none;
+}
+
+@media (min-width: 1200px) {
+  .provider {
+    padding: 14px 18px 13px;
+    gap: 7px;
+  }
+  .provider > p.p-summary {
+    font-size: 13px;
+    line-height: 1.38;
+  }
+  .p-specs {
+    margin: 0;
+    padding: 7px 0;
+    gap: 5px 14px;
+  }
+  .p-features-kicker {
+    margin-bottom: 4px;
+  }
+  .provider ul {
+    gap: 4px;
+    font-size: 12.5px;
+    line-height: 1.36;
+  }
+  .provider li {
+    -webkit-line-clamp: 1;
+  }
+  .provider .price {
+    padding: 8px 0 2px;
+  }
+  .price-meter {
+    margin: 5px 0 3px;
+  }
+  .annual-price {
+    margin-top: 2px;
+  }
+  .provider:not(.has-quote) .provider-more-btn {
+    min-height: 40px;
+  }
+  .provider.has-quote .cardactions .btn {
+    min-height: 38px;
+  }
+  .provider.has-quote .provider-more-btn {
+    min-height: 22px;
+  }
 }
 
 /* Sutarties peržiūros rodinys (#contractview) */
@@ -4794,16 +4883,19 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
 
 @media (max-width: 1199px) {
   .workspace {
+    grid-template-columns: 396px minmax(0, 1fr);
+    column-gap: 18px;
     max-width: 100%;
   }
   #formview fieldset:first-of-type > .fields:first-of-type {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   #formview fieldset:nth-of-type(2) > .fields {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .provider {
-    flex: 0 0 calc((100% - 20px) / 2);
+    flex: 0 0 88%;
+    max-width: 430px;
   }
 }
 
@@ -4984,6 +5076,7 @@ section.block ul, section.block ol { max-width: 76ch; padding-left: 20px; color:
     display: none;
   }
   .heading-offers { order: 3; margin-top: 28px; margin-bottom: 10px; gap: 12px; }
+  .heading-offers > span:first-child { display: none; }
   #resultview { order: 4; position: static; }
   #contractview { order: 5; }
 

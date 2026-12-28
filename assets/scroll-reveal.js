@@ -312,11 +312,7 @@
     function updateMobileCarouselFocus() {
       carouselRafId = 0;
       if (!cardsTrack || !cardSlots.length) return;
-      if (!isMobileEffectsMode()) {
-        clearMobileCarouselState();
-        return;
-      }
-
+      var isMobileMode = isMobileEffectsMode();
       var trackWidth = Math.max(1, cardsTrack.clientWidth);
       var viewCenter = cardsTrack.scrollLeft + trackWidth / 2;
       var bestIdx = 0;
@@ -328,6 +324,19 @@
           bestDist = dist;
           bestIdx = i;
         }
+      }
+
+      if (!isMobileMode) {
+        clearMobileCarouselState();
+        var atStart = cardsTrack.scrollLeft <= 12;
+        var atEnd = cardsTrack.scrollLeft + trackWidth >= cardsTrack.scrollWidth - 12;
+        var desktopActive = atStart ? 0 : (atEnd ? cardSlots.length - 1 : bestIdx);
+        for (var d = 0; d < dotButtons.length; d++) {
+          var dActive = d === desktopActive;
+          dotButtons[d].classList.toggle('is-active', dActive);
+          dotButtons[d].setAttribute('aria-selected', dActive ? 'true' : 'false');
+        }
+        return;
       }
 
       for (var j = 0; j < cardSlots.length; j++) {
