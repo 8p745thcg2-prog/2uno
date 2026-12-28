@@ -153,15 +153,15 @@ body::after {
 
 /* Subtle, refined turquoise cursor halo (user favorite — zero neon fog) */
 .cursor-sky-halo {
-  width: 720px;
-  height: 720px;
-  margin-left: -360px;
-  margin-top: -360px;
+  width: 820px;
+  height: 820px;
+  margin-left: -410px;
+  margin-top: -410px;
   background: radial-gradient(
     circle,
-    rgba(48, 180, 180, 0.18) 0%,
-    rgba(18, 45, 89, 0.06) 34%,
-    transparent 68%
+    rgba(48, 180, 180, 0.19) 0%,
+    rgba(18, 45, 89, 0.055) 36%,
+    transparent 70%
   );
   opacity: 0.9;
 }
@@ -197,7 +197,7 @@ header {
   width: 100%;
   max-width: none;
   margin: 0;
-  height: 64px;
+  height: 68px;
   padding: 0 max(20px, calc((100% - var(--container-max)) / 2 + var(--container-pad)));
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -309,15 +309,15 @@ header .navcta:hover {
 }
 
 .intro-stage {
-  max-width: var(--container-max);
+  max-width: 820px;
   width: 100%;
-  padding: 28px 0 0;
-  margin: 0 auto 24px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.28fr) auto;
-  align-items: end;
-  gap: 20px 44px;
-  text-align: left;
+  padding: 52px 0 0;
+  margin: 0 auto 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
 }
 
 .intro-copy {
@@ -325,14 +325,14 @@ header .navcta:hover {
 }
 
 .intro-copy h1 {
-  font-size: clamp(2.1rem, 3.15vw, 2.85rem);
+  font-size: clamp(2.35rem, 3.85vw, 3.35rem);
   font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -0.036em;
+  line-height: 1.09;
+  letter-spacing: -0.032em;
   color: var(--lx-ink);
-  margin: 0 0 12px;
-  text-align: left;
-  animation: lxHeroIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+  margin: 0 0 16px;
+  text-align: center;
+  animation: lxHeroIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .intro-copy h1 em {
@@ -346,17 +346,17 @@ header .navcta:hover {
 
 .intro-copy .lead {
   max-width: 68ch;
-  font-size: 1rem;
-  line-height: 1.54;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   color: var(--lx-text);
-  margin: 0;
-  text-align: left;
-  animation: lxHeroIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  margin: 0 auto;
+  text-align: center;
+  animation: lxHeroIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both;
 }
 
-/* Right-aligned hairline KPI strip sitting cleanly beside lead */
+/* Understated centered hairline trust metrics */
 .intro-trust-inline {
-  margin: 0 0 2px;
+  margin: 10px 0 0;
   padding: 0;
   border-radius: 0;
   background: transparent;
@@ -366,14 +366,14 @@ header .navcta:hover {
   box-shadow: none;
   display: inline-flex;
   align-items: center;
-  justify-self: end;
-  animation: lxHeroIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  justify-content: center;
+  animation: lxHeroIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
 .trust-kpi {
-  padding: 4px 22px;
+  padding: 4px 30px;
   border-left: 1px solid var(--lx-line-strong);
-  text-align: left;
+  text-align: center;
 }
 
 .trust-kpi:first-child {
@@ -464,26 +464,72 @@ header .navcta:hover {
   box-shadow: var(--lx-shadow-xs);
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1020px) {
   .workspace {
-    grid-template-columns: 416px minmax(0, 1fr);
-    align-items: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
+  .heading-form {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0 0 18px;
+  }
+
+  #formview {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-bottom: 64px;
+  }
+
+  .heading-offers {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0 0 22px;
+  }
+
+  #resultview {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    position: static;
+    top: auto;
+  }
+
+  #contractview {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  .workspace .flowtop {
+    display: none;
+  }
+
+  /* Wide executive Row 1: ALL 4 fields cleanly on ONE row (extra width for 5 Veiklos forma pills) */
   #formview fieldset:first-of-type > .fields:first-of-type {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: 12px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.38fr) minmax(0, 0.92fr) minmax(0, 0.92fr);
+    gap: 20px 20px;
     align-items: end;
   }
 
+  #formview fieldset:first-of-type > .fields:first-of-type > .field:has(#situation),
+  #formview fieldset:first-of-type > .fields:first-of-type > .field:has(#type),
   #formview fieldset:first-of-type > .fields:first-of-type > .field:has(#vat),
   #formview fieldset:first-of-type > .fields:first-of-type > .field:has(#industry) {
     grid-column: span 1 !important;
   }
 
+  #formview fieldset:first-of-type .seg-pill {
+    white-space: nowrap;
+    padding: 0 8px;
+  }
+
+  /* Wide executive Row 2: 3 spacious columns x 2 rows (~380px per control!) */
   #formview fieldset:nth-of-type(2) > .fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 24px;
     align-items: end;
   }
 
@@ -492,25 +538,41 @@ header .navcta:hover {
     grid-column: span 1 !important;
   }
 
-  #formview .field:has(#bank-format) .seg-pill {
-    font-size: 12px;
-    padding: 6px 5px;
-    white-space: nowrap;
+  #formview fieldset:nth-of-type(2) > .fields .field label {
+    min-height: 0;
+  }
+
+  /* Spacious 3-card row across full container (~410px per card!) */
+  .cards {
+    gap: 24px;
+  }
+
+  .provider {
+    flex: 0 0 calc((100% - 48px) / 3);
+    padding: 30px 28px 26px;
+    gap: 18px;
   }
 
   .provider > p.p-summary {
-    min-height: 4.56em;
+    min-height: 3.1em;
+    font-size: 0.9375rem;
+    line-height: 1.56;
   }
 }
 
 /* Crisp Architectural Calculator Panel (#formview) — ZERO rainbow bars! */
 #formview {
   position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--lx-surface);
-  border: 1px solid var(--lx-line-strong);
-  box-shadow: var(--lx-shadow);
+  overflow: visible;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(18, 45, 89, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 2px 6px rgba(18, 45, 89, 0.03),
+    0 28px 64px -32px rgba(18, 45, 89, 0.16);
   color: var(--lx-ink);
 }
 
@@ -519,7 +581,18 @@ header .navcta:hover {
 }
 
 #formview .formbody {
-  padding: 20px;
+  padding: 32px 36px 30px;
+}
+
+#formview fieldset.question-section {
+  padding: 20px 0;
+}
+
+#formview .field input,
+#formview .field select,
+#formview .fx-select-trigger,
+#formview .num-stepper {
+  height: 44px;
 }
 
 #formview .deck-beam-layer::before,
@@ -601,7 +674,7 @@ header .navcta:hover {
 }
 
 #formview .num-stepper {
-  height: 38px;
+  height: 44px;
 }
 
 #formview .num-stepper button {
@@ -616,8 +689,7 @@ header .navcta:hover {
 
 /* Clean slim architectural sliders (removes clunky hollow circles!) */
 #formview .num-slider-wrap {
-  margin-top: 7px;
-  padding: 0;
+  display: none !important;
 }
 
 #formview .field input.num-slider,
@@ -651,6 +723,8 @@ input.num-slider::-moz-range-thumb {
   border: 0;
   padding: 3px;
   border-radius: 8px;
+  height: 44px;
+  align-items: stretch;
 }
 
 #formview .seg-pill,
@@ -738,12 +812,12 @@ input.num-slider::-moz-range-thumb {
   text-align: right;
 }
 
-/* 3 Architectural White Partner Cards (ZERO nested rounded grey boxes!) */
+/* 3 Spacious White Partner Cards (ZERO nested rounded grey boxes!) */
 .provider {
   position: relative;
-  border-radius: 16px;
-  padding: 20px;
-  gap: 14px;
+  border-radius: 20px;
+  padding: 26px 24px 24px;
+  gap: 16px;
   background: #ffffff;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -951,8 +1025,8 @@ input.num-slider::-moz-range-thumb {
    -------------------------------------------------------------------------- */
 .lx-marquee {
   max-width: var(--container-max);
-  margin: 24px auto 0;
-  padding: 28px 0;
+  margin: 40px auto 0;
+  padding: 44px 0;
   border-top: 1px solid var(--lx-line-soft);
   border-bottom: 1px solid var(--lx-line-soft);
   overflow: hidden;
@@ -1036,9 +1110,9 @@ input.num-slider::-moz-range-thumb {
    6. Process Section (#kaip) — Refined Alabaster Surface & Clean UI Scenes
    -------------------------------------------------------------------------- */
 #kaip.section {
-  margin-top: 32px;
-  padding: 68px clamp(20px, 3.5vw, 44px) 60px;
-  border-radius: 20px;
+  margin-top: 48px;
+  padding: 88px clamp(24px, 4vw, 56px) 80px;
+  border-radius: 24px;
   background: var(--lx-surface);
   border: 1px solid var(--lx-line-soft);
   box-shadow: none;
@@ -1356,7 +1430,7 @@ input.num-slider::-moz-range-thumb {
    7. Crafted Product-UI Bento Trio — Zero Empty Void, True Fintech Depth
    -------------------------------------------------------------------------- */
 .lx-bento-band {
-  padding: 52px 0 20px;
+  padding: 96px 0 28px;
 }
 
 .lx-bento {
@@ -1679,7 +1753,7 @@ input.num-slider::-moz-range-thumb {
    -------------------------------------------------------------------------- */
 .xcmp,
 #duk {
-  padding: 76px 0 12px;
+  padding: 96px 0 20px;
 }
 
 .k-tw {
@@ -1740,9 +1814,9 @@ input.num-slider::-moz-range-thumb {
 
 /* Authoritative dark carbon-obsidian closing slab + classic white button! */
 .closing {
-  margin: 72px 0 64px;
-  padding: 48px 52px;
-  border-radius: 20px;
+  margin: 96px 0 88px;
+  padding: 64px 60px;
+  border-radius: 24px;
   background:
     radial-gradient(54% 84% at 94% 14%, rgba(48, 180, 180, 0.30) 0%, transparent 62%),
     radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -2021,10 +2095,13 @@ input.num-slider::-moz-range-thumb {
   }
 
   .intro-stage {
-    grid-template-columns: 1fr;
     gap: 16px;
-    padding-top: 24px;
-    margin-bottom: 22px;
+    padding-top: 40px;
+    margin-bottom: 30px;
+  }
+
+  #formview .formbody {
+    padding: 20px 18px;
   }
 
   .intro-copy h1 {
