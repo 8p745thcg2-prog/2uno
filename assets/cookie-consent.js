@@ -101,7 +101,7 @@
     root.setAttribute('aria-label', 'Slapukų nustatymai');
     root.innerHTML =
       '<div class="cc-banner-inner">' +
-      '<p class="cc-text">Naudojame būtinus slapukus, kad svetainė tinkamai veiktų. Gavę jūsų sutikimą, naudosime ir analitikos slapukus, kad suprastume, kaip naudojatės svetaine, ir galėtume ją tobulinti. Plačiau: <a href="slapukai.html">Slapukų politika</a>.</p>' +
+      '<p class="cc-text">Naudojame būtinus slapukus, kad svetainė tinkamai veiktų. Gavę jūsų sutikimą, naudosime ir analitikos slapukus, kad suprastume, kaip naudojatės svetaine, ir galėtume ją tobulinti. Plačiau: <a href="/slapukai.html">Slapukų politika</a>.</p>' +
       '<div class="cc-actions">' +
       '<button type="button" class="cc-btn cc-btn-text" data-cc="settings">Nustatymai</button>' +
       '<button type="button" class="cc-btn cc-btn-outline" data-cc="necessary">Tik būtini</button>' +

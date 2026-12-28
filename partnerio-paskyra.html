@@ -1,74 +1,142 @@
-<!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><meta name="theme-color" content="#ffffff"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partnerio paskyra | 2UNO</title><style>
-:root{color-scheme:only light;--ink:#0b2569;--green:#0b2569;--lime:#d8f1f1;--accent:#38b3b3;--muted:#607089;--paper:#f5f8fc;--line:#e1e8f2}
-*{box-sizing:border-box}html{background:var(--paper);color:var(--ink)}body{margin:0;background:var(--paper);color:var(--ink)}input,select,textarea{color-scheme:only light}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}h1,h2,h3,h4{margin:0}:focus-visible{outline:3px solid #38b3b3;outline-offset:3px}.hidden{display:none!important}
-.account{max-width:1100px;margin:32px auto 60px;padding:0 24px}
-.account>h1{margin:8px 0 0}
-.accountgrid{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-top:24px}
-.menu{display:flex;flex-direction:column;gap:6px}
-.menu button{border:0;background:transparent;text-align:left;padding:12px 14px;border-radius:8px;color:var(--ink);font-size:14px;font-weight:500}
-.menu button:hover{background:#edf3fa}
-.menu button.active{background:#eaf7f7;border-left:3px solid var(--accent);font-weight:600;color:var(--ink)}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
-.panel h2{margin:6px 0 12px}
-.panel h3{margin:14px 0 6px}
-.accountstats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
-.stat{border:1px solid var(--line);border-radius:10px;padding:18px;background:#f8fafd;font-size:13px;color:var(--muted)}
-.stat b{display:block;font-size:21px;color:var(--ink);margin:6px 0 2px}
-.steps{display:grid;gap:18px;margin-top:16px}
-.step{border-top:1px solid var(--line);padding-top:16px}
-.step b{display:inline-block;color:#1c7e83;font-size:12px;letter-spacing:.08em}
-.step h3{margin:6px 0 4px}
-.step p{margin:0}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
-.field label{display:block;font-size:13px;font-weight:600;color:var(--ink)}
-.field input,.field select{width:100%;margin-top:7px;border:1px solid #cfdbe9;border-radius:8px;padding:10px 12px;min-height:44px;background:#fff;color:var(--ink)}
-.notice{border-radius:8px;border-left:3px solid var(--accent);background:#eaf7f7;padding:13px 16px;font-size:13px;line-height:1.6;color:#2b4f60;margin:12px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--green);color:#fff;border-radius:9px;padding:12px 18px;font-weight:600;font-size:13px}
-.btn:hover{background:#14358a}
-.monogram{width:44px;height:44px;border-radius:12px;background:#eaf7f7;display:grid;place-items:center;margin-bottom:10px}
-.tab{display:none}.tab.active{display:block}
-.alert{margin-top:14px;font-size:13px;color:var(--green)}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
-td,th{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:600}
-@media(max-width:800px){.account{padding:0 16px}.accountgrid{grid-template-columns:1fr}.menu{flex-direction:row;flex-wrap:wrap}.menu button{padding:9px 11px}.accountstats,.fields{grid-template-columns:1fr}.panel{padding:20px}}
-</style><link rel="stylesheet" href="assets/typography.css?v=85"><meta name="robots" content="noindex,nofollow"><meta name="description" content="2UNO partnerio paskyros peržiūra: įmonės profilis, klientų užklausos ir sutartys. Kainos nustatomos partnerystės sutartyje ir jos prieduose.">
-<style>html,body{background-color:#f7fafd !important;background-image:radial-gradient(ellipse 75% 55% at 14% 8%, rgba(11,37,105,0.045) 0%, transparent 65%), radial-gradient(ellipse 70% 55% at 88% 22%, rgba(56,179,179,0.07) 0%, transparent 68%), radial-gradient(ellipse 65% 50% at 16% 72%, rgba(56,179,179,0.055) 0%, transparent 66%), radial-gradient(ellipse 70% 55% at 86% 92%, rgba(56,179,179,0.06) 0%, transparent 68%), linear-gradient(135deg,#ffffff 0%,#f7fafd 52%,#f0f8f8 100%) !important;background-repeat:no-repeat !important;}</style></head><body><header><a class="logo brand-logo" href="index.html" aria-label="2UNO pradžia"><img src="assets/2uno-logo.png" alt="2UNO.lt"></a><nav><a href="kaip-tai-veikia.html">Kaip veikia</a><a href="imones.html">Įmonės</a><a class="partner-link" href="buhalteriams.html">Buhalteriams</a></nav><a class="navcta" href="index.html#skaiciuokle">Rasti buhalterį</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="Meniu"><span aria-hidden="true"></span></summary><div class="nav-mobile-panel" aria-label="Navigacija"><a href="kaip-tai-veikia.html">Kaip veikia</a><a href="imones.html">Įmonės</a><a class="partner-link" href="buhalteriams.html">Buhalteriams</a></div></details></header><main class="account"><div class="eyebrow">Partnerio paskyros peržiūra</div><h1>Jūsų įmonė 2UNO platformoje</h1><div class="accountgrid"><aside class="menu"><button class="active" data-tab="overview">Apžvalga</button><button data-tab="profile">Įmonės profilis</button><button data-tab="requests">Klientų užklausos</button><button data-tab="contracts">Sutartys</button><a href="buhalteriams.html" style="padding:15px;font-size:13px">Grįžti į prisijungimą</a></aside><section class="panel"><div id="overview" class="tab active"><div class="eyebrow">Darbo pradžia</div><h2>Paruoškite savo pasiūlymą</h2><div class="accountstats"><div class="stat">Kainos<b>Pagal sutartį</b><small>Nustatytos sutarties priede</small></div><div class="stat">Užklausos<b>0</b><small>Tikrų užklausų nėra</small></div><div class="stat">Sutartys<b>0</b><small>Nėra pasirašytų</small></div></div><div class="steps" style="grid-template-columns:1fr"><div class="step"><b>01</b><h3>Įmonės profilis</h3><p>Rekvizitai, paslaugų kryptys ir kontaktinis atstovas.</p></div><div class="step"><b>02</b><h3>Kainos pagal sutartį</h3><p>Jūsų įkainiai nustatomi partnerystės sutartyje ir jos prieduose – papildomai jų čia nurodyti nereikia.</p></div><div class="step"><b>03</b><h3>Patvirtintas sutarties šablonas</h3><p>Prieš paskelbiant pasiūlymą reikės suderinti pasirašymo procesą.</p></div></div></div><div id="profile" class="tab"><h2>Įmonės profilis</h2><form class="draft"><div class="fields"><div class="field"><label>Įmonės pavadinimas<input required placeholder="Įmonės pavadinimas"></label></div><div class="field"><label>Įmonės kodas<input required placeholder="Įmonės kodas"></label></div><div class="field"><label>Kontaktinis atstovas<input required placeholder="Vardas ir pavardė"></label></div><div class="field"><label>El. paštas<input required type="email" placeholder="partneris@imone.lt"></label></div></div><button class="btn">Patikrinti juodraštį</button><p class="alert" role="status"></p></form></div><div id="requests" class="tab"><h2>Klientų užklausos</h2><div class="monogram"></div><h3>Kol kas užklausų nėra</h3><p style="color:var(--muted)">Įjungus partnerių paskyras čia matysite kliento veiklos formą, dokumentų apimtis ir galėsite pateikti galutinį pasiūlymą.</p></div><div id="contracts" class="tab"><h2>Sutartys ir parašai</h2><div class="notice">Čia matote kiekvienos sutarties būseną – nuo kliento parašo iki apmokėto komisinio ir atrakintų duomenų.</div><h3>Sutarties šablonas</h3><p style="color:var(--muted)">Nepateiktas. Bus naudojamas jūsų įmonės patvirtintas dokumentas.</p><table><tr><th>Etapas</th><th>Būsena</th></tr><tr><td>Atstovo įgaliojimai</td><td>Nepatikrinti</td></tr><tr><td>Sutarties šablonas</td><td>Nepatvirtintas</td></tr><tr><td>Kvalifikuotas el. parašas</td><td>Prijungtas</td></tr></table></div></section></div></main><footer class="site-footer">
-<div class="footer-top">
-<div class="footer-col footer-entity">
-<h4>MB „Duvienas“</h4>
-<p>Buhalterinių paslaugų palyginimo ir sutarties pasirašymo platforma verslui.</p>
-<ul class="footer-meta">
-<li>Įmonės kodas: 308188308</li>
-<li><a href="tel:+37063056950">+370 630 56950</a></li>
-<li><a href="mailto:info@2uno.lt">info@2uno.lt</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4>Platforma</h4>
-<a href="kaip-tai-veikia.html">Kaip veikia</a>
-<a href="index.html#skaiciuokle">Skaičiuoklė</a>
-<a href="imones.html">Buhalterinės įmonės</a>
-<a href="index.html#duk">Dažniausi klausimai</a>
-</div>
-<div class="footer-col">
-<h4>Partneriams</h4>
-<a href="buhalteriams.html">Prisijungimas buhalteriams</a>
-<a href="partnerio-paskyra.html">Partnerio paskyra</a>
-</div>
-<div class="footer-col">
-<h4>Teisinė informacija</h4>
-<a href="privatumo-politika.html">Privatumo politika</a>
-<a href="slapukai.html">Slapukų politika</a>
-</div>
-</div>
-<div class="footer-bottom">
-<a class="footer-logo" href="index.html" aria-label="2UNO pradžia"><img src="assets/2uno-logo.png" alt="2UNO.lt"></a>
-<div class="footer-bottom-meta">
-<div class="footer-social" aria-label="Socialiniai tinklai"><!-- Vieta socialinių tinklų nuorodoms --></div>
-<span>© 2026 MB „Duvienas“ · 2UNO. Visos teisės saugomos.</span>
-</div>
-</div>
-</footer><script>document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});document.querySelectorAll('.draft').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.alert').textContent='Juodraščio laukai užpildyti. Duomenys serveriui nesiunčiami ir nėra išsaugoti.'});</script><link rel="stylesheet" href="assets/scroll-reveal.css?v=75">
-<script src="assets/scroll-reveal.js?v=75" defer></script>
-<link rel="stylesheet" href="assets/cookie-consent.css"><script src="assets/cookie-consent.js" defer></script></body></html>
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#081a48">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partnerio paskyra | 2UNO</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="2UNO partnerio paskyros peržiūra: įmonės profilis, klientų užklausos ir sutartys. Kainos nustatomos partnerystės sutartyje ir jos prieduose.">
+<link rel="stylesheet" href="assets/styles.css?v=76">
+<link rel="stylesheet" href="assets/cookie-consent.css">
+</head>
+<body>
+<header>
+  <a class="logo brand-logo" href="index.html" aria-label="2UNO pradžia"><img src="assets/2uno-logo.png" alt="2UNO.lt"></a>
+  <nav>
+    <a href="kaip-tai-veikia.html">Kaip veikia</a>
+    <a href="imones.html">Įmonės</a>
+    <a href="index.html#duk">DUK</a>
+    <a class="partner-link current" href="buhalteriams.html">Buhalteriams</a>
+  </nav>
+  <a class="navcta" href="index.html#skaiciuokle">Rasti buhalterį</a>
+  <details class="nav-mobile">
+    <summary class="nav-toggle" aria-label="Meniu"><span aria-hidden="true"></span></summary>
+    <div class="nav-mobile-panel" aria-label="Navigacija">
+      <a href="kaip-tai-veikia.html">Kaip veikia</a>
+      <a href="imones.html">Įmonės</a>
+      <a href="index.html#duk">DUK</a>
+      <a class="partner-link current" href="buhalteriams.html">Buhalteriams</a>
+    </div>
+  </details>
+</header>
+
+<main class="account">
+  <div class="eyebrow">Partnerio paskyros peržiūra</div>
+  <h1>Jūsų įmonė 2UNO platformoje</h1>
+  <div class="accountgrid">
+    <aside class="menu">
+      <button class="active" data-tab="overview" type="button">Apžvalga</button>
+      <button data-tab="profile" type="button">Įmonės profilis</button>
+      <button data-tab="requests" type="button">Klientų užklausos</button>
+      <button data-tab="contracts" type="button">Sutartys</button>
+      <a class="backlink" href="buhalteriams.html">← Grįžti į prisijungimą</a>
+    </aside>
+    <section class="panel">
+      <div id="overview" class="tab active">
+        <div class="eyebrow">Darbo pradžia</div>
+        <h2>Paruoškite savo pasiūlymą</h2>
+        <div class="accountstats">
+          <div class="stat">Kainos<b>Pagal sutartį</b><small>Nustatytos sutarties priede</small></div>
+          <div class="stat">Užklausos<b>0</b><small>Tikrų užklausų nėra</small></div>
+          <div class="stat">Sutartys<b>0</b><small>Nėra pasirašytų</small></div>
+        </div>
+        <div class="steps" style="grid-template-columns:1fr">
+          <div class="step"><b class="step-badge">01</b><h3>Įmonės profilis</h3><p>Rekvizitai, paslaugų kryptys ir kontaktinis atstovas.</p></div>
+          <div class="step"><b class="step-badge">02</b><h3>Kainos pagal sutartį</h3><p>Jūsų įkainiai nustatomi partnerystės sutartyje ir jos prieduose – papildomai jų čia nurodyti nereikia.</p></div>
+          <div class="step"><b class="step-badge">03</b><h3>Patvirtintas sutarties šablonas</h3><p>Prieš paskelbiant pasiūlymą reikės suderinti pasirašymo procesą.</p></div>
+        </div>
+      </div>
+
+      <div id="profile" class="tab">
+        <h2>Įmonės profilis</h2>
+        <form class="draft">
+          <div class="fields">
+            <div class="field"><label>Įmonės pavadinimas<input required placeholder="Įmonės pavadinimas"></label></div>
+            <div class="field"><label>Įmonės kodas<input required placeholder="Įmonės kodas"></label></div>
+            <div class="field"><label>Kontaktinis atstovas<input required placeholder="Vardas ir pavardė"></label></div>
+            <div class="field"><label>El. paštas<input required type="email" placeholder="partneris@imone.lt"></label></div>
+          </div>
+          <button class="btn" type="submit">Patikrinti juodraštį</button>
+          <p class="alert" role="status"></p>
+        </form>
+      </div>
+
+      <div id="requests" class="tab">
+        <h2>Klientų užklausos</h2>
+        <div class="monogram" style="margin-bottom:14px">2U</div>
+        <h3>Kol kas užklausų nėra</h3>
+        <p style="color:var(--text-secondary)">Įjungus partnerių paskyras čia matysite kliento veiklos formą, dokumentų apimtis ir galėsite pateikti galutinį pasiūlymą.</p>
+      </div>
+
+      <div id="contracts" class="tab">
+        <h2>Sutartys ir parašai</h2>
+        <div class="notice">Čia matote kiekvienos sutarties būseną – nuo kliento parašo iki apmokėto komisinio ir atrakintų duomenų.</div>
+        <h3 style="margin:18px 0 6px">Sutarties šablonas</h3>
+        <p style="color:var(--text-secondary);margin-bottom:14px">Nepateiktas. Bus naudojamas jūsų įmonės patvirtintas dokumentas.</p>
+        <table class="data-table">
+          <tr><th>Etapas</th><th>Būsena</th></tr>
+          <tr><td>Atstovo įgaliojimai</td><td>Nepatikrinti</td></tr>
+          <tr><td>Sutarties šablonas</td><td>Nepatvirtintas</td></tr>
+          <tr><td>Kvalifikuotas el. parašas</td><td>Prijungtas</td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-col footer-entity">
+      <h4>MB „Duvienas“</h4>
+      <p>Buhalterinių paslaugų palyginimo ir sutarties pasirašymo platforma verslui.</p>
+      <ul class="footer-meta">
+        <li>Įmonės kodas: 308188308</li>
+        <li><a href="tel:+37063056950">+370 630 56950</a></li>
+        <li><a href="mailto:info@2uno.lt">info@2uno.lt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Platforma</h4>
+      <a href="kaip-tai-veikia.html">Kaip veikia</a>
+      <a href="index.html#skaiciuokle">Skaičiuoklė</a>
+      <a href="imones.html">Buhalterinės įmonės</a>
+      <a href="index.html#duk">Dažniausi klausimai</a>
+    </div>
+    <div class="footer-col">
+      <h4>Partneriams</h4>
+      <a href="buhalteriams.html">Prisijungimas buhalteriams</a>
+      <a href="partnerio-paskyra.html">Partnerio paskyra</a>
+    </div>
+    <div class="footer-col">
+      <h4>Teisinė informacija</h4>
+      <a href="privatumo-politika.html">Privatumo politika</a>
+      <a href="slapukai.html">Slapukų politika</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <a class="footer-logo" href="index.html" aria-label="2UNO pradžia"><img src="assets/2uno-logo.png" alt="2UNO.lt"></a>
+    <div class="footer-bottom-meta">
+      <div class="footer-social" aria-label="Socialiniai tinklai"></div>
+      <span>© 2026 MB „Duvienas“ · 2UNO. Visos teisės saugomos.</span>
+    </div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});document.querySelectorAll('.draft').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.alert').textContent='Juodraščio laukai užpildyti. Duomenys serveriui nesiunčiami ir nėra išsaugoti.'});</script>
+<script src="assets/scroll-reveal.js?v=76" defer></script>
+<script src="assets/cookie-consent.js" defer></script>
+</body>
+</html>
