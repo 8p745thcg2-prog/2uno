@@ -6,17 +6,17 @@ const BLOCKED = [
   /^\/\.git/, /^\/README-dev/, /^\/package\.json$/, /^\/cron(\/|$)/,
 ];
 
-// index.html, imones.html, kaip-tai-veikia.html, buhalteriams.html, partnerio-paskyra.html įterptinių skriptų SHA-256.
+// index.html (4), buhalteriams.html (1), partnerio-paskyra.html (1) įterptinių skriptų SHA-256.
 export const INLINE_SCRIPT_HASHES = [
   "'sha256-DLUDx+BIwbTlBH4ZRQzRJrZMBsAEs6LyfPlCKv2zK9Q='",
   "'sha256-1I3l8n9tE1ar4Pao82AL8tfuThuVCP16dlU3gttXs4M='",
   "'sha256-zvPxdLVWovCMBhWe1dZpVP9HqO3rvw73puTfnpf/7iU='",
   "'sha256-vuU6ogF3Zd1TaV/TAncSXuMvCAIA/7WOA7hXaJlqalA='",
   "'sha256-9+wHIGrOttBGVx38YeuFtb+yJQtJyPhRVm2cZuEKZQY='",
-  "'sha256-Uw+jFwwZeo7TNFJnewWKsu09pIreZtwt5Ji1A08j4dY='",
-  "'sha256-jBXGXWwS/kHzDozeA61KqJnP8b6/YKSdhQQ+HIbkq8k='",
+  "'sha256-GctPturq1sts0NsV+Cowsebf+6QURvQ6G2oUkOeNRcY='",
+  "'sha256-jn3kRDjkRhiZOgf7/v8vzWzyFo+sGJyK4PAHsUPGyDg='",
   "'sha256-q/6jLjVqGZ5Iucg60SzniOq6BzBFNbDaCnnt33Y4/dQ='",
-  "'sha256-3r7xwLUsRXxDu6j0FSJGaxFw3cXlDF+QQpfowa9DStk='",
+  "'sha256-+Q+YpcOnLDuBInqs8SaXorzVMY6F8pZ9/aesmbPrYQo='",
   "'sha256-REVYJn0BEP3HW5wd6y5JMdLLHUGl2MY3QZm3Eq6ZF7o='",
 ];
 

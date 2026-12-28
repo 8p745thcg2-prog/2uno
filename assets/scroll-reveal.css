@@ -1,0 +1,283 @@
+/* ==========================================================================
+   2UNO.lt – Švarus stiklo efektas ir pelytės švytėjimas virš dev dizaino
+   - Išlaikoma 100 % dev harmonija, spalvos (#0b2569 / #142e52 mėlyna + #38b3b3 turkis),
+     tipografija, tarpai ir tekstai
+   - Pridedama tik tai, ko reikia: minkštas pelytės švytėjimas, stiklo efektas
+     meniu bei kortelėse ir švelnus turinio įplaukimas slenkant žemyn
+   ========================================================================== */
+
+/* Teksto spalva (T2) ir apsauga nuo horizontalaus slinkimo */
+html:root {
+  --ink: #0f172a !important;
+  --text-primary: #0f172a !important;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* 1. 120 FPS pelytės švytėjimas (mėlyna + turkio harmonija, be filter: blur) */
+.cursor-sky-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.cursor-sky-halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 880px;
+  height: 880px;
+  margin-left: -440px;
+  margin-top: -440px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 179, 179, 0.22) 0%,
+    rgba(56, 179, 179, 0.12) 28%,
+    rgba(20, 75, 150, 0.07) 52%,
+    transparent 74%
+  );
+  opacity: 0.88;
+  will-change: transform;
+  contain: layout style paint;
+  transition: opacity 0.35s ease;
+}
+
+.cursor-sky-halo.is-active {
+  opacity: 1;
+}
+
+/* Turinys virš fono švytėjimo (neliečiame position: fixed modalų ir dialogų) */
+body > main,
+body > .wrap-1200,
+body > .wrap,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2. Stiklinis meniu viršuje + švelnus suspaudimas slenkant */
+header:has(.brand-logo) {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border-bottom: 1px solid rgba(15, 32, 66, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 28px -20px rgba(15, 32, 66, 0.18);
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    min-height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header:has(.brand-logo)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #38b3b3;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+header:has(.brand-logo).is-scrolled {
+  height: 66px;
+  min-height: 66px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 32px -18px rgba(15, 32, 66, 0.22);
+}
+
+header:has(.brand-logo) nav {
+  position: relative;
+}
+
+header:has(.brand-logo) nav a {
+  position: relative;
+  z-index: 1;
+}
+
+header:has(.brand-logo) nav .nav-glider {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(20, 46, 82, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transform: translate3d(0, -50%, 0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+header:has(.brand-logo) nav .nav-glider.is-ready {
+  opacity: 1;
+}
+
+/* 3. Kairė klausimyno panelė (#formview): originali 2UNO mėlyna su stiklo gyliu */
+#formview {
+  background: linear-gradient(150deg, rgba(20, 46, 82, 0.95) 0%, rgba(27, 70, 97, 0.93) 100%) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 20px 46px -24px rgba(11, 37, 105, 0.36) !important;
+  color: #ffffff;
+}
+
+#formview .field label,
+#formview .branch > .field label {
+  color: #e1ecf4 !important;
+}
+
+#formview .field select {
+  padding-inline: 8px 6px !important;
+}
+
+/* Dešinė pasiūlymų zona (#resultview): švari, atvira, be tamsaus rėmo */
+#resultview {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Subtilus stiklo efektas baltoms kortelėms */
+.hero-art,
+.companies .company,
+.xuc .c,
+.cp .hero-shell,
+.cp .work-band,
+.cp .tl-step,
+.cp .strengths li,
+main.authshell .authstory,
+main.authshell .authform,
+.panel {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 2px 6px rgba(15, 32, 66, 0.03),
+    0 18px 42px -26px rgba(15, 32, 66, 0.16) !important;
+}
+
+#resultview .provider {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 8px rgba(15, 32, 66, 0.04),
+    0 16px 36px -22px rgba(15, 32, 66, 0.18) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+#resultview .provider:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 179, 179, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 20px 40px -20px rgba(11, 37, 105, 0.24) !important;
+}
+
+/* Švelnus šviesos atspindys ant kortelės sekant pelytę */
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, -200px),
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(56, 179, 179, 0.08) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 0;
+}
+
+#resultview .glass-sheen::after,
+.companies .glass-sheen::after,
+.xuc .glass-sheen::after,
+.hero-art.glass-sheen::after,
+.cp .hero-shell.glass-sheen::after {
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, -200px),
+    rgba(56, 179, 179, 0.14) 0%,
+    rgba(20, 75, 150, 0.04) 42%,
+    transparent 72%
+  );
+}
+
+.glass-sheen.has-sheen::after {
+  opacity: 1;
+}
+
+.glass-sheen > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 4. Švelnus turinio įplaukimas slenkant žemyn */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .cursor-sky-halo {
+    width: 560px;
+    height: 560px;
+    margin-left: -280px;
+    margin-top: -280px;
+  }
+
+  header:has(.brand-logo).is-scrolled {
+    height: 60px;
+    min-height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  .cursor-sky-halo {
+    transition: none;
+  }
+}

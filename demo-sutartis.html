@@ -2,23 +2,42 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#081a48">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Sutarties generavimo demo | 2UNO</title>
-<meta name="description" content="Bandomasis buhalterinių paslaugų sutarties generavimas 2UNO platformoje.">
-<link rel="stylesheet" href="assets/styles.css?v=73">
-<link rel="stylesheet" href="assets/cookie-consent.css">
-</head>
-<body>
-<header>
-  <a class="logo brand-logo" href="index.html" aria-label="2UNO pradžia"><img src="assets/2uno-logo.png" alt="2uno.lt"></a>
-</header>
+<style>
+:root{--ink:#0b2569;--brand:#0b2569;--teal:#38b3b3;--muted:#607089;--paper:#f5f8fc;--line:#e1e8f2;--err:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);height:64px;padding:0 24px;display:flex;align-items:center;gap:16px}
+header img{height:52px;width:auto}header span{font-size:12px;color:var(--muted);background:#fff4d6;border:1px solid #f0d58a;border-radius:20px;padding:5px 10px}
+main{max-width:860px;margin:28px auto 60px;padding:0 18px}
+h1{margin:0 0 8px}p.lead{margin:0 0 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}
+.card h2{margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:13px;font-weight:600}
+input,select{width:100%;margin-top:6px;border:1px solid #cfdbe9;border-radius:8px;padding:11px;font:inherit;color:var(--ink);background:#fff}
+input:focus,select:focus{outline:3px solid rgba(56,179,179,.28);border-color:var(--teal)}
+.full{grid-column:1/-1}.row{display:flex;gap:10px;align-items:end}.row label{flex:1}
+button{border:0;background:var(--brand);color:#fff;border-radius:9px;padding:12px 20px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+button:hover{background:#14358a}
+button.light{background:#edf3fa;color:var(--ink);border:1px solid #d4e0ef}button.light:hover{background:#e1ebf7}button:disabled{opacity:.6;cursor:wait}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}.err{color:var(--err);font-size:12px;margin-top:4px;min-height:14px}
+.status{font-size:13px;padding:11px 14px;border-radius:8px;margin-top:12px;display:none}
+.status.ok{display:block;background:#e9f8f1;color:#0f6b46}.status.warn{display:block;background:#fff6e0;color:#7a5200}.status.bad{display:block;background:#fdecec;color:var(--err)}
+.result{display:none}.result dl{display:grid;grid-template-columns:170px 1fr;gap:8px 14px;font-size:13px;margin:0 0 16px}.result dt{color:var(--muted)}.result dd{margin:0;word-break:break-all}
+.result a.btn{display:inline-block;background:var(--teal);color:var(--ink);text-decoration:none;border-radius:9px;padding:12px 20px;font-weight:600}.result a.btn:hover{background:#48c2c2}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.row{flex-direction:column;align-items:stretch}.result dl{grid-template-columns:1fr}}
 
-<main class="app-main">
+</style>
+<link rel="stylesheet" href="assets/typography.css?v=85">
+<meta name="description" content="Bandomasis buhalterinių paslaugų sutarties generavimas 2UNO platformoje.">
+<style>html,body{background-color:#f7fafd !important;background-image:radial-gradient(ellipse 75% 55% at 14% 8%, rgba(11,37,105,0.045) 0%, transparent 65%), radial-gradient(ellipse 70% 55% at 88% 22%, rgba(56,179,179,0.07) 0%, transparent 68%), radial-gradient(ellipse 65% 50% at 16% 72%, rgba(56,179,179,0.055) 0%, transparent 66%), radial-gradient(ellipse 70% 55% at 86% 92%, rgba(56,179,179,0.06) 0%, transparent 68%), linear-gradient(135deg,#ffffff 0%,#f7fafd 52%,#f0f8f8 100%) !important;background-repeat:no-repeat !important;}</style></head>
+<body>
+<header><img src="assets/2uno-logo.png" alt="2uno.lt"></header>
+<main>
   <h1>Sutarties generavimo demo</h1>
-  <p class="lead" style="margin:8px 0 24px">Įveskite įmonės kodą: pavadinimas ir forma bus paimti iš Registrų centro, o adresas – iš VIES, jei įmonė yra PVM mokėtoja. Visus laukus galima pataisyti arba įvesti ranka. Sutartis sugeneruojama serveryje, iš karto užšifruojama ir atsisiunčiama vienkartine nuoroda.</p>
+  <p class="lead">Įveskite įmonės kodą: pavadinimas ir forma bus paimti iš Registrų centro, o adresas – iš VIES, jei įmonė yra PVM mokėtoja. Visus laukus galima pataisyti arba įvesti ranka. Sutartis sugeneruojama serveryje, iš karto užšifruojama ir atsisiunčiama vienkartine nuoroda.</p>
 
   <form id="f" novalidate>
     <div class="card">
@@ -45,14 +64,14 @@
         <label>El. paštas<input name="email" type="email" maxlength="120"><div class="err" data-for="email"></div></label>
         <label>Telefonas (nebūtina)<input name="phone" maxlength="30"></label>
       </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin-top:10px">Tikroje platformoje pasirašančio asmens vardą ir pavardę patvirtins kvalifikuotas el. parašas.</p>
+      <p class="hint">Tikroje platformoje pasirašančio asmens vardą ir pavardę patvirtins kvalifikuotas el. parašas.</p>
     </div>
 
-    <button type="submit" class="primary" id="gen">Generuoti sutartį</button>
+    <button type="submit" id="gen">Generuoti sutartį</button>
     <div class="status" id="genStatus"></div>
   </form>
 
-  <div class="card result" id="result" style="display:none;margin-top:18px">
+  <div class="card result" id="result">
     <h2>Sutartis sugeneruota ir užšifruota</h2>
     <dl>
       <dt>Sutarties Nr.</dt><dd id="rNumber"></dd>
@@ -60,51 +79,49 @@
       <dt>Nuoroda galioja iki</dt><dd id="rExpires"></dd>
       <dt>Bus ištrinta</dt><dd id="rDelete"></dd>
     </dl>
-    <a class="btn aqua" id="rLink" href="#">Atsisiųsti PDF (vienkartinė nuoroda)</a>
-    <p style="font-size:12.5px;color:var(--text-muted);margin-top:10px">Nuoroda veikia vieną kartą ir 15 minučių. Pakartotinai paspaudus ji nebeveiks – tai tyčia.</p>
+    <a class="btn" id="rLink" href="#">Atsisiųsti PDF (vienkartinė nuoroda)</a>
+    <p class="hint">Nuoroda veikia vieną kartą ir 15 minučių. Pakartotinai paspaudus ji nebeveiks – tai tyčia.</p>
   </div>
 </main>
-
 <footer class="site-footer">
-  <div class="footer-top">
-    <div class="footer-col footer-entity">
-      <h4>MB „Duvienas“</h4>
-      <p>Buhalterinių paslaugų palyginimo ir sutarties pasirašymo platforma verslui.</p>
-      <ul class="footer-meta">
-        <li>Įmonės kodas: 308188308</li>
-        <li><a href="tel:+37063056950">+370 630 56950</a></li>
-        <li><a href="mailto:info@2uno.lt">info@2uno.lt</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Platforma</h4>
-      <a href="kaip-tai-veikia.html">Kaip veikia</a>
-      <a href="index.html#skaiciuokle">Skaičiuoklė</a>
-      <a href="imones.html">Buhalterinės įmonės</a>
-      <a href="index.html#duk">Dažniausi klausimai</a>
-    </div>
-    <div class="footer-col">
-      <h4>Partneriams</h4>
-      <a href="buhalteriams.html">Prisijungimas buhalteriams</a>
-      <a href="partnerio-paskyra.html">Partnerio paskyra</a>
-    </div>
-    <div class="footer-col">
-      <h4>Teisinė informacija</h4>
-      <a href="privatumo-politika.html">Privatumo politika</a>
-      <a href="slapukai.html">Slapukų politika</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <a class="footer-logo" href="index.html" aria-label="2UNO pradžia"><img src="assets/2uno-logo.png" alt="2UNO.lt"></a>
-    <div class="footer-bottom-meta">
-      <div class="footer-social" aria-label="Socialiniai tinklai"></div>
-      <span>© 2026 MB „Duvienas“ · 2UNO. Visos teisės saugomos.</span>
-    </div>
-  </div>
+<div class="footer-top">
+<div class="footer-col footer-entity">
+<h4>MB „Duvienas“</h4>
+<p>Buhalterinių paslaugų palyginimo ir sutarties pasirašymo platforma verslui.</p>
+<ul class="footer-meta">
+<li>Įmonės kodas: 308188308</li>
+<li><a href="tel:+37063056950">+370 630 56950</a></li>
+<li><a href="mailto:info@2uno.lt">info@2uno.lt</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Platforma</h4>
+<a href="kaip-tai-veikia.html">Kaip veikia</a>
+<a href="index.html#skaiciuokle">Skaičiuoklė</a>
+<a href="imones.html">Buhalterinės įmonės</a>
+<a href="index.html#duk">Dažniausi klausimai</a>
+</div>
+<div class="footer-col">
+<h4>Partneriams</h4>
+<a href="buhalteriams.html">Prisijungimas buhalteriams</a>
+<a href="partnerio-paskyra.html">Partnerio paskyra</a>
+</div>
+<div class="footer-col">
+<h4>Teisinė informacija</h4>
+<a href="privatumo-politika.html">Privatumo politika</a>
+<a href="slapukai.html">Slapukų politika</a>
+</div>
+</div>
+<div class="footer-bottom">
+<a class="footer-logo" href="index.html" aria-label="2UNO pradžia"><img src="assets/2uno-logo.png" alt="2UNO.lt"></a>
+<div class="footer-bottom-meta">
+<div class="footer-social" aria-label="Socialiniai tinklai"><!-- Vieta socialinių tinklų nuorodoms --></div>
+<span>© 2026 MB „Duvienas“ · 2UNO. Visos teisės saugomos.</span>
+</div>
+</div>
 </footer>
-
 <script src="assets/demo-sutartis.js"></script>
-<script src="assets/scroll-reveal.js?v=73" defer></script>
-<script src="assets/cookie-consent.js" defer></script>
-</body>
+<link rel="stylesheet" href="assets/scroll-reveal.css?v=74">
+<script src="assets/scroll-reveal.js?v=74" defer></script>
+<link rel="stylesheet" href="assets/cookie-consent.css"><script src="assets/cookie-consent.js" defer></script></body>
 </html>
