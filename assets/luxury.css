@@ -363,6 +363,15 @@ header .navcta:hover {
     padding: 6px 6px;
     white-space: nowrap;
   }
+
+  .provider > p.p-summary {
+    min-height: 4.62em;
+  }
+
+  .provider ul.p-clean-list {
+    flex: 1;
+    justify-content: flex-start;
+  }
 }
 
 .workspace-heading span {
@@ -613,49 +622,82 @@ header .navcta:hover {
 
 .provider > p.p-summary {
   font-size: 13.5px;
-  line-height: 1.48;
+  line-height: 1.54;
   color: var(--lx-text);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
   margin: 0;
 }
 
 .provider .p-submeta {
   font-size: 12px;
+  line-height: 1.35;
   color: var(--lx-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
+/* Inset serene sea-mist highlights panel with crisp row separation — ZERO text cut-off */
 .provider ul.p-clean-list {
   list-style: none;
-  padding: 12px 0 0;
-  margin: 0;
-  border-top: 1px solid rgba(22, 38, 56, 0.07);
-  display: grid;
-  gap: 7px;
-  font-size: 13px;
-  line-height: 1.4;
+  padding: 4px 12px;
+  margin: 2px 0 0;
+  border-radius: 14px;
+  background: rgba(239, 246, 247, 0.78);
+  border: 1px solid rgba(20, 127, 132, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-size: 12.75px;
+  line-height: 1.44;
+  color: #24394d;
 }
 
 .provider ul.p-clean-list li {
   position: relative;
-  padding-left: 17px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   display: block;
+  padding: 9px 0 9px 23px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+  border-top: 1px solid rgba(22, 38, 56, 0.065);
+}
+
+.provider ul.p-clean-list li:first-child {
+  border-top: 0;
 }
 
 .provider ul.p-clean-list li::before {
   content: "✓";
   position: absolute;
   left: 0;
-  color: var(--lx-teal-700);
-  font-weight: 700;
+  top: 10px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(20, 127, 132, 0.13);
+  color: var(--lx-teal-800);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 15px;
+  text-align: center;
+}
+
+.provider:not(.has-quote) .provider-more-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(20, 127, 132, 0.24);
+  background: rgba(255, 255, 255, 0.90);
+  color: var(--lx-ink);
+  font-weight: 600;
+}
+
+.provider:not(.has-quote) .provider-more-btn:hover {
+  background: linear-gradient(180deg, #1b868a 0%, #146c70 100%);
+  border-color: transparent;
+  color: #ffffff;
 }
 
 .provider li::before {
@@ -1455,39 +1497,56 @@ header .navcta:hover {
 .company.ic.lx-ic .ic-desc {
   margin: 0;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.54;
   color: var(--lx-text);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
 }
 
 .lx-ic-list {
   list-style: none;
-  margin: 0;
-  padding: 12px 0 0;
-  border-top: 1px solid rgba(22, 38, 56, 0.08);
-  display: grid;
-  gap: 7px;
-  font-size: 13.5px;
-  color: var(--lx-ink);
+  margin: 2px 0 0;
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: rgba(239, 246, 247, 0.78);
+  border: 1px solid rgba(20, 127, 132, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-size: 13.25px;
+  line-height: 1.46;
+  color: #24394d;
 }
 
 .lx-ic-list li {
   position: relative;
-  padding-left: 18px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: block;
+  padding: 9px 0 9px 24px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  border-top: 1px solid rgba(22, 38, 56, 0.065);
+}
+
+.lx-ic-list li:first-child {
+  border-top: 0;
 }
 
 .lx-ic-list li::before {
   content: "✓";
   position: absolute;
   left: 0;
-  color: var(--lx-teal-700);
-  font-weight: 700;
+  top: 11px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(20, 127, 132, 0.13);
+  color: var(--lx-teal-800);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 15px;
+  text-align: center;
 }
 
 .company.ic.lx-ic .company-actions {
