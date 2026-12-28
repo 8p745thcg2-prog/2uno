@@ -646,14 +646,14 @@
           if (!entry.isIntersecting) return;
           io.unobserve(entry.target);
           var target = entry.target;
-          var delay = Math.min(step++, 4) * 65;
+          var delay = Math.min(step++, 3) * 35;
           target.style.transitionDelay = delay ? delay + 'ms' : '';
           target.classList.add('is-visible');
           setTimeout(function () {
             target.style.transitionDelay = '';
           }, 920 + delay);
         });
-      }, { threshold: 0.04, rootMargin: '0px 0px -12px 0px' });
+      }, { threshold: 0.04, rootMargin: '0px 0px 48px 0px' });
 
       belowFold.forEach(function (el) { io.observe(el); });
     }
