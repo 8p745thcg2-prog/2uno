@@ -1,0 +1,289 @@
+/* ==========================================================================
+   2UNO.lt — Luminous White-Light & Glass Glow Layer (`dev-glow`)
+   Built cleanly over original v73 — ZERO text or calculator changes.
+   Adds radiant white daylight, soft aqua-sky halo behind glass, crisp
+   inner-white specular rims, and gentle spacing/unclip polish.
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #ffffff;
+  --glow-aqua: rgba(64, 206, 208, 0.24);
+  --glow-sky: rgba(145, 208, 255, 0.22);
+  --glow-white: rgba(255, 255, 255, 0.96);
+  --glow-rim: rgba(255, 255, 255, 0.98);
+  --glow-line: rgba(15, 76, 117, 0.08);
+  --glow-line-strong: rgba(15, 76, 117, 0.14);
+  --glow-shadow-sm:
+    inset 0 1px 0 var(--glow-rim),
+    0 2px 10px -2px rgba(25, 130, 145, 0.07),
+    0 10px 26px -12px rgba(15, 62, 110, 0.09);
+  --glow-shadow-md:
+    inset 0 1.5px 0 var(--glow-rim),
+    0 0 0 1px rgba(255, 255, 255, 0.85),
+    0 14px 40px -16px rgba(18, 128, 138, 0.13),
+    0 6px 20px -10px rgba(15, 62, 110, 0.08);
+  --glow-shadow-hover:
+    inset 0 1.5px 0 #ffffff,
+    0 0 0 1px rgba(64, 206, 208, 0.26),
+    0 0 32px -6px rgba(64, 206, 208, 0.24),
+    0 22px 48px -18px rgba(15, 62, 110, 0.14);
+}
+
+html {
+  background: #ffffff !important;
+  overflow-x: clip;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(255, 255, 255, 1) 0%, rgba(246, 253, 255, 0.65) 45%, #ffffff 78%) !important;
+  overflow-x: clip;
+}
+
+/* Remove boxy graph-paper grid so pure white radiance shines cleanly */
+.hero-arch-grid {
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* Luminous white-light + soft sky/turquoise horizon aura behind content */
+.ambient-soft-top {
+  height: 760px !important;
+  inset: -4% -6% auto -6% !important;
+  background:
+    radial-gradient(48% 50% at 50% 4%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.72) 40%, transparent 74%),
+    radial-gradient(54% 48% at 24% 8%, rgba(156, 214, 255, 0.24) 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(54% 52% at 76% 6%, rgba(86, 216, 216, 0.22) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(70% 44% at 50% 34%, rgba(226, 249, 252, 0.42) 0%, transparent 72%) !important;
+  filter: blur(18px);
+}
+
+/* Radiant mouse-follow white + aqua glow BEHIND frosted white glass cards */
+.cursor-sky-halo {
+  width: 960px !important;
+  height: 960px !important;
+  margin-left: -480px !important;
+  margin-top: -480px !important;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(88, 222, 224, 0.24) 24%,
+    rgba(154, 216, 255, 0.14) 44%,
+    rgba(255, 255, 255, 0) 70%
+  ) !important;
+  opacity: 0.92 !important;
+}
+
+.cursor-sky-halo.is-active {
+  opacity: 1 !important;
+}
+
+/* Subtle extra white sheen at top & edges of sticky glass header */
+header,
+header.is-scrolled {
+  background: rgba(255, 255, 255, 0.80) !important;
+  backdrop-filter: blur(26px) saturate(1.75) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow:
+    inset 0 1.5px 0 #ffffff,
+    0 0 0 1px rgba(15, 76, 117, 0.06),
+    0 0 28px -8px rgba(88, 222, 224, 0.22),
+    0 14px 36px -14px rgba(15, 62, 110, 0.12) !important;
+}
+
+/* Comfortable breathing room below floating header at scrollY = 0 */
+.intro-stage {
+  padding-top: 26px !important;
+  margin-bottom: 18px !important;
+}
+
+.intro-stage .eyebrow {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 1) !important;
+  box-shadow:
+    0 0 0 1px rgba(20, 152, 158, 0.16),
+    0 0 24px -4px rgba(70, 212, 214, 0.26),
+    0 8px 20px -10px rgba(15, 62, 110, 0.12) !important;
+}
+
+.intro-stage h1 em {
+  text-shadow: 0 0 36px rgba(55, 198, 200, 0.22);
+}
+
+/* Luminous frosted glass surfaces everywhere */
+#formview,
+.provider,
+.provider.is-partner,
+.company.ic,
+.faq details,
+.faq-intro,
+.account,
+.account-side,
+.account-panel,
+.step,
+.hero-facts,
+.card {
+  background: rgba(255, 255, 255, 0.84) !important;
+  backdrop-filter: blur(22px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--glow-shadow-md) !important;
+}
+
+.provider:hover,
+.provider.is-partner:hover,
+.company.ic:hover,
+.step:hover,
+.faq details:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: var(--glow-shadow-hover) !important;
+}
+
+/* Keep full card text visible cleanly without mid-word clipping */
+.provider .p-summary,
+.provider .p-clean-list li,
+.provider .p-feat-list li,
+.provider .p-spec-val,
+.provider .p-spec dd,
+.provider .feature-list li,
+.provider ul li {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* Bright luminous glow on primary CTA buttons (excluding white button inside .closing) */
+.btn:not(.light):not(.ghost):not(.danger),
+header .navcta,
+.steps-actions .btn {
+  background: linear-gradient(180deg, #1aa3aa 0%, #0e8288 100%) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 24px -6px rgba(40, 192, 196, 0.45),
+    0 10px 22px -10px rgba(14, 130, 136, 0.42) !important;
+}
+
+.btn:not(.light):not(.ghost):not(.danger):hover:not(:disabled),
+header .navcta:hover,
+.steps-actions .btn:hover {
+  background: linear-gradient(180deg, #21b2b9 0%, #109096 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.50),
+    0 0 32px -4px rgba(46, 206, 210, 0.56),
+    0 14px 28px -10px rgba(14, 130, 136, 0.48) !important;
+}
+
+/* Luminous closing banner (brighter fresh aqua-teal radiance + high-contrast white CTA) */
+.closing {
+  background: linear-gradient(135deg, #0e7d84 0%, #169aa2 54%, #2cb7ba 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    0 0 48px -12px rgba(44, 195, 198, 0.38),
+    0 24px 52px -20px rgba(14, 108, 114, 0.28) !important;
+}
+
+.closing .eyebrow {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: none !important;
+}
+
+.closing .eyebrow::before {
+  background: #ffffff !important;
+}
+
+.closing a.btn,
+.closing button.btn,
+.closing .btn:not(.light):not(.ghost):not(.danger) {
+  background: #ffffff !important;
+  color: #0b6f75 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow:
+    0 0 28px -4px rgba(255, 255, 255, 0.62),
+    0 10px 24px -10px rgba(8, 62, 66, 0.30) !important;
+}
+
+.closing a.btn:hover,
+.closing button.btn:hover,
+.closing .btn:not(.light):not(.ghost):not(.danger):hover:not(:disabled) {
+  background: #f2feff !important;
+  color: #075358 !important;
+  border-color: #f2feff !important;
+  box-shadow:
+    0 0 36px -2px rgba(255, 255, 255, 0.78),
+    0 14px 28px -10px rgba(8, 62, 66, 0.32) !important;
+}
+
+/* Crisp visible field boundaries on frosted inner-page cards (pasirasymas, paskyra, etc.) */
+.app-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.app-main select,
+.app-main textarea,
+.account input:not([type="checkbox"]):not([type="radio"]),
+.account select,
+.account textarea {
+  border: 1px solid rgba(15, 76, 117, 0.18) !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(15, 62, 110, 0.04) !important;
+}
+
+.app-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+.app-main select:focus,
+.app-main textarea:focus,
+.account input:not([type="checkbox"]):not([type="radio"]):focus,
+.account select:focus,
+.account textarea:focus {
+  border-color: #149399 !important;
+  box-shadow: 0 0 0 3px rgba(20, 147, 153, 0.18) !important;
+}
+
+/* Slightly soften white glow halo behind #formview top bar */
+#formview::before {
+  border-radius: 999px !important;
+  left: 18px !important;
+  right: 18px !important;
+  top: 0 !important;
+  opacity: 0.75 !important;
+}
+
+/* Airy radiant white footer */
+.site-footer {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, #ffffff 100%) !important;
+  border-top: 1px solid rgba(15, 76, 117, 0.07) !important;
+}
+
+/* Gentle white glow on secondary inner-page hero & filter pills */
+.dir-jump a,
+.seg-glider,
+.p-badge,
+.offers-count {
+  box-shadow: var(--glow-shadow-sm) !important;
+}
+
+/* Inner pages comfortable breathing room */
+.page-hero {
+  padding-top: 26px !important;
+}
+
+@media (max-width: 900px) {
+  .intro-stage {
+    padding-top: 18px !important;
+  }
+  .ambient-soft-top {
+    height: 560px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-sky-halo {
+    opacity: 0.45 !important;
+  }
+}

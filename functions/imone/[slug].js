@@ -80,7 +80,7 @@ function renderPage(p, baseUrl) {
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#081a48">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} – ${esc(p.tag)} | 2UNO</title>
 <meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Susipažinkite su įmonės stipriosiomis pusėmis, darbo tvarka ir apskaitos programomis 2UNO platformoje.">
@@ -92,6 +92,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/white-glow.css?v=2">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
 </head>
 <body>
