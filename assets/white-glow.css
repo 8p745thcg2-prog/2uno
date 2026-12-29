@@ -157,17 +157,17 @@ h1, h2, h3, .bento-metric, .trust-kpi strong {
   color: var(--navy) !important;
 }
 
-/* Floating Borderless Luminous Capsule Header */
+/* Crisp solid-frosted Header (prevents scrolled text bleeding through on mobile) */
 header,
 header.is-scrolled {
-  background: rgba(255, 255, 255, 0.84) !important;
-  backdrop-filter: blur(26px) saturate(1.7) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(1.7) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(26px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.8) !important;
   border: 0 !important;
   box-shadow:
     inset 0 1px 0 #ffffff,
-    0 10px 34px -16px rgba(11, 37, 103, 0.14),
-    0 0 28px -10px rgba(46, 204, 208, 0.24) !important;
+    0 10px 32px -14px rgba(11, 37, 103, 0.16),
+    0 0 24px -10px rgba(46, 204, 208, 0.22) !important;
 }
 
 header nav a.partner-link {
@@ -187,7 +187,7 @@ header::after {
   border-radius: 999px !important;
   bottom: 0 !important;
   background: linear-gradient(90deg, var(--navy) 0%, var(--teal-bright) 100%) !important;
-  opacity: 0.78 !important;
+  opacity: 0.85 !important;
 }
 
 /* Open airy hero with energetic navy/teal KPI rhythm */
@@ -211,11 +211,14 @@ header::after {
   color: #0e999f !important;
 }
 
-/* Open borderless #formview with soft luminous depth */
+/* Crisp pure-white #formview with rich ink contrast (never milky/foggy!) */
 #formview {
-  background: rgba(255, 255, 255, 0.84) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
   border: 0 !important;
-  box-shadow: var(--glow-shadow-form) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 8px 28px -12px rgba(11, 37, 103, 0.12),
+    0 24px 56px -22px rgba(21, 166, 172, 0.20) !important;
   backdrop-filter: blur(22px) saturate(1.5) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.5) !important;
 }
@@ -231,27 +234,94 @@ header::after {
   border-bottom: 0 !important;
 }
 
+#formview .question-section legend {
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+
+#formview .field label {
+  color: #0f2142 !important;
+  font-weight: 600 !important;
+}
+
+#formview .calc-progress-top span {
+  color: #243652 !important;
+  font-weight: 500 !important;
+}
+
+#formview .calc-progress-pct {
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+}
+
+#formview .calc-progress-bar {
+  background: rgba(11, 37, 103, 0.09) !important;
+}
+
 #formview .calc-progress-fill {
   background: linear-gradient(90deg, var(--navy) 0%, var(--teal-bright) 100%) !important;
   box-shadow: 0 0 12px rgba(42, 199, 202, 0.45);
 }
 
+/* Sharp, unmistakable single-layer form controls (NO milky fog, NO double borders!) */
 #formview .fx-select-btn,
 #formview .num-stepper,
 #formview input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 #formview select,
 #formview textarea,
 .toolbar select {
-  background: rgba(242, 247, 252, 0.88) !important;
-  border: 1px solid rgba(11, 37, 103, 0.06) !important;
-  box-shadow: none !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(11, 37, 103, 0.16) !important;
+  color: #0a193a !important;
+  box-shadow: 0 1px 2px rgba(11, 37, 103, 0.04) !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#formview .fx-select-val.is-placeholder,
+#formview input::placeholder,
+#formview textarea::placeholder {
+  color: #536580 !important;
+  opacity: 1 !important;
+}
+
+/* Remove nested double-border inside .num-stepper so - [ Įrašykite ] + is ONE crisp control */
+#formview .num-stepper {
+  overflow: hidden;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(11, 37, 103, 0.16) !important;
+}
+
+#formview .num-stepper input[type="number"],
+#formview .num-stepper input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+#formview .num-stepper input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #0a193a !important;
+  font-weight: 500 !important;
+  padding-left: 2px !important;
+  padding-right: 2px !important;
+}
+
+#formview .num-stepper button {
+  color: var(--navy) !important;
+  background: rgba(242, 246, 252, 0.85) !important;
+  border: 0 !important;
+  font-weight: 700 !important;
+}
+
+#formview .num-stepper button:hover {
+  background: rgba(21, 166, 172, 0.14) !important;
+  color: var(--navy) !important;
 }
 
 #formview .fx-select-btn:hover,
 #formview .num-stepper:hover,
 .toolbar select:hover {
-  background: rgba(235, 244, 252, 0.96) !important;
+  border-color: rgba(11, 37, 103, 0.28) !important;
 }
 
 #formview .fx-select-btn:focus,
@@ -260,41 +330,56 @@ header::after {
 #formview select:focus,
 #formview textarea:focus {
   background: #ffffff !important;
-  border-color: rgba(21, 166, 172, 0.48) !important;
-  box-shadow: 0 0 0 3px rgba(42, 199, 202, 0.18) !important;
+  border-color: var(--teal-vivid) !important;
+  box-shadow: 0 0 0 3px rgba(42, 199, 202, 0.22) !important;
 }
 
+/* High-contrast Segmented Pills (UAB / MB / IĮ & PVM / SVS / Ne PVM) */
 #formview .seg-control,
 #formview .seg-group {
-  background: rgba(240, 246, 252, 0.94) !important;
+  background: #ebf1f8 !important;
   border: 0 !important;
-  box-shadow: none !important;
+  box-shadow: inset 0 1px 2px rgba(11, 37, 103, 0.05) !important;
 }
 
 #formview .seg-glider {
-  background: #ffffff !important;
-  box-shadow: 0 3px 10px -2px rgba(11, 37, 103, 0.14) !important;
+  background: linear-gradient(135deg, var(--navy) 0%, #134a8a 100%) !important;
+  box-shadow: 0 4px 12px -4px rgba(11, 37, 103, 0.45) !important;
 }
 
+#formview .seg-pill,
+#formview .seg-btn {
+  color: #2c3f5e !important;
+  font-weight: 600 !important;
+}
+
+#formview .seg-pill.is-active,
+#formview .seg-pill[aria-pressed="true"],
 #formview .seg-btn.is-active,
 #formview .seg-btn[aria-pressed="true"] {
-  color: var(--navy) !important;
+  color: #ffffff !important;
   font-weight: 600 !important;
+}
+
+#formview .seg-group.seg-track:not(:has(.seg-glider.is-ready)) .seg-pill.is-active {
+  background: linear-gradient(135deg, var(--navy) 0%, #134a8a 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px -4px rgba(11, 37, 103, 0.45) !important;
 }
 
 /* Tactile glowing range sliders */
 input.num-slider {
-  background: linear-gradient(90deg, var(--navy) 0%, var(--teal-bright) var(--slider-pct, 0%), rgba(11, 37, 103, 0.09) var(--slider-pct, 0%)) !important;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--teal-bright) var(--slider-pct, 0%), rgba(11, 37, 103, 0.14) var(--slider-pct, 0%)) !important;
 }
 
 input.num-slider::-webkit-slider-thumb {
   border-color: var(--teal-vivid) !important;
-  box-shadow: 0 0 0 4px rgba(42, 199, 202, 0.14), 0 3px 10px rgba(11, 37, 103, 0.22) !important;
+  box-shadow: 0 0 0 4px rgba(42, 199, 202, 0.18), 0 3px 10px rgba(11, 37, 103, 0.26) !important;
 }
 
 input.num-slider:hover::-webkit-slider-thumb {
   transform: scale(1.16) !important;
-  box-shadow: 0 0 0 6px rgba(42, 199, 202, 0.20), 0 4px 12px rgba(11, 37, 103, 0.26) !important;
+  box-shadow: 0 0 0 6px rgba(42, 199, 202, 0.24), 0 4px 12px rgba(11, 37, 103, 0.30) !important;
 }
 
 /* Alive, borderless partner cards with multi-layer shadow + dynamic specular light catch */
@@ -784,6 +869,50 @@ header .navcta:hover,
 
 .page-hero {
   padding-top: 28px !important;
+}
+
+/* Crisp high-contrast cookie consent banner (never milky/foggy) */
+.cc-banner {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border: 0 !important;
+  box-shadow: 0 18px 46px -14px rgba(11, 37, 103, 0.22), 0 0 0 1px rgba(11, 37, 103, 0.06) !important;
+}
+
+.cc-banner p,
+.cc-text {
+  color: #243554 !important;
+}
+
+.cc-text a {
+  color: var(--teal-deep) !important;
+  font-weight: 600 !important;
+}
+
+.cc-btn-primary {
+  background: linear-gradient(135deg, #1cb5b8 0%, #0b7d88 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 20px -6px rgba(21, 166, 172, 0.45) !important;
+}
+
+.cc-btn-outline {
+  background: #eaf1f8 !important;
+  color: var(--navy) !important;
+  font-weight: 600 !important;
+}
+
+.cc-btn-text {
+  color: #364a6a !important;
+  font-weight: 600 !important;
+}
+
+/* Richer body copy ink so cards & sections never look washed out */
+.provider .p-summary,
+.provider ul li,
+.intro-stage .lead,
+.step p,
+.bento-card p {
+  color: #334561 !important;
 }
 
 /* Hide any stray eyebrow / kicker labels */
