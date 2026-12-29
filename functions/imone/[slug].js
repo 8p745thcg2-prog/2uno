@@ -92,7 +92,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/white-glow.css?v=2">
+<link rel="stylesheet" href="/assets/white-glow.css?v=3">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
 </head>
 <body>

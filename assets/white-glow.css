@@ -1,42 +1,22 @@
 /* ==========================================================================
-   2UNO.lt — Luminous White-Light & Glass Glow Layer (`dev-glow`)
+   2UNO.lt — Pure White-Light & Minimal Framing Layer (`dev-glow` v3)
    Built cleanly over original v73 — ZERO text or calculator changes.
-   Adds radiant white daylight, soft aqua-sky halo behind glass, crisp
-   inner-white specular rims, and gentle spacing/unclip polish.
+   Purer luminous white canvas, ultra-soft aqua-sky radiance behind content,
+   and stripped heavy boxes/borders for airy, open clarity.
    ========================================================================== */
 
 :root {
   --bg-canvas: #ffffff;
-  --glow-aqua: rgba(64, 206, 208, 0.24);
-  --glow-sky: rgba(145, 208, 255, 0.22);
-  --glow-white: rgba(255, 255, 255, 0.96);
-  --glow-rim: rgba(255, 255, 255, 0.98);
-  --glow-line: rgba(15, 76, 117, 0.08);
-  --glow-line-strong: rgba(15, 76, 117, 0.14);
-  --glow-shadow-sm:
-    inset 0 1px 0 var(--glow-rim),
-    0 2px 10px -2px rgba(25, 130, 145, 0.07),
-    0 10px 26px -12px rgba(15, 62, 110, 0.09);
-  --glow-shadow-md:
-    inset 0 1.5px 0 var(--glow-rim),
-    0 0 0 1px rgba(255, 255, 255, 0.85),
-    0 14px 40px -16px rgba(18, 128, 138, 0.13),
-    0 6px 20px -10px rgba(15, 62, 110, 0.08);
-  --glow-shadow-hover:
-    inset 0 1.5px 0 #ffffff,
-    0 0 0 1px rgba(64, 206, 208, 0.26),
-    0 0 32px -6px rgba(64, 206, 208, 0.24),
-    0 22px 48px -18px rgba(15, 62, 110, 0.14);
+  --glow-line: rgba(15, 76, 117, 0.055);
+  --glow-line-strong: rgba(15, 76, 117, 0.11);
+  --glow-soft-fill: rgba(244, 248, 250, 0.78);
+  --glow-shadow-soft: 0 10px 36px -20px rgba(15, 62, 110, 0.10), 0 0 28px -12px rgba(72, 210, 214, 0.12);
+  --glow-shadow-hover: 0 20px 50px -22px rgba(15, 62, 110, 0.14), 0 0 38px -10px rgba(72, 210, 214, 0.22);
 }
 
-html {
-  background: #ffffff !important;
-  overflow-x: clip;
-}
-
+html,
 body {
-  background:
-    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(255, 255, 255, 1) 0%, rgba(246, 253, 255, 0.65) 45%, #ffffff 78%) !important;
+  background: #ffffff !important;
   overflow-x: clip;
 }
 
@@ -46,98 +26,180 @@ body {
   display: none !important;
 }
 
-/* Luminous white-light + soft sky/turquoise horizon aura behind content */
+/* Purer white canvas with whisper-soft sky/aqua horizon light behind content */
 .ambient-soft-top {
   height: 760px !important;
   inset: -4% -6% auto -6% !important;
   background:
-    radial-gradient(48% 50% at 50% 4%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.72) 40%, transparent 74%),
-    radial-gradient(54% 48% at 24% 8%, rgba(156, 214, 255, 0.24) 0%, rgba(255, 255, 255, 0) 68%),
-    radial-gradient(54% 52% at 76% 6%, rgba(86, 216, 216, 0.22) 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(70% 44% at 50% 34%, rgba(226, 249, 252, 0.42) 0%, transparent 72%) !important;
-  filter: blur(18px);
+    radial-gradient(56% 52% at 50% 0%, #ffffff 0%, rgba(255, 255, 255, 0.85) 48%, transparent 78%),
+    radial-gradient(48% 44% at 22% 8%, rgba(168, 220, 255, 0.13) 0%, transparent 70%),
+    radial-gradient(48% 44% at 78% 6%, rgba(102, 224, 226, 0.12) 0%, transparent 70%) !important;
+  filter: blur(24px);
 }
 
-/* Radiant mouse-follow white + aqua glow BEHIND frosted white glass cards */
+/* Soft radiant mouse-follow glow behind open white canvas */
 .cursor-sky-halo {
-  width: 960px !important;
-  height: 960px !important;
-  margin-left: -480px !important;
-  margin-top: -480px !important;
+  width: 880px !important;
+  height: 880px !important;
+  margin-left: -440px !important;
+  margin-top: -440px !important;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.75) 0%,
-    rgba(88, 222, 224, 0.24) 24%,
-    rgba(154, 216, 255, 0.14) 44%,
-    rgba(255, 255, 255, 0) 70%
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(104, 226, 228, 0.15) 26%,
+    rgba(168, 220, 255, 0.08) 46%,
+    transparent 70%
   ) !important;
-  opacity: 0.92 !important;
+  opacity: 0.90 !important;
 }
 
 .cursor-sky-halo.is-active {
   opacity: 1 !important;
 }
 
-/* Subtle extra white sheen at top & edges of sticky glass header */
+/* Open borderless frosted header */
 header,
 header.is-scrolled {
-  background: rgba(255, 255, 255, 0.80) !important;
-  backdrop-filter: blur(26px) saturate(1.75) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(1.75) !important;
-  border: 1px solid rgba(255, 255, 255, 0.96) !important;
-  box-shadow:
-    inset 0 1.5px 0 #ffffff,
-    0 0 0 1px rgba(15, 76, 117, 0.06),
-    0 0 28px -8px rgba(88, 222, 224, 0.22),
-    0 14px 36px -14px rgba(15, 62, 110, 0.12) !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(24px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.5) !important;
+  border: 0 !important;
+  box-shadow: 0 8px 30px -18px rgba(15, 62, 110, 0.12), 0 0 24px -14px rgba(88, 220, 224, 0.18) !important;
 }
 
-/* Comfortable breathing room below floating header at scrollY = 0 */
+header nav a.partner-link {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+header nav a.partner-link:hover {
+  background: rgba(14, 124, 130, 0.06) !important;
+}
+
+/* Open airy hero without pill frame or vertical KPI separators */
 .intro-stage {
-  padding-top: 26px !important;
-  margin-bottom: 18px !important;
+  padding-top: 28px !important;
+  margin-bottom: 22px !important;
 }
 
 .intro-stage .eyebrow {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border: 1px solid rgba(255, 255, 255, 1) !important;
-  box-shadow:
-    0 0 0 1px rgba(20, 152, 158, 0.16),
-    0 0 24px -4px rgba(70, 212, 214, 0.26),
-    0 8px 20px -10px rgba(15, 62, 110, 0.12) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 6px !important;
 }
 
 .intro-stage h1 em {
-  text-shadow: 0 0 36px rgba(55, 198, 200, 0.22);
+  text-shadow: 0 0 32px rgba(55, 198, 200, 0.18);
 }
 
-/* Luminous frosted glass surfaces everywhere */
-#formview,
+.intro-trust-inline,
+.trust-kpi {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Strip heavy outer frame & top teal bar from #formview — soft open well */
+#formview {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 0 !important;
+  box-shadow: 0 12px 42px -24px rgba(15, 62, 110, 0.09) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+
+#formview::before {
+  display: none !important;
+  content: none !important;
+}
+
+#formview fieldset,
+#formview .question-section {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+/* Soft borderless input wells inside calculator */
+#formview .fx-select-btn,
+#formview .num-stepper,
+#formview input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+#formview select,
+#formview textarea,
+.toolbar select {
+  background: rgba(246, 249, 251, 0.90) !important;
+  border: 1px solid rgba(15, 76, 117, 0.06) !important;
+  box-shadow: none !important;
+}
+
+#formview .fx-select-btn:focus,
+#formview .num-stepper:focus-within,
+#formview input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+#formview select:focus,
+#formview textarea:focus {
+  background: #ffffff !important;
+  border-color: rgba(20, 147, 153, 0.38) !important;
+  box-shadow: 0 0 0 3px rgba(20, 147, 153, 0.12) !important;
+}
+
+#formview .seg-control,
+#formview .seg-group {
+  background: rgba(244, 248, 250, 0.92) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#formview .seg-glider {
+  box-shadow: 0 2px 8px -2px rgba(15, 62, 110, 0.10) !important;
+}
+
+/* Borderless airy partner cards with whisper-soft white glow elevation */
 .provider,
-.provider.is-partner,
-.company.ic,
-.faq details,
-.faq-intro,
-.account,
-.account-side,
-.account-panel,
-.step,
-.hero-facts,
-.card {
-  background: rgba(255, 255, 255, 0.84) !important;
-  backdrop-filter: blur(22px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
-  border-color: rgba(255, 255, 255, 0.96) !important;
-  box-shadow: var(--glow-shadow-md) !important;
+.provider.is-partner {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 0 !important;
+  box-shadow: var(--glow-shadow-soft) !important;
 }
 
 .provider:hover,
-.provider.is-partner:hover,
-.company.ic:hover,
-.step:hover,
-.faq details:hover {
-  background: rgba(255, 255, 255, 0.95) !important;
+.provider.is-partner:hover {
+  background: #ffffff !important;
+  border: 0 !important;
   box-shadow: var(--glow-shadow-hover) !important;
+}
+
+/* Remove inner boxy borders & soften dividers inside partner cards */
+.p-badge,
+.offers-count,
+.dir-jump a {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.p-badge {
+  background: rgba(20, 147, 153, 0.08) !important;
+}
+
+.offers-count {
+  background: rgba(15, 76, 117, 0.05) !important;
+}
+
+.dir-jump a {
+  background: rgba(244, 248, 250, 0.90) !important;
+}
+
+.dir-jump a:hover {
+  background: rgba(20, 147, 153, 0.10) !important;
+}
+
+.provider .p-specs,
+.provider .provider-top,
+.provider .provider-foot,
+.provider .p-clean-list li,
+.provider .p-feat-list li {
+  border-color: rgba(15, 76, 117, 0.045) !important;
 }
 
 /* Keep full card text visible cleanly without mid-word clipping */
@@ -157,17 +219,88 @@ header.is-scrolled {
   max-height: none !important;
 }
 
+/* Open borderless inner-page cards & sections */
+.step {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.company.ic,
+.hero-facts,
+.cp .tl-step,
+.account-side,
+.account-panel,
+.authshell,
+.card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 0 !important;
+  box-shadow: var(--glow-shadow-soft) !important;
+}
+
+.company.ic:hover {
+  background: #ffffff !important;
+  border: 0 !important;
+  box-shadow: var(--glow-shadow-hover) !important;
+}
+
+/* Borderless open FAQ rows separated only by whisper hairlines */
+.faq-intro {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+}
+
+.faq details {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(15, 76, 117, 0.07) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.faq details:hover {
+  background: rgba(246, 251, 252, 0.55) !important;
+}
+
+.account {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Clean soft button outlines on secondary buttons */
+.provider:not(.has-quote) .provider-more-btn,
+.btn.light,
+button.light {
+  background: rgba(246, 249, 251, 0.92) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.provider:not(.has-quote) .provider-more-btn:hover,
+.btn.light:hover,
+button.light:hover {
+  background: #0e8288 !important;
+  color: #ffffff !important;
+}
+
 /* Bright luminous glow on primary CTA buttons (excluding white button inside .closing) */
 .btn:not(.light):not(.ghost):not(.danger),
 header .navcta,
 .steps-actions .btn {
   background: linear-gradient(180deg, #1aa3aa 0%, #0e8288 100%) !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
+  border: 0 !important;
   color: #ffffff !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 0 24px -6px rgba(40, 192, 196, 0.45),
-    0 10px 22px -10px rgba(14, 130, 136, 0.42) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 0 22px -6px rgba(40, 192, 196, 0.42),
+    0 10px 22px -12px rgba(14, 130, 136, 0.38) !important;
 }
 
 .btn:not(.light):not(.ghost):not(.danger):hover:not(:disabled),
@@ -175,26 +308,26 @@ header .navcta:hover,
 .steps-actions .btn:hover {
   background: linear-gradient(180deg, #21b2b9 0%, #109096 100%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.50),
-    0 0 32px -4px rgba(46, 206, 210, 0.56),
-    0 14px 28px -10px rgba(14, 130, 136, 0.48) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 0 30px -4px rgba(46, 206, 210, 0.52),
+    0 14px 26px -12px rgba(14, 130, 136, 0.44) !important;
 }
 
-/* Luminous closing banner (brighter fresh aqua-teal radiance + high-contrast white CTA) */
+/* Luminous borderless closing banner with crisp glowing white CTA */
 .closing {
   background: linear-gradient(135deg, #0e7d84 0%, #169aa2 54%, #2cb7ba 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  border: 0 !important;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
-    0 0 48px -12px rgba(44, 195, 198, 0.38),
-    0 24px 52px -20px rgba(14, 108, 114, 0.28) !important;
+    0 0 46px -14px rgba(44, 195, 198, 0.36),
+    0 22px 48px -22px rgba(14, 108, 114, 0.24) !important;
 }
 
 .closing .eyebrow {
   color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.16) !important;
-  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  background: transparent !important;
+  border: 0 !important;
   box-shadow: none !important;
+  padding: 0 !important;
 }
 
 .closing .eyebrow::before {
@@ -206,10 +339,10 @@ header .navcta:hover,
 .closing .btn:not(.light):not(.ghost):not(.danger) {
   background: #ffffff !important;
   color: #0b6f75 !important;
-  border: 1px solid #ffffff !important;
+  border: 0 !important;
   box-shadow:
     0 0 28px -4px rgba(255, 255, 255, 0.62),
-    0 10px 24px -10px rgba(8, 62, 66, 0.30) !important;
+    0 10px 24px -10px rgba(8, 62, 66, 0.26) !important;
 }
 
 .closing a.btn:hover,
@@ -217,22 +350,18 @@ header .navcta:hover,
 .closing .btn:not(.light):not(.ghost):not(.danger):hover:not(:disabled) {
   background: #f2feff !important;
   color: #075358 !important;
-  border-color: #f2feff !important;
-  box-shadow:
-    0 0 36px -2px rgba(255, 255, 255, 0.78),
-    0 14px 28px -10px rgba(8, 62, 66, 0.32) !important;
 }
 
-/* Crisp visible field boundaries on frosted inner-page cards (pasirasymas, paskyra, etc.) */
+/* Subtle clean input wells on inner forms (pasirasymas, paskyra) so inputs stay unmistakable */
 .app-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 .app-main select,
 .app-main textarea,
 .account input:not([type="checkbox"]):not([type="radio"]),
 .account select,
 .account textarea {
-  border: 1px solid rgba(15, 76, 117, 0.18) !important;
+  border: 1px solid rgba(15, 76, 117, 0.12) !important;
   background: #ffffff !important;
-  box-shadow: 0 1px 2px rgba(15, 62, 110, 0.04) !important;
+  box-shadow: none !important;
 }
 
 .app-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
@@ -242,35 +371,17 @@ header .navcta:hover,
 .account select:focus,
 .account textarea:focus {
   border-color: #149399 !important;
-  box-shadow: 0 0 0 3px rgba(20, 147, 153, 0.18) !important;
+  box-shadow: 0 0 0 3px rgba(20, 147, 153, 0.14) !important;
 }
 
-/* Slightly soften white glow halo behind #formview top bar */
-#formview::before {
-  border-radius: 999px !important;
-  left: 18px !important;
-  right: 18px !important;
-  top: 0 !important;
-  opacity: 0.75 !important;
-}
-
-/* Airy radiant white footer */
+/* Pure white open footer */
 .site-footer {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, #ffffff 100%) !important;
-  border-top: 1px solid rgba(15, 76, 117, 0.07) !important;
+  background: #ffffff !important;
+  border-top: 1px solid rgba(15, 76, 117, 0.05) !important;
 }
 
-/* Gentle white glow on secondary inner-page hero & filter pills */
-.dir-jump a,
-.seg-glider,
-.p-badge,
-.offers-count {
-  box-shadow: var(--glow-shadow-sm) !important;
-}
-
-/* Inner pages comfortable breathing room */
 .page-hero {
-  padding-top: 26px !important;
+  padding-top: 28px !important;
 }
 
 @media (max-width: 900px) {
@@ -278,12 +389,12 @@ header .navcta:hover,
     padding-top: 18px !important;
   }
   .ambient-soft-top {
-    height: 560px !important;
+    height: 520px !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cursor-sky-halo {
-    opacity: 0.45 !important;
+    opacity: 0.40 !important;
   }
 }
