@@ -92,7 +92,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/white-glow.css?v=3">
+<link rel="stylesheet" href="/assets/white-glow.css?v=4">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
 </head>
 <body>
@@ -149,7 +149,6 @@ function renderPage(p, baseUrl) {
 
   <section class="strengths-sec">
     <div>
-      <div class="eyebrow">Stipriosios pusės</div>
       <h2>Kuo išsiskiria ši įmonė</h2>
       <p class="sec-sub">Pagrindinės priežastys, kodėl verslai renkasi šią apskaitos komandą kasdieniam darbui ir augimui.</p>
     </div>
@@ -158,7 +157,6 @@ function renderPage(p, baseUrl) {
 
   <section class="work-band">
     <div class="work-head">
-      <div class="eyebrow">Darbo tvarka</div>
       <h2>Kaip vyksta bendradarbiavimas</h2>
     </div>
     <div class="how">
@@ -200,7 +198,6 @@ function renderPage(p, baseUrl) {
 
   <section class="flow-sec">
     <div class="flow-head">
-      <div class="eyebrow">Kaip pradėti</div>
       <h2>Trys žingsniai iki sutarties</h2>
     </div>
     <div class="timeline">
@@ -229,7 +226,6 @@ function renderPage(p, baseUrl) {
 
   <section class="cta-banner">
     <div class="cta-copy">
-      <div class="eyebrow">Klausimynas verslui</div>
       <h2>Sužinokite, ar ${esc(p.name)} tinka jūsų verslui</h2>
       <p>Užpildykite vieną trumpą klausimyną – iškart matysite šios ir kitų jūsų veiklai tinkamų buhalterinių įmonių pasiūlymus.</p>
       <p class="fine">Galutines bendradarbiavimo sąlygas patvirtina pati įmonė sutarties peržiūros etape.</p>

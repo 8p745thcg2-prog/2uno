@@ -384,6 +384,104 @@ header .navcta:hover,
   padding-top: 28px !important;
 }
 
+/* Hide all eyebrow / kicker labels across every template */
+.eyebrow,
+.bento-kicker {
+  display: none !important;
+}
+
+/* Tuck header scroll-progress bar cleanly inside the rounded capsule pill */
+header::after {
+  left: 28px !important;
+  right: 28px !important;
+  border-radius: 999px !important;
+  bottom: 0 !important;
+  opacity: 0.65 !important;
+}
+
+/* Remove boxy borders around partner marquee pills */
+.marquee-item {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 14px !important;
+}
+
+.marquee-item:hover {
+  background: rgba(244, 248, 250, 0.72) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Clean, equal-height, borderless step visuals (no connector line, no AI-slop frames) */
+.steps::before {
+  display: none !important;
+  content: none !important;
+}
+
+.step-visual {
+  height: 156px !important;
+  min-height: 156px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  background: rgba(246, 250, 252, 0.78) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+  margin-bottom: 18px !important;
+}
+
+.sv-row,
+.sv-pill,
+.sv-sign-top,
+.sv-sig-pad {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.sv-row {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-radius: 12px !important;
+}
+
+.sv-sig-pad {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border-radius: 12px !important;
+}
+
+.sv-pill {
+  background: rgba(255, 255, 255, 0.88) !important;
+}
+
+.sv-pill.is-dark {
+  background: #0e8288 !important;
+}
+
+.sv-pill.is-teal {
+  background: rgba(20, 147, 153, 0.12) !important;
+}
+
+/* Soft borderless highlight column in comparison table */
+.k-t .k-hl,
+.k-t th.k-hl,
+.k-t td.k-hl {
+  background: rgba(232, 248, 249, 0.56) !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+
+.k-t th.k-hl.k-top {
+  border-radius: 16px 16px 0 0 !important;
+}
+
+.k-t tr:last-child td.k-hl {
+  border-radius: 0 0 16px 16px !important;
+}
+
 @media (max-width: 900px) {
   .intro-stage {
     padding-top: 18px !important;
