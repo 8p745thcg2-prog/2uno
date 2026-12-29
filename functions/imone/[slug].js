@@ -80,7 +80,7 @@ function renderPage(p, baseUrl) {
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FAF8F4">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} – ${esc(p.tag)} | 2UNO</title>
 <meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Susipažinkite su įmonės stipriosiomis pusėmis, darbo tvarka ir apskaitos programomis 2UNO platformoje.">
@@ -91,8 +91,8 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/styles.css?v=76">
-<link rel="stylesheet" href="/assets/cookie-consent.css?v=53">
+<link rel="stylesheet" href="/assets/atelier.css?v=3">
+<link rel="stylesheet" href="/assets/cookie-consent.css?v=55">
 </head>
 <body>
 <header>
@@ -285,6 +285,7 @@ ${JSON.stringify({
 })}
 </script>
 <script src="/assets/scroll-reveal.js?v=74" defer></script>
+<script src="/assets/atelier.js?v=1" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
