@@ -91,8 +91,8 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/styles.css?v=76">
-<link rel="stylesheet" href="/assets/cookie-consent.css?v=53">
+<link rel="stylesheet" href="/assets/styles.css?v=77">
+<link rel="stylesheet" href="/assets/cookie-consent.css?v=54">
 </head>
 <body>
 <header>
@@ -284,7 +284,7 @@ ${JSON.stringify({
   ...(hasRating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: String(p.rating), reviewCount: String(p.reviews) } } : {}),
 })}
 </script>
-<script src="/assets/scroll-reveal.js?v=74" defer></script>
+<script src="/assets/scroll-reveal.js?v=75" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
