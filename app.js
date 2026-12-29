@@ -311,7 +311,7 @@ const SPARK_SVG='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
 
 function brandMarkHtml(p,cls='monogram'){return p.logo?`<div class="${cls} has-logo"><img src="${esc(p.logo)}" alt="${esc(p.name)}"></div>`:`<div class="${cls}">${esc(p.mark)}</div>`;}
 function cardBadgeHtml(p){
- if(p.legalName)return `<span class="p-badge is-verified">${SHIELD_SVG}Patikrintas partneris</span>`;
+ if(p.legalName)return '<span></span>';
  if((p.rating||0)>=4.9||(p.clients||0)>=100)return `<span class="p-badge">${SPARK_SVG}Populiarus</span>`;
  return `<span class="p-badge">${SHIELD_SVG}Atrinktas</span>`;
 }

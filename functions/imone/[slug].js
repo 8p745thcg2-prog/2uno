@@ -54,7 +54,7 @@ function renderPage(p, baseUrl) {
       ? [{ val: `${p.clients}`, lbl: ltPlural(p.clients, 'klientas', 'klientai', 'klientų') }]
       : (p.totalClients ? [{ val: String(p.totalClients), lbl: 'aptarnaujamų klientų' }] : [])),
     { val: p.responseTime || 'Per 1 d. d.', lbl: 'reakcijos laikas' },
-    ...(hasRating ? [{ val: `★ ${ratingStr}`, lbl: reviewsLabel, accent: true }] : []),
+    ...(hasRating ? [{ val: ratingStr, lbl: reviewsLabel, star: true }] : []),
   ];
 
   const factRows = [
@@ -91,8 +91,8 @@ function renderPage(p, baseUrl) {
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
-<link rel="stylesheet" href="/assets/styles.css?v=75">
-<link rel="stylesheet" href="/assets/cookie-consent.css?v=52">
+<link rel="stylesheet" href="/assets/styles.css?v=76">
+<link rel="stylesheet" href="/assets/cookie-consent.css?v=53">
 </head>
 <body>
 <header>
@@ -123,13 +123,12 @@ function renderPage(p, baseUrl) {
       <div class="hero-main">
         <div class="hero-top">
           ${p.logo ? `<img class="brand-logo-img" src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<div class="mono" aria-hidden="true">${esc(p.mark)}</div>`}
-          <span class="verified-mark">${ICON.shield} Patikrintas 2UNO partneris</span>
         </div>
-        <div class="hero-kicker">${esc(p.tag)}</div>
         <h1>${esc(p.name)}</h1>
+        ${p.tag ? `<p class="hero-tag">${esc(p.tag)}</p>` : ''}
         <p class="lead">${esc(p.summary || p.desc)}</p>
         <div class="proof-bar" aria-label="Patikimumo rodikliai">
-          ${proofMetrics.map((m) => `<div class="pf-item${m.accent ? ' is-star' : ''}"><div class="pf-val">${esc(m.val)}</div><div class="pf-lbl">${esc(m.lbl)}</div></div>`).join('')}
+          ${proofMetrics.map((m) => `<div class="pf-item${m.star ? ' is-star' : ''}"><div class="pf-val">${m.star ? '<span class="pf-star" aria-hidden="true">★</span> ' : ''}${esc(m.val)}</div><div class="pf-lbl">${esc(m.lbl)}</div></div>`).join('')}
         </div>
         <div class="hero-actions">
           <a class="btn-main" href="/index.html?partneris=${encodeURIComponent(p.slug)}#skaiciuokle">Gauti „${esc(p.name)}“ pasiūlymą <span class="ar" aria-hidden="true">${ICON.arrow}</span></a>
