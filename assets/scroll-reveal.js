@@ -657,17 +657,17 @@
     if (reduceMotion || !document.body) return;
 
     var heroTargets = document.querySelectorAll(
-      '.cl-hero-grid, .page-hero, #formview, #skaiciuokle .heading-offers, #cards .provider, .cp .hero-shell, .companies .company.ic, .authshell, .mk-app-hero, .mk-auth-grid .authstory, .mk-auth-grid .authform'
+      '.page-hero, #formview, #skaiciuokle .heading-offers, #cards .provider, .cp .hero-shell, .companies .company.ic, .authshell, .mk-app-hero, .mk-auth-grid .authstory, .mk-auth-grid .authform'
     );
     Array.prototype.forEach.call(heroTargets, function (el, idx) {
-      var delay = Math.min(idx, 6) * 45;
+      var delay = Math.min(idx, 6) * 50;
       el.style.setProperty('--enter-delay', delay + 'ms');
       el.classList.add('enter-rise');
     });
 
     if (!('IntersectionObserver' in window)) return;
     var revealSelector =
-      '.cl-section-head, .cl-col, .cl-cmp-table, .cl-faq-side, .cl-closing-inner, .mk-pillar, .mk-g-row, .mk-who-card, .companies .company.ic, .cp .strengths li, .cp .work-band, .cp .tl-step, .cp .cta-banner, section.block';
+      '.fr-head, .fr-card, .fr-bento-foot, .fr-table-card, .fr-faq-side, .fr-closing-card, .mk-pillar, .mk-g-row, .mk-who-card, .companies .company.ic, .cp .strengths li, .cp .work-band, .cp .tl-step, .cp .cta-banner, section.block';
     var candidates = Array.prototype.slice.call(document.querySelectorAll(revealSelector));
 
     var vh = window.innerHeight || document.documentElement.clientHeight;
