@@ -92,7 +92,7 @@ function renderPage(p, baseUrl) {
 <meta property="og:site_name" content="2UNO">
 <meta property="og:url" content="${url}">
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/white-glow.css?v=4">
+<link rel="stylesheet" href="/assets/white-glow.css?v=7">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
 </head>
 <body>
@@ -287,6 +287,7 @@ ${JSON.stringify({
 })}
 </script>
 <script src="/assets/scroll-reveal.js" defer></script>
+<script src="/assets/glow-motion.js?v=1" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
