@@ -1,38 +1,29 @@
 /* ==========================================================================
-   2UNO.lt — Living Daylight Glow & Logo Contrast Layer (`dev-glow` v5)
+   2UNO.lt — Calm Matte White & Muted Slate-Blue Layer (`dev-glow` v10)
    Built cleanly over original v73 — ZERO text or calculator changes,
-   ZERO eyebrows, minimal borderless framing, ZERO AI slop/generated photos.
-   Brings real life via: drifting daylight aura, logo navy + fresh turquoise
-   contrast, multi-layer luminous shadows, specular mouse catch, and spring
-   micro-interactions.
+   ZERO eyebrows, minimal framing, ZERO irritating bright gradients or blobs.
+   Palette: pure calm white (#FFFFFF), soft neutral well (#F4F7FA),
+            matte deep slate ink (#1B2A40), muted slate blue (#314863),
+            calm dusty petrol-teal (#2D7B80).
    ========================================================================== */
 
 :root {
   --bg-canvas: #ffffff;
-  --navy: #0b2567;
-  --navy-ink: #091a44;
-  --navy-soft: #1a3a8a;
-  --teal-vivid: #15a6ac;
-  --teal-bright: #2ac7ca;
-  --teal-deep: #0b7a82;
-  --sky-glow: rgba(110, 186, 255, 0.28);
-  --aqua-glow: rgba(42, 199, 202, 0.26);
+  --navy: #314863;         /* Prigesinta matinė mėlyna */
+  --navy-hover: #25384f;
+  --navy-ink: #1b2a40;     /* Rami tamsi skalūno juoda-mėlyna */
+  --navy-soft: #3f5875;
+  --teal-vivid: #2d7b80;   /* Rami matinė petrol žalsvai mėlyna */
+  --teal-bright: #3b8d92;
+  --teal-deep: #24666b;
+  --surface-well: #f2f5f8;
+  --line-subtle: rgba(27, 42, 64, 0.08);
+  --line-input: rgba(27, 42, 64, 0.16);
 
-  --glow-shadow-rest:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    0 2px 10px -4px rgba(11, 37, 103, 0.05),
-    0 18px 42px -18px rgba(18, 150, 158, 0.14);
-  --glow-shadow-hover:
-    inset 0 1.5px 0 #ffffff,
-    0 6px 18px -8px rgba(11, 37, 103, 0.10),
-    0 24px 52px -18px rgba(11, 37, 103, 0.16),
-    0 0 38px -8px rgba(46, 206, 210, 0.30);
-  --glow-shadow-form:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    0 8px 26px -14px rgba(11, 37, 103, 0.08),
-    0 22px 54px -26px rgba(21, 166, 172, 0.16);
-  --glow-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --glow-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --matte-shadow-rest: 0 2px 10px -4px rgba(27, 42, 64, 0.05), 0 12px 30px -18px rgba(27, 42, 64, 0.10);
+  --matte-shadow-hover: 0 6px 18px -8px rgba(27, 42, 64, 0.08), 0 20px 42px -18px rgba(27, 42, 64, 0.14);
+  --matte-shadow-form: 0 4px 16px -8px rgba(27, 42, 64, 0.06), 0 16px 38px -20px rgba(27, 42, 64, 0.11);
+  --matte-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html,
@@ -41,115 +32,60 @@ body {
   overflow-x: clip;
 }
 
-/* Remove boxy graph-paper grid */
+/* Remove boxy graph-paper grid & loud background blobs */
 .hero-arch-grid {
   opacity: 0 !important;
   display: none !important;
 }
 
-/* Living, slowly drifting daylight aura (visible on standard monitors!) */
+/* Calm, barely-there matte warmth (no irritating turquoise-blue wash!) */
 .ambient-soft-top {
-  height: 820px !important;
-  inset: -6% -10% auto -10% !important;
-  background:
-    radial-gradient(46% 48% at 22% 16%, rgba(124, 196, 255, 0.32) 0%, rgba(196, 228, 255, 0.10) 46%, transparent 74%),
-    radial-gradient(48% 50% at 78% 12%, rgba(56, 207, 209, 0.28) 0%, rgba(164, 238, 239, 0.09) 48%, transparent 74%),
-    radial-gradient(42% 40% at 50% 4%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 50%, transparent 80%) !important;
-  filter: blur(28px);
-  animation: glowDriftTop 18s ease-in-out infinite alternate;
-  will-change: transform;
+  height: 520px !important;
+  inset: 0 0 auto 0 !important;
+  background: radial-gradient(62% 55% at 50% 0%, rgba(235, 241, 247, 0.55) 0%, rgba(255, 255, 255, 0) 74%) !important;
+  filter: none !important;
+  animation: none !important;
 }
 
-@keyframes glowDriftTop {
-  0% { transform: translate3d(-1.5%, 0, 0) scale(1); }
-  50% { transform: translate3d(1.8%, 14px, 0) scale(1.035); }
-  100% { transform: translate3d(-0.8%, 22px, 0) scale(1.015); }
-}
-
-/* Mid-page luminous parallax drift layer mounted by glow-motion.js */
 .glow-aura-mid {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  will-change: transform;
+  display: none !important;
 }
 
-.glow-aura-mid::before,
-.glow-aura-mid::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(76px);
-  will-change: transform;
-}
-
-.glow-aura-mid::before {
-  width: 58vw;
-  height: 44vw;
-  max-width: 820px;
-  max-height: 620px;
-  top: 46vh;
-  left: -14vw;
-  background: radial-gradient(circle, rgba(110, 188, 255, 0.20) 0%, rgba(110, 188, 255, 0) 70%);
-  animation: glowFloatLeft 22s ease-in-out infinite alternate;
-}
-
-.glow-aura-mid::after {
-  width: 56vw;
-  height: 46vw;
-  max-width: 800px;
-  max-height: 640px;
-  top: 52vh;
-  right: -12vw;
-  background: radial-gradient(circle, rgba(46, 204, 208, 0.20) 0%, rgba(46, 204, 208, 0) 70%);
-  animation: glowFloatRight 20s ease-in-out infinite alternate;
-}
-
-@keyframes glowFloatLeft {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(6vw, -6vh, 0); }
-}
-
-@keyframes glowFloatRight {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-5vw, 5vh, 0); }
-}
-
-/* Crisp, responsive radiant mouse-follow light behind frosted white cards */
+/* Subtle muted mouse-follow sheen ONLY on desktop fine pointers */
 .cursor-sky-halo {
-  width: 680px !important;
-  height: 680px !important;
-  margin-left: -340px !important;
-  margin-top: -340px !important;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(48, 207, 209, 0.24) 24%,
-    rgba(112, 184, 255, 0.14) 46%,
-    transparent 70%
-  ) !important;
-  opacity: 0.95 !important;
+  display: none !important;
 }
 
-.cursor-sky-halo.is-active {
-  opacity: 1 !important;
+@media (hover: hover) and (pointer: fine) {
+  .cursor-sky-halo {
+    display: block !important;
+    width: 560px !important;
+    height: 560px !important;
+    margin-left: -280px !important;
+    margin-top: -280px !important;
+    background: radial-gradient(
+      circle,
+      rgba(49, 72, 99, 0.055) 0%,
+      rgba(45, 123, 128, 0.03) 34%,
+      transparent 70%
+    ) !important;
+    opacity: 0.9 !important;
+  }
 }
 
-/* Logo Navy + Vivid Turquoise Typography Contrast */
+/* Calm Matte Typography */
 h1, h2, h3, .bento-metric, .trust-kpi strong {
   color: var(--navy-ink) !important;
 }
 
 .intro-stage h1 em {
-  color: #0e999f !important;
-  text-shadow: 0 0 32px rgba(42, 199, 202, 0.26);
+  color: var(--teal-vivid) !important;
+  text-shadow: none !important;
 }
 
 .bento-card.is-featured .bento-metric {
-  color: #0e999f !important;
-  text-shadow: 0 0 28px rgba(42, 199, 202, 0.22);
+  color: var(--teal-vivid) !important;
+  text-shadow: none !important;
 }
 
 .workspace-heading > span,
@@ -157,28 +93,25 @@ h1, h2, h3, .bento-metric, .trust-kpi strong {
   color: var(--navy) !important;
 }
 
-/* Crisp solid-frosted Header (prevents scrolled text bleeding through on mobile) */
+/* Crisp Solid-Matte Floating Header (no bleed-through on mobile) */
 header,
 header.is-scrolled {
-  background: rgba(255, 255, 255, 0.94) !important;
-  backdrop-filter: blur(26px) saturate(1.8) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(1.8) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
   border: 0 !important;
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 10px 32px -14px rgba(11, 37, 103, 0.16),
-    0 0 24px -10px rgba(46, 204, 208, 0.22) !important;
+  box-shadow: 0 6px 24px -14px rgba(27, 42, 64, 0.14), 0 0 0 1px rgba(27, 42, 64, 0.04) !important;
 }
 
 header nav a.partner-link {
   border: 0 !important;
   background: transparent !important;
-  color: var(--teal-deep) !important;
+  color: var(--navy) !important;
   font-weight: 600 !important;
 }
 
 header nav a.partner-link:hover {
-  background: rgba(21, 166, 172, 0.09) !important;
+  background: rgba(49, 72, 99, 0.06) !important;
 }
 
 header::after {
@@ -186,11 +119,11 @@ header::after {
   right: 28px !important;
   border-radius: 999px !important;
   bottom: 0 !important;
-  background: linear-gradient(90deg, var(--navy) 0%, var(--teal-bright) 100%) !important;
-  opacity: 0.85 !important;
+  background: var(--navy) !important;
+  opacity: 0.35 !important;
 }
 
-/* Open airy hero with energetic navy/teal KPI rhythm */
+/* Open Calm Hero */
 .intro-stage {
   padding-top: 28px !important;
   margin-bottom: 22px !important;
@@ -204,23 +137,20 @@ header::after {
 }
 
 .trust-kpi strong {
-  color: var(--navy) !important;
+  color: var(--navy-ink) !important;
 }
 
 .trust-kpi:nth-child(2) strong {
-  color: #0e999f !important;
+  color: var(--teal-vivid) !important;
 }
 
-/* Crisp pure-white #formview with rich ink contrast (never milky/foggy!) */
+/* Matte Crisp #formview */
 #formview {
-  background: rgba(255, 255, 255, 0.96) !important;
+  background: #ffffff !important;
   border: 0 !important;
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 8px 28px -12px rgba(11, 37, 103, 0.12),
-    0 24px 56px -22px rgba(21, 166, 172, 0.20) !important;
-  backdrop-filter: blur(22px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.5) !important;
+  box-shadow: var(--matte-shadow-form) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 #formview::before {
@@ -241,12 +171,12 @@ header::after {
 }
 
 #formview .field label {
-  color: #0f2142 !important;
+  color: var(--navy-ink) !important;
   font-weight: 600 !important;
 }
 
 #formview .calc-progress-top span {
-  color: #243652 !important;
+  color: #36475e !important;
   font-weight: 500 !important;
 }
 
@@ -256,15 +186,15 @@ header::after {
 }
 
 #formview .calc-progress-bar {
-  background: rgba(11, 37, 103, 0.09) !important;
+  background: #e9eef3 !important;
 }
 
 #formview .calc-progress-fill {
-  background: linear-gradient(90deg, var(--navy) 0%, var(--teal-bright) 100%) !important;
-  box-shadow: 0 0 12px rgba(42, 199, 202, 0.45);
+  background: var(--teal-vivid) !important;
+  box-shadow: none !important;
 }
 
-/* Sharp, unmistakable single-layer form controls (NO milky fog, NO double borders!) */
+/* Single-layer Crisp Inputs (NO milky fog, NO double border!) */
 #formview .fx-select-btn,
 #formview .num-stepper,
 #formview input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
@@ -272,25 +202,24 @@ header::after {
 #formview textarea,
 .toolbar select {
   background: #ffffff !important;
-  border: 1px solid rgba(11, 37, 103, 0.16) !important;
-  color: #0a193a !important;
-  box-shadow: 0 1px 2px rgba(11, 37, 103, 0.04) !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+  border: 1px solid var(--line-input) !important;
+  color: var(--navy-ink) !important;
+  box-shadow: none !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 
 #formview .fx-select-val.is-placeholder,
 #formview input::placeholder,
 #formview textarea::placeholder {
-  color: #536580 !important;
+  color: #5c6c82 !important;
   opacity: 1 !important;
 }
 
-/* Remove nested double-border inside .num-stepper so - [ Įrašykite ] + is ONE crisp control */
 #formview .num-stepper {
   overflow: hidden;
   border-radius: 12px !important;
   background: #ffffff !important;
-  border: 1px solid rgba(11, 37, 103, 0.16) !important;
+  border: 1px solid var(--line-input) !important;
 }
 
 #formview .num-stepper input[type="number"],
@@ -300,7 +229,7 @@ header::after {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: #0a193a !important;
+  color: var(--navy-ink) !important;
   font-weight: 500 !important;
   padding-left: 2px !important;
   padding-right: 2px !important;
@@ -308,20 +237,20 @@ header::after {
 
 #formview .num-stepper button {
   color: var(--navy) !important;
-  background: rgba(242, 246, 252, 0.85) !important;
+  background: #f2f5f8 !important;
   border: 0 !important;
   font-weight: 700 !important;
 }
 
 #formview .num-stepper button:hover {
-  background: rgba(21, 166, 172, 0.14) !important;
-  color: var(--navy) !important;
+  background: #e5ebf1 !important;
+  color: var(--navy-ink) !important;
 }
 
 #formview .fx-select-btn:hover,
 #formview .num-stepper:hover,
 .toolbar select:hover {
-  border-color: rgba(11, 37, 103, 0.28) !important;
+  border-color: rgba(27, 42, 64, 0.28) !important;
 }
 
 #formview .fx-select-btn:focus,
@@ -330,26 +259,26 @@ header::after {
 #formview select:focus,
 #formview textarea:focus {
   background: #ffffff !important;
-  border-color: var(--teal-vivid) !important;
-  box-shadow: 0 0 0 3px rgba(42, 199, 202, 0.22) !important;
+  border-color: var(--navy) !important;
+  box-shadow: 0 0 0 3px rgba(49, 72, 99, 0.12) !important;
 }
 
-/* High-contrast Segmented Pills (UAB / MB / IĮ & PVM / SVS / Ne PVM) */
+/* Flat Matte Muted-Blue Segmented Pills (NO gradient!) */
 #formview .seg-control,
 #formview .seg-group {
-  background: #ebf1f8 !important;
+  background: #edf2f7 !important;
   border: 0 !important;
-  box-shadow: inset 0 1px 2px rgba(11, 37, 103, 0.05) !important;
+  box-shadow: none !important;
 }
 
 #formview .seg-glider {
-  background: linear-gradient(135deg, var(--navy) 0%, #134a8a 100%) !important;
-  box-shadow: 0 4px 12px -4px rgba(11, 37, 103, 0.45) !important;
+  background: var(--navy) !important;
+  box-shadow: 0 2px 6px -2px rgba(27, 42, 64, 0.25) !important;
 }
 
 #formview .seg-pill,
 #formview .seg-btn {
-  color: #2c3f5e !important;
+  color: #36475e !important;
   font-weight: 600 !important;
 }
 
@@ -362,77 +291,54 @@ header::after {
 }
 
 #formview .seg-group.seg-track:not(:has(.seg-glider.is-ready)) .seg-pill.is-active {
-  background: linear-gradient(135deg, var(--navy) 0%, #134a8a 100%) !important;
+  background: var(--navy) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 12px -4px rgba(11, 37, 103, 0.45) !important;
+  box-shadow: 0 2px 6px -2px rgba(27, 42, 64, 0.25) !important;
 }
 
-/* Tactile glowing range sliders */
+/* Calm Matte Range Sliders */
 input.num-slider {
-  background: linear-gradient(90deg, var(--navy) 0%, var(--teal-bright) var(--slider-pct, 0%), rgba(11, 37, 103, 0.14) var(--slider-pct, 0%)) !important;
+  background: linear-gradient(90deg, var(--teal-vivid) var(--slider-pct, 0%), #e1e8ef var(--slider-pct, 0%)) !important;
 }
 
 input.num-slider::-webkit-slider-thumb {
   border-color: var(--teal-vivid) !important;
-  box-shadow: 0 0 0 4px rgba(42, 199, 202, 0.18), 0 3px 10px rgba(11, 37, 103, 0.26) !important;
+  box-shadow: 0 2px 6px rgba(27, 42, 64, 0.18) !important;
 }
 
-input.num-slider:hover::-webkit-slider-thumb {
-  transform: scale(1.16) !important;
-  box-shadow: 0 0 0 6px rgba(42, 199, 202, 0.24), 0 4px 12px rgba(11, 37, 103, 0.30) !important;
+input.num-slider::-moz-range-thumb {
+  border-color: var(--teal-vivid) !important;
+  box-shadow: 0 2px 6px rgba(27, 42, 64, 0.18) !important;
 }
 
-/* Alive, borderless partner cards with multi-layer shadow + dynamic specular light catch */
+/* Calm Matte Borderless Cards (no distracting glow spotlight) */
 .provider,
 .provider.is-partner,
 .company.ic {
   position: relative;
-  background: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(22px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.5) !important;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 0 !important;
-  box-shadow: var(--glow-shadow-rest) !important;
-  transition: transform 0.34s var(--glow-spring), box-shadow 0.32s var(--glow-ease), background-color 0.24s ease !important;
+  box-shadow: var(--matte-shadow-rest) !important;
+  transition: transform 0.28s var(--matte-ease), box-shadow 0.28s var(--matte-ease) !important;
 }
 
 .provider::before,
 .company.ic::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    360px circle at var(--glx, 50%) var(--gly, 20%),
-    rgba(48, 207, 209, 0.13) 0%,
-    rgba(112, 184, 255, 0.06) 38%,
-    transparent 70%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.28s ease;
-  z-index: 0;
-}
-
-.provider:hover::before,
-.company.ic:hover::before {
-  opacity: 1;
-}
-
-.provider > *,
-.company.ic > * {
-  position: relative;
-  z-index: 1;
+  display: none !important;
+  content: none !important;
 }
 
 .provider:hover,
 .provider.is-partner:hover,
 .company.ic:hover {
-  background: rgba(255, 255, 255, 0.98) !important;
-  transform: translateY(-5px) !important;
-  box-shadow: var(--glow-shadow-hover) !important;
+  background: #ffffff !important;
+  transform: translateY(-3px) !important;
+  box-shadow: var(--matte-shadow-hover) !important;
 }
 
-/* Vibrant minimal pills & badges (no hard borders) */
+/* Soft Matte Badges & Pills */
 .p-badge,
 .offers-count,
 .dir-jump a {
@@ -441,26 +347,24 @@ input.num-slider:hover::-webkit-slider-thumb {
 }
 
 .p-badge {
-  background: linear-gradient(135deg, rgba(21, 166, 172, 0.12), rgba(11, 37, 103, 0.06)) !important;
+  background: #edf4f4 !important;
   color: var(--teal-deep) !important;
 }
 
 .offers-count {
-  background: rgba(11, 37, 103, 0.06) !important;
+  background: #edf2f7 !important;
   color: var(--navy) !important;
 }
 
 .dir-jump a {
-  background: rgba(242, 247, 252, 0.92) !important;
+  background: #f2f5f8 !important;
   color: var(--navy-ink) !important;
-  transition: transform 0.24s var(--glow-spring), background-color 0.2s ease, box-shadow 0.24s ease !important;
+  transition: background-color 0.18s ease, color 0.18s ease !important;
 }
 
 .dir-jump a:hover {
   background: var(--navy) !important;
   color: #ffffff !important;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px -12px rgba(11, 37, 103, 0.45) !important;
 }
 
 .provider .p-specs,
@@ -468,7 +372,7 @@ input.num-slider:hover::-webkit-slider-thumb {
 .provider .provider-foot,
 .provider .p-clean-list li,
 .provider .p-feat-list li {
-  border-color: rgba(11, 37, 103, 0.055) !important;
+  border-color: rgba(27, 42, 64, 0.06) !important;
 }
 
 /* Full unclipped card text */
@@ -488,92 +392,62 @@ input.num-slider:hover::-webkit-slider-thumb {
   max-height: none !important;
 }
 
-/* Dynamic hover arrow glide on card & section links */
-.provider-more-plus,
-.steps-link {
-  transition: transform 0.26s var(--glow-spring), color 0.2s ease !important;
+.provider .p-summary,
+.provider ul li,
+.intro-stage .lead,
+.step p,
+.bento-card p {
+  color: #3a4b61 !important;
 }
 
-.provider:not(.has-quote) .provider-more-btn {
-  background: rgba(241, 246, 252, 0.96) !important;
+/* Flat Matte Card & Secondary Buttons */
+.provider:not(.has-quote) .provider-more-btn,
+.btn.light,
+button.light {
+  background: #f2f5f8 !important;
   color: var(--navy) !important;
   border: 0 !important;
   box-shadow: none !important;
   font-weight: 600 !important;
-  transition: transform 0.24s var(--glow-spring), background-color 0.2s ease, color 0.2s ease, box-shadow 0.24s ease !important;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.2s var(--matte-ease) !important;
 }
 
-.provider:not(.has-quote) .provider-more-btn:hover {
-  background: linear-gradient(135deg, var(--navy) 0%, #0f567d 100%) !important;
-  color: #ffffff !important;
-  box-shadow: 0 12px 26px -12px rgba(11, 37, 103, 0.45), 0 0 22px -6px rgba(42, 199, 202, 0.30) !important;
-  transform: translateY(-1.5px) !important;
-}
-
-.provider:not(.has-quote) .provider-more-btn:hover .provider-more-plus {
-  transform: translateX(4px);
-}
-
-.btn.light,
-button.light {
-  background: rgba(242, 247, 252, 0.94) !important;
-  color: var(--navy) !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  transition: transform 0.24s var(--glow-spring), background-color 0.2s ease, color 0.2s ease !important;
-}
-
+.provider:not(.has-quote) .provider-more-btn:hover,
 .btn.light:hover,
 button.light:hover {
   background: var(--navy) !important;
   color: #ffffff !important;
-  transform: translateY(-1.5px) !important;
+  transform: translateY(-1px) !important;
 }
 
-/* Vibrant luminous primary CTAs with specular white shimmer on hover */
+/* Flat Matte Primary CTA Buttons (NO neon glow, NO gradient sweep) */
 .btn:not(.light):not(.ghost):not(.danger),
 header .navcta,
 .steps-actions .btn {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #1cb5b8 0%, #0b7d88 100%) !important;
+  background: var(--teal-vivid) !important;
   border: 0 !important;
   color: #ffffff !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 0 26px -6px rgba(42, 199, 202, 0.56),
-    0 12px 26px -12px rgba(11, 37, 103, 0.36) !important;
-  transition: transform 0.28s var(--glow-spring), box-shadow 0.26s ease, filter 0.2s ease !important;
+  box-shadow: 0 4px 14px -6px rgba(45, 123, 128, 0.42) !important;
+  transition: background-color 0.18s ease, transform 0.22s var(--matte-ease), box-shadow 0.22s ease !important;
 }
 
 .btn:not(.light):not(.ghost):not(.danger)::after,
 header .navcta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.32) 48%, transparent 74%);
-  transform: translateX(-120%);
-  transition: transform 0.6s var(--glow-ease);
-  pointer-events: none;
-}
-
-.btn:not(.light):not(.ghost):not(.danger):hover:not(:disabled)::after,
-header .navcta:hover::after {
-  transform: translateX(120%);
+  display: none !important;
+  content: none !important;
 }
 
 .btn:not(.light):not(.ghost):not(.danger):hover:not(:disabled),
 header .navcta:hover,
 .steps-actions .btn:hover {
-  filter: brightness(1.04);
-  transform: translateY(-2px) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 0 36px -4px rgba(42, 199, 202, 0.68),
-    0 16px 32px -12px rgba(11, 37, 103, 0.42) !important;
+  background: var(--teal-deep) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 20px -8px rgba(36, 102, 107, 0.48) !important;
 }
 
-/* Luminous borderless #kaip step visuals with living pulse & draw motion */
+/* Flat Matte Muted-Blue 01 / 02 / 03 Badges & Calm Step Visuals */
 .step {
   background: transparent !important;
   border: 0 !important;
@@ -583,9 +457,10 @@ header .navcta:hover,
 }
 
 .step-badge {
-  background: linear-gradient(135deg, var(--navy) 0%, #10607c 100%) !important;
+  background: var(--navy) !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 18px -8px rgba(11, 37, 103, 0.45) !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 .steps::before {
@@ -599,35 +474,29 @@ header .navcta:hover,
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  background: linear-gradient(160deg, rgba(240, 248, 255, 0.88) 0%, rgba(235, 250, 251, 0.78) 100%) !important;
+  background: #f5f7fa !important;
   border: 0 !important;
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), 0 14px 32px -20px rgba(11, 37, 103, 0.16) !important;
-  border-radius: 20px !important;
+  box-shadow: none !important;
+  border-radius: 18px !important;
   padding: 18px !important;
   margin-bottom: 18px !important;
-  transition: transform 0.34s var(--glow-spring), box-shadow 0.3s var(--glow-ease) !important;
+  transition: transform 0.26s var(--matte-ease), background-color 0.2s ease !important;
 }
 
 .step:hover .step-visual {
-  transform: translateY(-4px);
-  box-shadow: inset 0 1.5px 0 #ffffff, 0 22px 42px -18px rgba(11, 37, 103, 0.20), 0 0 28px -8px rgba(42, 199, 202, 0.26) !important;
+  transform: translateY(-3px);
+  background: #eef2f6 !important;
 }
 
 .sv-dot {
-  background: var(--teal-bright) !important;
-  box-shadow: 0 0 0 0 rgba(42, 199, 202, 0.55);
-  animation: svDotPulse 2.4s ease-out infinite;
-}
-
-@keyframes svDotPulse {
-  0% { box-shadow: 0 0 0 0 rgba(42, 199, 202, 0.55); }
-  70% { box-shadow: 0 0 0 7px rgba(42, 199, 202, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(42, 199, 202, 0); }
+  background: var(--teal-vivid) !important;
+  box-shadow: none !important;
+  animation: none !important;
 }
 
 .sv-bar span {
-  background: linear-gradient(90deg, var(--navy) 0%, var(--teal-bright) 100%) !important;
-  transition: width 1.1s var(--glow-ease) !important;
+  background: var(--teal-vivid) !important;
+  transition: width 1s var(--matte-ease) !important;
 }
 
 .sv-row,
@@ -635,12 +504,12 @@ header .navcta:hover,
 .sv-sign-top,
 .sv-sig-pad {
   border: 0 !important;
-  box-shadow: 0 4px 14px -8px rgba(11, 37, 103, 0.12) !important;
+  box-shadow: 0 2px 8px -4px rgba(27, 42, 64, 0.08) !important;
 }
 
 .sv-row,
 .sv-sig-pad {
-  background: rgba(255, 255, 255, 0.94) !important;
+  background: #ffffff !important;
   border-radius: 12px !important;
 }
 
@@ -655,7 +524,7 @@ header .navcta:hover,
 }
 
 .sv-pill {
-  background: rgba(255, 255, 255, 0.92) !important;
+  background: #ffffff !important;
   color: var(--navy-ink) !important;
 }
 
@@ -665,69 +534,58 @@ header .navcta:hover,
 }
 
 .sv-pill.is-teal {
-  background: rgba(21, 166, 172, 0.14) !important;
+  background: #e6f1f1 !important;
   color: var(--teal-deep) !important;
 }
 
 .sv-check {
-  background: linear-gradient(135deg, #1cb5b8, #0b7d88) !important;
-  box-shadow: 0 6px 16px -6px rgba(21, 166, 172, 0.55) !important;
+  background: var(--teal-vivid) !important;
+  box-shadow: none !important;
 }
 
 .sv-sig-path {
   color: var(--navy) !important;
-  transition: stroke-dashoffset 1.3s var(--glow-ease) 120ms !important;
+  transition: stroke-dashoffset 1.2s var(--matte-ease) 100ms !important;
 }
 
-/* Bento band crisp top accents with logo navy / bright turquoise rhythm */
+/* Bento band calm matte top hairlines */
 .bento-card {
-  border-top-width: 2.5px !important;
-  border-top-color: rgba(11, 37, 103, 0.12) !important;
-  transition: transform 0.3s var(--glow-spring) !important;
-}
-
-.bento-card:hover {
-  transform: translateY(-3px) !important;
+  border-top-width: 2px !important;
+  border-top-color: rgba(49, 72, 99, 0.14) !important;
 }
 
 .bento-card.is-featured {
-  border-top-color: var(--teal-bright) !important;
+  border-top-color: var(--teal-vivid) !important;
 }
 
-/* Partner marquee borderless crisp hover */
+/* Partner marquee borderless calm */
 .marquee-item {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   padding: 6px 14px !important;
-  transition: transform 0.25s var(--glow-spring), color 0.2s ease !important;
 }
 
-.marquee-item:hover {
-  background: transparent !important;
-  transform: translateY(-2px);
-}
-
-/* Comparison table borderless radiant column + vibrant navy/aqua checks */
+/* Comparison table calm matte column */
 .k-t .k-hl,
 .k-t th.k-hl,
 .k-t td.k-hl {
-  background: linear-gradient(180deg, rgba(224, 246, 248, 0.65) 0%, rgba(232, 244, 255, 0.58) 100%) !important;
+  background: #f2f6f8 !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 
 .k-t th.k-hl.k-top {
-  border-radius: 18px 18px 0 0 !important;
+  border-radius: 16px 16px 0 0 !important;
 }
 
 .k-t tr:last-child td.k-hl {
-  border-radius: 0 0 18px 18px !important;
+  border-radius: 0 0 16px 16px !important;
 }
 
 .k-ok {
-  background: linear-gradient(135deg, #1cb5b8 0%, #0b7d88 100%) !important;
-  box-shadow: 0 6px 16px -6px rgba(21, 166, 172, 0.50) !important;
+  background: var(--teal-vivid) !important;
+  box-shadow: none !important;
 }
 
 /* Open borderless FAQ rows */
@@ -741,14 +599,13 @@ header .navcta:hover,
 .faq details {
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 1px solid rgba(11, 37, 103, 0.08) !important;
+  border-bottom: 1px solid rgba(27, 42, 64, 0.08) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  transition: background-color 0.2s ease !important;
 }
 
 .faq details:hover {
-  background: rgba(242, 249, 252, 0.55) !important;
+  background: #f7f9fb !important;
 }
 
 .account {
@@ -763,40 +620,23 @@ header .navcta:hover,
 .account-panel,
 .authshell,
 .card {
-  background: rgba(255, 255, 255, 0.90) !important;
+  background: #ffffff !important;
   border: 0 !important;
-  box-shadow: var(--glow-shadow-rest) !important;
+  box-shadow: var(--matte-shadow-rest) !important;
 }
 
-/* Vibrant luminous logo-navy → turquoise closing banner (living light energy!) */
+/* Calm Flat Matte Muted-Blue Closing Banner (NO gradient!) */
 .closing {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(130deg, #0b2567 0%, #0d6a87 52%, #1ab6b8 100%) !important;
+  background: var(--navy) !important;
   border: 0 !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
-    0 24px 56px -20px rgba(11, 37, 103, 0.38),
-    0 0 46px -12px rgba(42, 199, 202, 0.36) !important;
+  box-shadow: 0 16px 40px -20px rgba(27, 42, 64, 0.28) !important;
 }
 
 .closing::before {
-  content: "";
-  position: absolute;
-  inset: -40% -20%;
-  background: radial-gradient(circle at 30% 40%, rgba(124, 232, 234, 0.24) 0%, transparent 55%);
-  animation: closingGlow 12s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes closingGlow {
-  0% { transform: translate3d(-6%, -4%, 0); }
-  100% { transform: translate3d(14%, 6%, 0); }
-}
-
-.closing > * {
-  position: relative;
-  z-index: 1;
+  display: none !important;
+  content: none !important;
 }
 
 .closing h1,
@@ -810,33 +650,30 @@ header .navcta:hover,
 }
 
 .closing .closing-note {
-  color: rgba(235, 248, 255, 0.88) !important;
+  color: rgba(232, 239, 247, 0.85) !important;
 }
 
 .closing a.btn,
 .closing button.btn,
 .closing .btn:not(.light):not(.ghost):not(.danger) {
   background: #ffffff !important;
-  color: var(--navy) !important;
+  color: var(--navy-ink) !important;
   border: 0 !important;
   font-weight: 600 !important;
-  box-shadow:
-    0 0 32px -4px rgba(255, 255, 255, 0.72),
-    0 12px 28px -12px rgba(7, 22, 62, 0.34) !important;
+  box-shadow: 0 6px 18px -8px rgba(15, 25, 40, 0.25) !important;
 }
 
 .closing a.btn span,
 .closing button.btn span,
 .closing .btn span {
-  color: var(--navy) !important;
+  color: var(--navy-ink) !important;
 }
 
 .closing a.btn:hover,
 .closing button.btn:hover,
 .closing .btn:not(.light):not(.ghost):not(.danger):hover:not(:disabled) {
-  background: #f0f9ff !important;
-  color: var(--navy) !important;
-  transform: translateY(-2px) !important;
+  background: #f2f5f8 !important;
+  color: var(--navy-ink) !important;
 }
 
 /* Subtle clean input wells on inner forms */
@@ -846,7 +683,7 @@ header .navcta:hover,
 .account input:not([type="checkbox"]):not([type="radio"]),
 .account select,
 .account textarea {
-  border: 1px solid rgba(11, 37, 103, 0.14) !important;
+  border: 1px solid var(--line-input) !important;
   background: #ffffff !important;
   box-shadow: none !important;
 }
@@ -857,30 +694,20 @@ header .navcta:hover,
 .account input:not([type="checkbox"]):not([type="radio"]):focus,
 .account select:focus,
 .account textarea:focus {
-  border-color: var(--teal-vivid) !important;
-  box-shadow: 0 0 0 3px rgba(42, 199, 202, 0.18) !important;
+  border-color: var(--navy) !important;
+  box-shadow: 0 0 0 3px rgba(49, 72, 99, 0.12) !important;
 }
 
-/* Pure white open footer */
-.site-footer {
-  background: #ffffff !important;
-  border-top: 1px solid rgba(11, 37, 103, 0.06) !important;
-}
-
-.page-hero {
-  padding-top: 28px !important;
-}
-
-/* Crisp high-contrast cookie consent banner (never milky/foggy) */
+/* Calm Matte Cookie Banner */
 .cc-banner {
-  background: rgba(255, 255, 255, 0.97) !important;
+  background: #ffffff !important;
   border: 0 !important;
-  box-shadow: 0 18px 46px -14px rgba(11, 37, 103, 0.22), 0 0 0 1px rgba(11, 37, 103, 0.06) !important;
+  box-shadow: 0 14px 36px -12px rgba(27, 42, 64, 0.20), 0 0 0 1px rgba(27, 42, 64, 0.06) !important;
 }
 
 .cc-banner p,
 .cc-text {
-  color: #243554 !important;
+  color: #2f4056 !important;
 }
 
 .cc-text a {
@@ -889,30 +716,35 @@ header .navcta:hover,
 }
 
 .cc-btn-primary {
-  background: linear-gradient(135deg, #1cb5b8 0%, #0b7d88 100%) !important;
+  background: var(--teal-vivid) !important;
   color: #ffffff !important;
   font-weight: 600 !important;
-  box-shadow: 0 8px 20px -6px rgba(21, 166, 172, 0.45) !important;
+  box-shadow: none !important;
+}
+
+.cc-btn-primary:hover {
+  background: var(--teal-deep) !important;
 }
 
 .cc-btn-outline {
-  background: #eaf1f8 !important;
+  background: #edf2f7 !important;
   color: var(--navy) !important;
   font-weight: 600 !important;
 }
 
 .cc-btn-text {
-  color: #364a6a !important;
+  color: #46586e !important;
   font-weight: 600 !important;
 }
 
-/* Richer body copy ink so cards & sections never look washed out */
-.provider .p-summary,
-.provider ul li,
-.intro-stage .lead,
-.step p,
-.bento-card p {
-  color: #334561 !important;
+/* Pure white open footer */
+.site-footer {
+  background: #ffffff !important;
+  border-top: 1px solid rgba(27, 42, 64, 0.06) !important;
+}
+
+.page-hero {
+  padding-top: 28px !important;
 }
 
 /* Hide any stray eyebrow / kicker labels */
@@ -926,21 +758,12 @@ header .navcta:hover,
     padding-top: 28px !important;
   }
   .ambient-soft-top {
-    height: 580px !important;
+    height: 360px !important;
+    background: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-soft-top,
-  .glow-aura-mid::before,
-  .glow-aura-mid::after,
-  .closing::before,
-  .sv-dot {
-    animation: none !important;
-  }
-  .glow-aura-mid {
-    transform: none !important;
-  }
   .provider:hover,
   .company.ic:hover,
   .step:hover .step-visual {
