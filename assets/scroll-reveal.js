@@ -657,17 +657,17 @@
     if (reduceMotion || !document.body) return;
 
     var heroTargets = document.querySelectorAll(
-      '.intro-stage .eyebrow, .intro-stage h1, .intro-stage .lead, .intro-stage .intro-trust-inline, .mk-hero-copy, .mk-hero-ui, .page-hero, #formview, #skaiciuokle .heading-offers, #cards .provider, .cp .hero-shell, .companies .company.ic, .authshell, .mk-app-hero, .mk-auth-grid .authstory, .mk-auth-grid .authform'
+      '.cl-hero-grid, .page-hero, #formview, #skaiciuokle .heading-offers, #cards .provider, .cp .hero-shell, .companies .company.ic, .authshell, .mk-app-hero, .mk-auth-grid .authstory, .mk-auth-grid .authform'
     );
     Array.prototype.forEach.call(heroTargets, function (el, idx) {
-      var delay = Math.min(idx, 7) * 55;
+      var delay = Math.min(idx, 6) * 45;
       el.style.setProperty('--enter-delay', delay + 'ms');
       el.classList.add('enter-rise');
     });
 
     if (!('IntersectionObserver' in window)) return;
     var revealSelector =
-      '.logo-marquee, .mk-marquee-band, .mk-canvas, .mk-sc-head, .mk-sc-col, .mk-sc-cta, .mk-split-copy, .mk-vis-bars, .mk-vis-ring, .mk-vis-vault, .mk-cmp-head, .mk-cmp-col, .mk-faq-side, .mk-faq-list .faq details, .mk-pillar, .mk-g-row, .mk-who-card, .mk-closing-band .mk-inner, #kaip .section-head, #kaip .step, .page-how .step, .page-how .steps-actions, .bento-card, .xcmp .xh, .xcmp .k-tw, #duk .faq-aside, #duk .faq, .closing, .companies .company.ic, .cp .strengths li, .cp .work-band, .cp .tl-step, .cp .cta-banner, .xuc .xh, .xuc .c, .pm-left, .pm-head, .pm-row, .pm-col, section.block, .authshell';
+      '.cl-section-head, .cl-col, .cl-cmp-table, .cl-faq-side, .cl-closing-inner, .mk-pillar, .mk-g-row, .mk-who-card, .companies .company.ic, .cp .strengths li, .cp .work-band, .cp .tl-step, .cp .cta-banner, section.block';
     var candidates = Array.prototype.slice.call(document.querySelectorAll(revealSelector));
 
     var vh = window.innerHeight || document.documentElement.clientHeight;
