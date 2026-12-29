@@ -20,6 +20,7 @@
 
   /* 1. Vienas lengvas GPU turkio švytėjimas aplink pelę ir lietimą (nulis filter: blur!) */
   function initCursorSkyHalo() {
+    return; /* Disabled: calm matte white background */
     if (!document.body || document.querySelector('.cursor-sky-stage')) return;
     var stage = document.createElement('div');
     stage.className = 'cursor-sky-stage';
