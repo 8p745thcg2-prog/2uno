@@ -80,7 +80,7 @@ function renderPage(p, baseUrl) {
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#FAFAFA">
+<meta name="theme-color" content="#F9FBFF">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} – ${esc(p.tag)} | 2UNO</title>
 <meta name="description" content="${esc(p.name)}: ${esc(p.desc)} Susipažinkite su įmonės stipriosiomis pusėmis, darbo tvarka ir apskaitos programomis 2UNO platformoje.">
@@ -97,6 +97,7 @@ function renderPage(p, baseUrl) {
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/cookie-consent.css">
 <link rel="stylesheet" href="/assets/framer-theme.css?v=3">
+<link rel="stylesheet" href="/assets/amie-light.css?v=2">
 </head>
 <body>
 <header>
@@ -306,6 +307,7 @@ ${JSON.stringify({
 })}
 </script>
 <script src="/assets/scroll-reveal.js?v=78" defer></script>
+<script src="/assets/amie-motion.js?v=1" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
