@@ -1,12 +1,11 @@
 /* ==========================================================================
-   2UNO.lt — Trust Choreography & Micro-Interaction Engine (dev-trust)
-   Built from scratch: calm, institutional 60/120fps motion without gimmicks.
-   1. Sticky header elevation + precision nav underline indicator + Scroll-Spy
-   2. Mobile menu auto-close on outside tap or anchor navigation
-   3. Staggered GPU scroll-reveal (IntersectionObserver + dynamic MutationObserver)
-   4. Tabular metric count-up ([data-countup])
-   5. Live calculator UX counters (active extra toggles & visible offers count)
-   6. Smooth FAQ accordion expansion
+   2UNO.lt — Kinetic Choreography & Interactive Surface Engine (dev-trust v2)
+   1. Live top viewport scroll-progress laser beam (.trust-scroll-beam)
+   2. Floating capsule nav pill glider (.nav-pill-glider) + Scroll-Spy
+   3. Pointer-tracked radial spotlight refraction ([data-spotlight]) on cards
+   4. Scroll-driven vertical emerald timeline spine (#kaip .steps-spine-fill)
+   5. Staggered GPU scroll-reveal + dynamic card MutationObserver
+   6. Tabular count-up, live extra-drawer & partner counters, smooth FAQ motion
    ========================================================================== */
 (function () {
   'use strict';
@@ -15,13 +14,56 @@
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
 
-  /* 1. Header Elevation, Nav Underline Indicator & Mobile Menu Hygiene */
+  /* 1. Top Scroll Progress Laser Beam + Scroll-Driven Timeline Spine */
+  function initScrollProgressAndSpine() {
+    var beam = document.createElement('div');
+    beam.className = 'trust-scroll-beam';
+    beam.setAttribute('aria-hidden', 'true');
+    document.body.prepend(beam);
+
+    var kaipSteps = document.querySelector('#kaip .steps');
+    var spineFill = null;
+    if (kaipSteps) {
+      spineFill = document.createElement('span');
+      spineFill.className = 'steps-spine-fill';
+      spineFill.setAttribute('aria-hidden', 'true');
+      kaipSteps.prepend(spineFill);
+    }
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var ratio = Math.max(0, Math.min(1, scrollTop / docHeight));
+      beam.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+
+      if (kaipSteps && spineFill) {
+        var rect = kaipSteps.getBoundingClientRect();
+        var triggerY = window.innerHeight * 0.68;
+        var p = (triggerY - rect.top) / Math.max(1, rect.height);
+        var clamped = Math.max(0.12, Math.min(1, p));
+        kaipSteps.style.setProperty('--spine-progress', clamped.toFixed(3));
+      }
+    }
+
+    update();
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+  }
+
+  /* 2. Floating Capsule Header & Sliding Pill Glider */
   function initNavigation() {
     var header = document.querySelector('header');
     if (!header) return;
 
     function syncScrolled() {
-      header.classList.toggle('is-scrolled', window.scrollY > 10);
+      header.classList.toggle('is-scrolled', window.scrollY > 14);
     }
     syncScrolled();
     window.addEventListener('scroll', syncScrolled, { passive: true });
@@ -46,10 +88,10 @@
     var links = Array.prototype.slice.call(nav.querySelectorAll('a:not(.partner-link)'));
     if (!links.length) return;
 
-    var indicator = document.createElement('span');
-    indicator.className = 'nav-indicator';
-    indicator.setAttribute('aria-hidden', 'true');
-    nav.appendChild(indicator);
+    var glider = document.createElement('span');
+    glider.className = 'nav-pill-glider';
+    glider.setAttribute('aria-hidden', 'true');
+    nav.prepend(glider);
 
     var defaultLink = nav.querySelector('a.current, a[aria-current="page"]');
     if (defaultLink && defaultLink.classList.contains('partner-link')) {
@@ -58,49 +100,47 @@
     var activeLink = defaultLink;
     var hoveredLink = null;
 
-    function moveIndicator(target) {
+    function moveGlider(target) {
       var el = target || hoveredLink || activeLink;
       if (!el) {
-        indicator.classList.remove('is-visible');
+        glider.classList.remove('is-visible');
         return;
       }
       var navBox = nav.getBoundingClientRect();
       var linkBox = el.getBoundingClientRect();
       if (linkBox.width < 4) {
-        indicator.classList.remove('is-visible');
+        glider.classList.remove('is-visible');
         return;
       }
-      var pad = 12;
-      var width = Math.max(16, Math.round(linkBox.width - pad * 2));
-      var left = Math.round(linkBox.left - navBox.left + pad);
-      indicator.style.width = width + 'px';
-      indicator.style.transform = 'translate3d(' + left + 'px, 0, 0)';
-      indicator.classList.add('is-visible');
+      var left = Math.round(linkBox.left - navBox.left);
+      var width = Math.round(linkBox.width);
+      glider.style.width = width + 'px';
+      glider.style.transform = 'translate3d(' + left + 'px, 0, 0)';
+      glider.classList.add('is-visible');
     }
 
     links.forEach(function (link) {
       link.addEventListener('mouseenter', function () {
         hoveredLink = link;
-        moveIndicator(link);
+        moveGlider(link);
       });
       link.addEventListener('focus', function () {
         hoveredLink = link;
-        moveIndicator(link);
+        moveGlider(link);
       });
     });
 
     nav.addEventListener('mouseleave', function () {
       hoveredLink = null;
-      moveIndicator(activeLink);
+      moveGlider(activeLink);
     });
     nav.addEventListener('focusout', function (e) {
       if (!nav.contains(e.relatedTarget)) {
         hoveredLink = null;
-        moveIndicator(activeLink);
+        moveGlider(activeLink);
       }
     });
 
-    /* Scroll-spy for same-page hash anchors (e.g., #duk on index.html) */
     var spyTargets = [];
     links.forEach(function (link) {
       var href = link.getAttribute('href') || '';
@@ -117,7 +157,7 @@
         spyTicking = true;
         requestAnimationFrame(function () {
           spyTicking = false;
-          var threshold = window.innerHeight * 0.36;
+          var threshold = window.innerHeight * 0.38;
           var found = defaultLink;
           for (var i = 0; i < spyTargets.length; i++) {
             var rect = spyTargets[i].section.getBoundingClientRect();
@@ -127,24 +167,91 @@
           }
           if (found !== activeLink) {
             activeLink = found;
-            if (!hoveredLink) moveIndicator(activeLink);
+            if (!hoveredLink) moveGlider(activeLink);
           }
         });
       }, { passive: true });
     }
 
     window.addEventListener('resize', function () {
-      moveIndicator();
+      moveGlider();
     }, { passive: true });
 
     requestAnimationFrame(function () {
-      moveIndicator();
+      moveGlider();
     });
   }
 
-  /* 2. Staggered Scroll Choreography */
+  /* 3. Pointer-Tracked Radial Spotlight Refraction on Interactive Surfaces */
+  function initPointerSpotlight() {
+    if (reduceMotion) return;
+
+    var spotlightSelector = [
+      '.trust-kpi',
+      '.provider',
+      '.step',
+      '.bento-card',
+      '.company.ic',
+      '.xuc .c',
+      '.pm-col',
+      '.strengths li',
+      '.tl-step'
+    ].join(', ');
+
+    function tagSpotlights(root) {
+      (root || document).querySelectorAll(spotlightSelector).forEach(function (el) {
+        if (!el.hasAttribute('data-spotlight')) {
+          el.setAttribute('data-spotlight', '');
+        }
+      });
+    }
+
+    tagSpotlights(document);
+
+    ['cards', 'companies'].forEach(function (id) {
+      var host = document.getElementById(id);
+      if (host && 'MutationObserver' in window) {
+        new MutationObserver(function () {
+          tagSpotlights(host);
+        }).observe(host, { childList: true });
+      }
+    });
+
+    var activeCard = null;
+    var pendingX = 0;
+    var pendingY = 0;
+    var rafId = 0;
+
+    function applySpotlight() {
+      rafId = 0;
+      if (!activeCard) return;
+      var rect = activeCard.getBoundingClientRect();
+      var x = Math.round(pendingX - rect.left);
+      var y = Math.round(pendingY - rect.top);
+      activeCard.style.setProperty('--mx', x + 'px');
+      activeCard.style.setProperty('--my', y + 'px');
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var card = e.target && e.target.closest ? e.target.closest('[data-spotlight]') : null;
+      if (!card) {
+        activeCard = null;
+        return;
+      }
+      activeCard = card;
+      pendingX = e.clientX;
+      pendingY = e.clientY;
+      if (!rafId) {
+        rafId = requestAnimationFrame(applySpotlight);
+      }
+    }, { passive: true });
+  }
+
+  /* 4. Staggered Scroll Choreography */
   function initScrollReveal() {
     var selector = [
+      '.provider',
       '.step',
       '.bento-card',
       '.xcmp .k-tw',
@@ -179,7 +286,7 @@
         }
       });
     }, {
-      rootMargin: '0px 0px -48px 0px',
+      rootMargin: '0px 0px -42px 0px',
       threshold: 0.08
     });
 
@@ -201,7 +308,7 @@
         var parent = el.parentElement;
         var idx = parent ? (parentCounts.get(parent) || 0) : 0;
         if (parent) parentCounts.set(parent, idx + 1);
-        var delay = Math.min(idx % 4, 3) * 55;
+        var delay = Math.min(idx % 3, 2) * 65;
         if (delay > 0) {
           el.style.setProperty('--reveal-delay', delay + 'ms');
         }
@@ -211,15 +318,17 @@
 
     registerTargets(document);
 
-    var companiesHost = document.getElementById('companies');
-    if (companiesHost && 'MutationObserver' in window) {
-      new MutationObserver(function () {
-        registerTargets(companiesHost);
-      }).observe(companiesHost, { childList: true });
-    }
+    ['cards', 'companies'].forEach(function (id) {
+      var host = document.getElementById(id);
+      if (host && 'MutationObserver' in window) {
+        new MutationObserver(function () {
+          registerTargets(host);
+        }).observe(host, { childList: true });
+      }
+    });
   }
 
-  /* 3. Tabular Metric Count-Up */
+  /* 5. Tabular Metric Count-Up */
   function initCountUp() {
     var metrics = document.querySelectorAll('[data-countup]');
     if (!metrics.length || reduceMotion || !('IntersectionObserver' in window)) return;
@@ -237,7 +346,7 @@
           return;
         }
 
-        var duration = 680;
+        var duration = 760;
         var start = performance.now();
         function frame(now) {
           var t = Math.min(1, (now - start) / duration);
@@ -254,7 +363,7 @@
     });
   }
 
-  /* 4. Live Calculator UX Counters (Extra Drawer & Visible Partner Count) */
+  /* 6. Live Calculator UX Counters */
   function initWorkspaceEnhancements() {
     var drawer = document.getElementById('extra-drawer');
     var countBadge = document.getElementById('extra-drawer-count');
@@ -288,7 +397,7 @@
           return;
         }
         var word = count === 1 ? 'įmonė' : (count >= 2 && count <= 9 ? 'įmonės' : 'įmonių');
-        offersCount.textContent = '· ' + count + ' ' + word;
+        offersCount.textContent = count + ' ' + word;
       }
       syncOffersCount();
       if ('MutationObserver' in window) {
@@ -297,7 +406,7 @@
     }
   }
 
-  /* 5. Smooth FAQ Accordion Motion */
+  /* 7. Smooth FAQ Accordion Motion */
   function initSmoothAccordions() {
     if (reduceMotion) return;
     document.querySelectorAll('.faq details').forEach(function (det) {
@@ -307,10 +416,10 @@
         if (det.open) {
           content.animate(
             [
-              { opacity: 0, transform: 'translateY(-4px)' },
+              { opacity: 0, transform: 'translateY(-6px)' },
               { opacity: 1, transform: 'translateY(0)' }
             ],
-            { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            { duration: 250, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
           );
         }
       });
@@ -318,7 +427,9 @@
   }
 
   function boot() {
+    initScrollProgressAndSpine();
     initNavigation();
+    initPointerSpotlight();
     initScrollReveal();
     initCountUp();
     initWorkspaceEnhancements();
