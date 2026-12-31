@@ -1,11 +1,11 @@
 /* ==========================================================================
-   2UNO.lt — Kinetic Choreography & Interactive Surface Engine (dev-trust v2)
-   1. Live top viewport scroll-progress laser beam (.trust-scroll-beam)
-   2. Floating capsule nav pill glider (.nav-pill-glider) + Scroll-Spy
-   3. Pointer-tracked radial spotlight refraction ([data-spotlight]) on cards
-   4. Scroll-driven vertical emerald timeline spine (#kaip .steps-spine-fill)
-   5. Staggered GPU scroll-reveal + dynamic card MutationObserver
-   6. Tabular count-up, live extra-drawer & partner counters, smooth FAQ motion
+   2UNO.lt — Interactive White Glass, Turquoise Aura & 3D Lift Engine
+   1. Ambient drifting light orbs + GPU cursor-tracking turquoise/blue halo
+   2. Live top viewport scroll-progress beam + scroll-driven #kaip spine
+   3. Floating white glass nav pill glider + Scroll-Spy + mobile auto-close
+   4. Pointer-tracked radial spotlight refraction (turquoise on glass, blue on calc)
+   5. Smooth 3D tilt & hover lift micro-interaction on partner glass cards
+   6. Staggered GPU scroll reveal, metric count-up, live workspace counters, FAQ motion
    ========================================================================== */
 (function () {
   'use strict';
@@ -14,7 +14,51 @@
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
 
-  /* 1. Top Scroll Progress Laser Beam + Scroll-Driven Timeline Spine */
+  /* 1. Ambient Light Orbs & Smooth GPU Cursor Aura Halo */
+  function initAmbientAuraStage() {
+    if (!document.body || document.querySelector('.ambient-aura-stage')) return;
+    var stage = document.createElement('div');
+    stage.className = 'ambient-aura-stage';
+    stage.setAttribute('aria-hidden', 'true');
+    stage.innerHTML =
+      '<div class="aura-orb aura-orb-1"></div>' +
+      '<div class="aura-orb aura-orb-2"></div>' +
+      '<div class="aura-orb aura-orb-3"></div>' +
+      '<div class="aura-cursor-halo" id="aura-cursor-halo"></div>';
+    document.body.prepend(stage);
+
+    if (reduceMotion) return;
+
+    var halo = document.getElementById('aura-cursor-halo');
+    if (!halo) return;
+
+    var targetX = Math.round(window.innerWidth * 0.55);
+    var targetY = Math.round(window.innerHeight * 0.35);
+    var curX = targetX;
+    var curY = targetY;
+    var rafId = 0;
+
+    function tick() {
+      curX += (targetX - curX) * 0.14;
+      curY += (targetY - curY) * 0.14;
+      halo.style.transform = 'translate3d(' + Math.round(curX) + 'px, ' + Math.round(curY) + 'px, 0)';
+      if (Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      halo.classList.add('is-active');
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }, { passive: true });
+  }
+
+  /* 2. Top Scroll Progress Laser Beam + Scroll-Driven Timeline Spine */
   function initScrollProgressAndSpine() {
     var beam = document.createElement('div');
     beam.className = 'trust-scroll-beam';
@@ -57,7 +101,7 @@
     window.addEventListener('resize', update, { passive: true });
   }
 
-  /* 2. Floating Capsule Header & Sliding Pill Glider */
+  /* 3. Floating Glass Capsule Header & Sliding Pill Glider */
   function initNavigation() {
     var header = document.querySelector('header');
     if (!header) return;
@@ -182,11 +226,12 @@
     });
   }
 
-  /* 3. Pointer-Tracked Radial Spotlight Refraction on Interactive Surfaces */
-  function initPointerSpotlight() {
+  /* 4. Pointer-Tracked Radial Spotlight + Subtle 3D Tilt & Lift on Glass Cards */
+  function initPointerSpotlightAndTilt() {
     if (reduceMotion) return;
 
     var spotlightSelector = [
+      '#formview',
       '.trust-kpi',
       '.provider',
       '.step',
@@ -195,7 +240,10 @@
       '.xuc .c',
       '.pm-col',
       '.strengths li',
-      '.tl-step'
+      '.tl-step',
+      '.faq-contact-card',
+      '.closing',
+      '.cta-banner'
     ].join(', ');
 
     function tagSpotlights(root) {
@@ -218,18 +266,41 @@
     });
 
     var activeCard = null;
+    var tiltedCard = null;
     var pendingX = 0;
     var pendingY = 0;
     var rafId = 0;
 
-    function applySpotlight() {
+    function resetTilt(el) {
+      if (!el) return;
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--lift', '0px');
+    }
+
+    function applyEffects() {
       rafId = 0;
       if (!activeCard) return;
       var rect = activeCard.getBoundingClientRect();
-      var x = Math.round(pendingX - rect.left);
-      var y = Math.round(pendingY - rect.top);
-      activeCard.style.setProperty('--mx', x + 'px');
-      activeCard.style.setProperty('--my', y + 'px');
+      var x = pendingX - rect.left;
+      var y = pendingY - rect.top;
+      activeCard.style.setProperty('--mx', Math.round(x) + 'px');
+      activeCard.style.setProperty('--my', Math.round(y) + 'px');
+
+      if (activeCard.classList.contains('provider') && rect.width > 0 && rect.height > 0) {
+        if (tiltedCard && tiltedCard !== activeCard) resetTilt(tiltedCard);
+        tiltedCard = activeCard;
+        var px = (x / rect.width) - 0.5;
+        var py = (y / rect.height) - 0.5;
+        var rx = (-py * 4.2).toFixed(2) + 'deg';
+        var ry = (px * 4.2).toFixed(2) + 'deg';
+        activeCard.style.setProperty('--rx', rx);
+        activeCard.style.setProperty('--ry', ry);
+        activeCard.style.setProperty('--lift', '-8px');
+      } else if (tiltedCard) {
+        resetTilt(tiltedCard);
+        tiltedCard = null;
+      }
     }
 
     document.addEventListener('pointermove', function (e) {
@@ -237,18 +308,28 @@
       var card = e.target && e.target.closest ? e.target.closest('[data-spotlight]') : null;
       if (!card) {
         activeCard = null;
+        if (tiltedCard) {
+          resetTilt(tiltedCard);
+          tiltedCard = null;
+        }
         return;
       }
       activeCard = card;
       pendingX = e.clientX;
       pendingY = e.clientY;
-      if (!rafId) {
-        rafId = requestAnimationFrame(applySpotlight);
-      }
+      if (!rafId) rafId = requestAnimationFrame(applyEffects);
     }, { passive: true });
+
+    document.addEventListener('pointerleave', function () {
+      activeCard = null;
+      if (tiltedCard) {
+        resetTilt(tiltedCard);
+        tiltedCard = null;
+      }
+    });
   }
 
-  /* 4. Staggered Scroll Choreography */
+  /* 5. Staggered Scroll Choreography */
   function initScrollReveal() {
     var selector = [
       '.provider',
@@ -286,7 +367,7 @@
         }
       });
     }, {
-      rootMargin: '0px 0px -42px 0px',
+      rootMargin: '0px 0px -40px 0px',
       threshold: 0.08
     });
 
@@ -308,10 +389,8 @@
         var parent = el.parentElement;
         var idx = parent ? (parentCounts.get(parent) || 0) : 0;
         if (parent) parentCounts.set(parent, idx + 1);
-        var delay = Math.min(idx % 3, 2) * 65;
-        if (delay > 0) {
-          el.style.setProperty('--reveal-delay', delay + 'ms');
-        }
+        var delay = Math.min(idx % 3, 2) * 60;
+        if (delay > 0) el.style.setProperty('--reveal-delay', delay + 'ms');
         observer.observe(el);
       });
     }
@@ -328,7 +407,7 @@
     });
   }
 
-  /* 5. Tabular Metric Count-Up */
+  /* 6. Tabular Metric Count-Up */
   function initCountUp() {
     var metrics = document.querySelectorAll('[data-countup]');
     if (!metrics.length || reduceMotion || !('IntersectionObserver' in window)) return;
@@ -363,7 +442,7 @@
     });
   }
 
-  /* 6. Live Calculator UX Counters */
+  /* 7. Live Calculator UX Counters */
   function initWorkspaceEnhancements() {
     var drawer = document.getElementById('extra-drawer');
     var countBadge = document.getElementById('extra-drawer-count');
@@ -406,7 +485,7 @@
     }
   }
 
-  /* 7. Smooth FAQ Accordion Motion */
+  /* 8. Smooth FAQ Accordion Motion */
   function initSmoothAccordions() {
     if (reduceMotion) return;
     document.querySelectorAll('.faq details').forEach(function (det) {
@@ -419,7 +498,7 @@
               { opacity: 0, transform: 'translateY(-6px)' },
               { opacity: 1, transform: 'translateY(0)' }
             ],
-            { duration: 250, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
           );
         }
       });
@@ -427,9 +506,10 @@
   }
 
   function boot() {
+    initAmbientAuraStage();
     initScrollProgressAndSpine();
     initNavigation();
-    initPointerSpotlight();
+    initPointerSpotlightAndTilt();
     initScrollReveal();
     initCountUp();
     initWorkspaceEnhancements();
