@@ -6,13 +6,17 @@
   width: min(1020px, calc(100vw - 28px));
   z-index: 999;
   display: none;
-  background: rgba(255, 255, 255, 0.90);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  color: #223552;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 55%, rgba(232, 249, 250, 0.68) 100%);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  color: #213457;
   border: 0;
   border-radius: 20px;
-  box-shadow: inset 0 1px 0 #FFFFFF, 0 22px 50px -20px rgba(19, 37, 64, 0.16), 0 8px 24px -14px rgba(48, 180, 180, 0.2);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(48, 176, 176, 0.14),
+    0 22px 50px -20px rgba(20, 38, 74, 0.18),
+    0 8px 24px -14px rgba(48, 176, 176, 0.28);
   padding: 14px 22px;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -20,27 +24,27 @@
 .cc-banner.cc-visible { display: block; }
 .cc-banner-inner { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .cc-text { flex: 1; min-width: 240px; margin: 0; font-size: 13px; line-height: 1.55; color: #475871; }
-.cc-text a { color: #1B878E; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.cc-text a { color: #1E9499; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .cc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .cc-btn { border: 0; border-radius: 10px; padding: 9px 16px; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color 0.18s ease, transform 0.16s ease; }
-.cc-btn-primary { background: #1D3354; color: #FFFFFF; }
-.cc-btn-primary:hover { background: #2A466F; }
-.cc-btn-outline { background: #F6F9FB; color: #132540; }
-.cc-btn-outline:hover { background: rgba(48, 180, 180, 0.12); }
+.cc-btn-primary { background: #1A315E; color: #FFFFFF; }
+.cc-btn-primary:hover { background: #29467E; }
+.cc-btn-outline { background: rgba(255, 255, 255, 0.72); color: #14264A; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+.cc-btn-outline:hover { background: rgba(48, 176, 176, 0.14); }
 .cc-btn-text { background: transparent; color: #68788E; padding: 9px 10px; }
-.cc-btn-text:hover { color: #132540; }
-.cc-panel { max-width: 1020px; margin: 12px auto 2px; padding-top: 12px; border-top: 1px solid rgba(19, 37, 64, 0.08); }
+.cc-btn-text:hover { color: #14264A; }
+.cc-panel { max-width: 1020px; margin: 12px auto 2px; padding-top: 12px; border-top: 1px solid rgba(20, 38, 74, 0.08); }
 .cc-panel.hidden { display: none; }
 .cc-panel-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 9px 0; }
-.cc-panel-row strong { display: block; font-size: 13px; color: #132540; margin-bottom: 3px; }
+.cc-panel-row strong { display: block; font-size: 13px; color: #14264A; margin-bottom: 3px; }
 .cc-panel-row p { margin: 0; font-size: 12px; color: #68788E; line-height: 1.55; max-width: 640px; }
 .cc-toggle { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
 .cc-toggle input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .cc-toggle span { position: absolute; inset: 0; background: #D7E1EA; border-radius: 999px; transition: background-color 0.2s ease; }
-.cc-toggle span::before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px; background: #FFFFFF; border-radius: 50%; transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(19, 37, 64, 0.2); }
-.cc-toggle input:checked + span { background: #1E9DA4; }
+.cc-toggle span::before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px; background: #FFFFFF; border-radius: 50%; transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(20, 38, 74, 0.2); }
+.cc-toggle input:checked + span { background: #30B0B0; }
 .cc-toggle input:checked + span::before { transform: translateX(18px); }
-.cc-toggle-locked span { background: #1D3354; opacity: 0.55; cursor: not-allowed; }
+.cc-toggle-locked span { background: #1A315E; opacity: 0.55; cursor: not-allowed; }
 .cc-toggle-locked span::before { transform: translateX(18px); }
 
 @media (max-width: 800px) {
