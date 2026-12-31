@@ -21,9 +21,7 @@
     stage.className = 'ambient-aura-stage';
     stage.setAttribute('aria-hidden', 'true');
     stage.innerHTML =
-      '<div class="aura-orb aura-orb-1"></div>' +
-      '<div class="aura-orb aura-orb-2"></div>' +
-      '<div class="aura-orb aura-orb-3"></div>' +
+      '<div class="aura-orb-top"></div>' +
       '<div class="aura-cursor-halo" id="aura-cursor-halo"></div>';
     document.body.prepend(stage);
 
@@ -292,11 +290,11 @@
         tiltedCard = activeCard;
         var px = (x / rect.width) - 0.5;
         var py = (y / rect.height) - 0.5;
-        var rx = (-py * 4.2).toFixed(2) + 'deg';
-        var ry = (px * 4.2).toFixed(2) + 'deg';
+        var rx = (-py * 2.4).toFixed(2) + 'deg';
+        var ry = (px * 2.4).toFixed(2) + 'deg';
         activeCard.style.setProperty('--rx', rx);
         activeCard.style.setProperty('--ry', ry);
-        activeCard.style.setProperty('--lift', '-8px');
+        activeCard.style.setProperty('--lift', '-6px');
       } else if (tiltedCard) {
         resetTilt(tiltedCard);
         tiltedCard = null;
